@@ -1,0 +1,81 @@
+// Ana sayfa: dramatik kayan şerit ve canlı sayaç. Yalnızca herkese açık veriyi kullanır (fon listesi, duyurular, TÜFE);
+// kullanıcıya ait hiçbir bilgi yoktur.
+(function () {
+  'use strict';
+  const KARAR = Date.parse('2026-09-17T00:00:00+03:00');
+  const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  const yuzde = (r, d = 1) => '%' + new Intl.NumberFormat('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }).format(r * 100);
+  const iki = n => String(n).padStart(2, '0');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function gecen() {
+    const s = Math.max(0, Math.floor((Date.now() - KARAR) / 1000));
+    return { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+  }
+  function saatleri() {
+    const g = gecen();
+    document.querySelectorAll('[data-saat]').forEach(el => {
+      el.innerHTML = el.dataset.saat === 'kisa'
+        ? `${g.d} gün ${iki(g.h)}:${iki(g.m)}:${iki(g.s)}`
+        : `${g.d}<small>gün</small>${iki(g.h)}<small>sa</small>${iki(g.m)}<small>dk</small>${iki(g.s)}<small>sn</small>`;
+    });
+  }
+
+  // TÜFE: kararın verildiği 17 Eylül'den son açıklanan aya kadar birikimli artış; son 12 ayın yıllık artışı.
+  function tufeHesap(t) {
+    if (!t || !t.aylik) return null;
+    const ay = Object.keys(t.aylik).sort();
+    const son = ay[ay.length - 1];
+    let karardan = 1;
+    for (const k of ay) {
+      if (k < '2026-09') continue;
+      const r = t.aylik[k] / 100;
+      karardan *= k === '2026-09' ? Math.pow(1 + r, 14 / 30) : 1 + r;   // Eylül'ün 17'sinden sonrası
+    }
+    const yillik = ay.slice(-12).reduce((x, k) => x * (1 + t.aylik[k] / 100), 1) - 1;
+    const [y, m] = son.split('-').map(Number);
+    return { karardan: karardan - 1, yillik, sonAy: `${AYLAR[m - 1]} ${y}`, sonAylik: t.aylik[son] / 100 };
+  }
+
+  function serit(d, tufe) {
+    const el = document.getElementById('serit');
+    if (!el) return;
+    const fonSayisi = d && Array.isArray(d.funds) ? d.funds.length : null;
+    const spk = d && Array.isArray(d.announcements)
+      ? d.announcements.filter(a => a.source === 'spk' || a.source === 'ytm').sort((a, b) => String(b.date).localeCompare(String(a.date)))[0] : null;
+    const t = tufeHesap(tufe);
+    const parcalar = [
+      `<span class="s-hot">Tasfiye kararından bu yana <b data-saat="kisa"></b></span>`,
+      t ? `<span>Anaparamız eriyor: karardan bu yana TÜFE <b class="s-ember">${yuzde(t.karardan)}</b></span>` : '',
+      `<span class="s-slogan">Bekledikçe paramız eriyor.</span>`,
+      t ? `<span>Yıllık enflasyon <b>${yuzde(t.yillik, 1)}</b> · ${esc(t.sonAy)} aylık <b>${yuzde(t.sonAylik, 2)}</b></span>` : '',
+      `<span>17 Eylül'de <b>131</b> fon tasfiyeye alındı${fonSayisi ? ` · listemizde <b>${fonSayisi}</b> fon` : ''}</span>`,
+      spk ? `<span>Son resmî duyuru: <b>${esc(spk.title)}</b></span>` : '',
+      `<span class="s-slogan">Hesabını sen tut. Rakamını bil.</span>`,
+    ].filter(Boolean);
+    const tek = parcalar.join('<i aria-hidden="true">●</i>');
+    // Kesintisiz kayma için içerik iki kez yazılır; ikincisi ekran okuyuculardan gizlenir.
+    el.innerHTML = `<div class="serit-ic">${tek}<i aria-hidden="true">●</i></div><div class="serit-ic" aria-hidden="true">${tek}<i aria-hidden="true">●</i></div>`;
+    saatleri();
+    const alt = document.getElementById('dramaAlt');
+    if (alt && t) alt.innerHTML = `Bu sürede enflasyon bekleyen her lirayı <b>${yuzde(t.karardan)}</b> eritti. Hesabını sen tut, rakamını bil.`;
+  }
+
+  async function tufeYukle() {
+    try {
+      const r = await fetch('https://fondefterim.github.io/v1/tufe.json', { cache: 'no-cache' });
+      const d = await r.json();
+      if (d && d.format === 1 && d.aylik) return d;
+    } catch (e) { /* internet yoksa sayfayla gelen liste */ }
+    return window.FON_TUFE || null;
+  }
+
+  async function basla() {
+    saatleri();
+    setInterval(saatleri, 1000);
+    let veri = null;
+    try { veri = window.FonVeri ? await window.FonVeri.load() : null; } catch (e) { /* duyurular yüklenemedi */ }
+    serit(veri, await tufeYukle());
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
+})();

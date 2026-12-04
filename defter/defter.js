@@ -150,6 +150,190 @@
   }
   const backupBanner = () => backupDue() ? `<div class="warnbox banner"><span><b>Yedek al.</b> ${esc(lastBackupText())} Tarayıcı verisi silinirse defter de gider; yedek dosyası kalır.</span><a class="btn primary small" href="#yedek">Yedek al</a></div>` : '';
   const fundName = f => f && f.name ? f.name : '';
+
+  // ---------- Enflasyonla erime: her alış kendi tarihinden TÜFE ile bugüne ----------
+  const DECISION_MS = Date.parse('2026-09-17T00:00:00+03:00');
+  const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  const monthLabel = ym => { const [y, m] = ym.split('-').map(Number); return `${AYLAR[m - 1]} ${y}`; };
+  // Güncel TÜFE: herkese açık veri dosyasından (her ay kendiliğinden güncellenir); yoksa sayfayla gelen liste.
+  const TUFE_URL = 'https://fondefterim.github.io/v1/tufe.json';
+  const validTufe = d => d && d.format === 1 && d.aylik && typeof d.guncel === 'string' && /^\d{4}-\d{2}$/.test(d.guncel)
+    && Object.entries(d.aylik).every(([k, v]) => /^\d{4}-\d{2}$/.test(k) && typeof v === 'number' && v > -10 && v < 30);
+  try { const c = JSON.parse(localStorage.getItem('fd-tufe') || 'null'); if (validTufe(c) && (!window.FON_TUFE || c.guncel > window.FON_TUFE.guncel)) window.FON_TUFE = c; } catch (e) { /* saklanan yok */ }
+  async function refreshTufe() {
+    if (!navigator.onLine) return false;
+    try {
+      const r = await fetch(TUFE_URL, { cache: 'no-cache' });
+      const d = await r.json();
+      if (!validTufe(d) || (window.FON_TUFE && d.guncel <= window.FON_TUFE.guncel && Object.keys(d.aylik).length <= Object.keys(window.FON_TUFE.aylik).length)) return false;
+      window.FON_TUFE = d;
+      try { localStorage.setItem('fd-tufe', JSON.stringify(d)); } catch (e) { /* özel pencere */ }
+      return true;
+    } catch (e) { return false; }
+  }
+  function tufeIndex() {
+    const T = window.FON_TUFE;
+    if (!T || !T.aylik) return null;
+    const keys = Object.keys(T.aylik).sort();
+    if (!keys.length) return null;
+    const lvl = {}; let cur = 1;
+    for (const k of keys) { const r = T.aylik[k] / 100; lvl[k] = { open: cur, rate: r }; cur *= 1 + r; }
+    return { lvl, start: keys[0], last: keys[keys.length - 1], end: cur };
+  }
+  function indexAt(ix, day) {
+    const ym = day.slice(0, 7);
+    if (ym < ix.start) return { v: 1, early: true };
+    if (ym > ix.last) return { v: ix.end };
+    const m = ix.lvl[ym]; const [y, mo, d] = day.split('-').map(Number);
+    const dim = new Date(y, mo, 0).getDate();
+    return { v: m.open * Math.pow(1 + m.rate, (d - 1) / dim) };   // ay içinde gün oranında
+  }
+  // nominal: alışların toplamı; real: bugünkü (son açıklanan aya kadar) karşılığı; loss: alım gücü kaybı.
+  function erosionOf(trades) {
+    const ix = tufeIndex();
+    if (!ix) return null;
+    let nominal = 0, real = 0, early = false;
+    for (const t of trades) {
+      if (t.side !== H.BUY) continue;
+      const amt = H.amountOf(t), day = dayOf(t.date);
+      if (!(amt > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+      const a = indexAt(ix, day);
+      if (a.early) early = true;
+      nominal += amt; real += amt * ix.end / a.v;
+    }
+    if (nominal <= 0) return null;
+    return { nominal, real, loss: 1 - nominal / real, upTo: ix.last, start: ix.start, early };
+  }
+  function elapsed() {
+    const s = Math.max(0, Math.floor((Date.now() - DECISION_MS) / 1000));
+    return { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+  }
+  const two = n => String(n).padStart(2, '0');
+  let clockTimer = null, erosionAnimated = false;
+  function startClock() {
+    clearInterval(clockTimer);
+    const el = $('#liveClock');
+    if (!el) return;
+    const tick = () => { const e = elapsed(); el.innerHTML = `${e.d}<small>gün</small>${two(e.h)}<small>sa</small>${two(e.m)}<small>dk</small>${two(e.s)}<small>sn</small>`; };
+    tick(); clockTimer = setInterval(() => { if (!document.body.contains(el)) { clearInterval(clockTimer); return; } tick(); }, 1000);
+  }
+  function animateErosion() {
+    const el = $('#erodePct');
+    if (!el) return;
+    const to = Number(el.dataset.to) || 0;
+    if (erosionAnimated || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.firstChild.textContent = pct(to); return; }
+    erosionAnimated = true;
+    const t0 = performance.now();
+    const step = now => { const k = Math.min(1, (now - t0) / 2200), e = 1 - Math.pow(1 - k, 3); el.firstChild.textContent = pct(to * e); if (k < 1) requestAnimationFrame(step); };
+    el.firstChild.textContent = pct(0); requestAnimationFrame(step);
+    for (let i = 0; i < 6; i++) {
+      const d = document.createElement('span'); d.className = 'drop';
+      d.style.left = (10 + Math.random() * 75) + '%'; d.style.animationDelay = (Math.random() * 0.8) + 's';
+      d.style.width = (4 + Math.random() * 4) + 'px'; el.appendChild(d);
+    }
+  }
+
+  // ---------- Paylaşım kartı (9:16 görsel, cihazda çizilir; hiçbir yere gönderilmez) ----------
+  const shareOpts = { theme: 'sade', hide: false, slogan: true };
+  function wrapText(ctx, text, x, y, maxW, lh) {
+    const words = text.split(' '); let line = '', yy = y;
+    for (const w of words) {
+      const t = line ? line + ' ' + w : w;
+      if (ctx.measureText(t).width > maxW && line) { ctx.fillText(line, x, yy); line = w; yy += lh; } else line = t;
+    }
+    if (line) ctx.fillText(line, x, yy);
+    return yy + lh;
+  }
+  function shareSlogan(d, o) {
+    if (!o.slogan) return '';
+    const back = pct(d.principal > 0 ? d.back / d.principal : 0);
+    return o.theme === 'carpici'
+      ? (d.er ? `ANAPARAM ${pct(d.er.loss)} ERİDİ. GERİ GELEN: YALNIZCA ${back}.` : `GERİ GELEN: YALNIZCA ${back}. BEKLİYORUZ.`)
+      : `Anaparamın yalnızca ${back} kadarı geri geldi${d.er ? '; o da enflasyonla eridi.' : '.'}`;
+  }
+  // X logosu (1200×1227 birimlik çizim)
+  const X_LOGO = typeof Path2D === 'function' ? new Path2D('M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z') : null;
+  function drawShareCard(cv, d, o) {
+    const W = 1080, Hh = 1920; cv.width = W; cv.height = Hh;
+    const c = cv.getContext('2d');
+    const hot = o.theme === 'carpici';
+    const g = hot ? c.createRadialGradient(W / 2, 0, 50, W / 2, 300, 1700) : c.createLinearGradient(0, 0, 0, Hh);
+    if (hot) { g.addColorStop(0, '#3a0d0a'); g.addColorStop(0.55, '#120606'); g.addColorStop(1, '#060202'); }
+    else { g.addColorStop(0, '#13786a'); g.addColorStop(1, '#052f2a'); }
+    c.fillStyle = g; c.fillRect(0, 0, W, Hh);
+    // Arka planda silik, hologram gibi X logosu (Fon Defterim'in X hesabı)
+    c.save(); c.translate(W - 500, Hh - 820); c.rotate(-0.12); c.scale(0.58, 0.58);
+    const holo = c.createLinearGradient(0, 0, 1200, 1227);
+    holo.addColorStop(0, '#8fe0c6'); holo.addColorStop(0.5, '#b9a6ff'); holo.addColorStop(1, '#ffb58a');
+    c.globalAlpha = hot ? 0.07 : 0.09; c.fillStyle = holo; c.fill(X_LOGO);
+    c.globalAlpha = 0.12; c.lineWidth = 3; c.strokeStyle = '#fff'; c.stroke(X_LOGO);
+    c.restore();
+    const accent = hot ? '#ff6a3d' : '#ffb58a', mint = hot ? '#f1e6e2' : '#8fe0c6';
+    const font = (w, px) => `${w} ${px}px -apple-system, "Segoe UI", Roboto, sans-serif`;
+    const P = 80; let y = 120;
+    c.fillStyle = 'rgba(255,255,255,.85)'; c.font = font(800, 34); c.fillText('FON DEFTERİM', P, y);
+    c.textAlign = 'right'; c.fillStyle = 'rgba(255,255,255,.6)'; c.font = font(600, 32);
+    c.fillText(new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }), W - P, y); c.textAlign = 'left';
+    y = 230; c.fillStyle = 'rgba(255,255,255,.8)'; c.font = font(500, 44); c.fillText('Fonlara yatırdığım anapara', P, y);
+    y += 130; c.fillStyle = '#fff'; c.font = font(850, o.hide ? 96 : 124); c.fillText(o.hide ? 'Tutar gizli' : tl(d.principal).replace(/,\d\d TL$/, ' TL'), P, y);
+    if (d.er) {
+      y += 110; c.fillStyle = 'rgba(255,255,255,.8)'; c.font = font(500, 44); c.fillText('Enflasyon anaparamı eritti', P, y);
+      y += 130; c.fillStyle = accent; c.font = font(850, 140); c.fillText(pct(d.er.loss), P, y);
+      y += 64; c.fillStyle = 'rgba(255,255,255,.75)'; c.font = font(400, 36);
+      y = wrapText(c, `Aynı parayla bugün ${pct(d.er.loss)} daha az şey alınıyor.` + (o.hide ? '' : ` Bugünkü karşılığı ${tl(d.er.real).replace(/,\d\d TL$/, ' TL')}.`), P, y, W - 2 * P, 48);
+    }
+    y += 40; c.fillStyle = 'rgba(255,255,255,.8)'; c.font = font(500, 44); c.fillText('Bugüne kadar geri gelen', P, y);
+    y += 100; c.fillStyle = '#fff'; c.font = font(850, 80); c.fillText(o.hide ? 'Tutar gizli' : tl(d.back).replace(/,\d\d TL$/, ' TL'), P, y);
+    const share = d.principal > 0 ? d.back / d.principal : 0;
+    c.textAlign = 'right'; c.fillStyle = mint; c.font = font(850, 80); c.fillText(pct(share), W - P, y); c.textAlign = 'left';
+    y += 40; c.fillStyle = 'rgba(255,255,255,.15)'; roundRect(c, P, y, W - 2 * P, 26, 13); c.fill();
+    c.fillStyle = mint; roundRect(c, P, y, Math.max(26, (W - 2 * P) * Math.min(1, share)), 26, 13); c.fill();
+    if (d.er) {
+      y += 70; c.fillStyle = hot ? 'rgba(255,80,40,.12)' : 'rgba(0,0,0,.25)'; roundRect(c, P - 20, y, W - 2 * P + 40, 210, 36); c.fill();
+      c.fillStyle = accent; c.font = font(800, 30); c.fillText('ARADAKİ FARK', P + 20, y + 62);
+      c.fillStyle = '#fff'; c.font = font(850, 76); c.fillText(o.hide ? pct(1 - d.back / d.er.real) + ' eksik' : tl(d.er.real - d.back).replace(/,\d\d TL$/, ' TL'), P + 20, y + 150);
+      c.fillStyle = 'rgba(255,255,255,.65)'; c.font = font(400, 30); c.fillText('enflasyonla eriyen ve henüz ödenmeyen', P + 20, y + 192);
+      y += 210;
+    }
+    const e = elapsed();
+    y += 84; c.fillStyle = 'rgba(255,255,255,.75)'; c.font = font(500, 40); c.fillText('Tasfiye kararından bu yana', P, y);
+    y += 100; c.fillStyle = '#fff'; c.font = font(850, 100); c.fillText(`${e.d} gün`, P, y);
+    const sl = shareSlogan(d, o);
+    if (sl) { y += 80; c.fillStyle = hot ? '#ff6a3d' : '#8fe0c6'; c.font = font(850, hot ? 44 : 46); y = wrapText(c, sl, P, y, W - 2 * P, 58); }
+    // Altta sade bir satır: daha fazla ayrıntı uygulamada (reklam gibi durmasın, küçük ve silik)
+    const by = Hh - 236;
+    c.lineWidth = 1.5; c.strokeStyle = 'rgba(255,255,255,.18)'; roundRect(c, P - 14, by, W - 2 * P + 28, 84, 22); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.78)'; c.font = font(700, 28); c.fillText('Daha fazla detay Fon Defterim uygulamasında', P + 8, by + 38);
+    c.fillStyle = hot ? 'rgba(255,176,138,.8)' : 'rgba(143,224,198,.8)'; c.font = font(500, 24); c.fillText("App Store'da ücretsiz  ·  fondefterim.com", P + 8, by + 70);
+    // X hesabı: küçük logo ve adres
+    c.save(); c.translate(P, Hh - 146); c.scale(0.03, 0.03); c.fillStyle = 'rgba(255,255,255,.85)'; c.fill(X_LOGO); c.restore();
+    c.fillStyle = 'rgba(255,255,255,.85)'; c.font = font(700, 32); c.fillText('@fondefterimcom', P + 50, Hh - 116);
+    c.fillStyle = 'rgba(255,255,255,.5)'; c.font = font(400, 26); c.fillText('Kişinin kendi kayıtlarından hesaplanır, resmî değildir.' + (d.er ? ` TÜFE: ${monthLabel(d.er.upTo)}'a kadar.` : ''), P, Hh - 64);
+  }
+  function roundRect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function openShare(d) {
+    const dlg = $('#dlg');
+    const opt = (k, v, label) => `<button type="button" class="chip" data-so="${k}" data-sv="${v}" aria-pressed="${shareOpts[k] === v}">${label}</button>`;
+    dlg.innerHTML = `<div class="in share-dlg">
+        <h2>Paylaşım kartı</h2>
+        <div class="chips">${opt('theme', 'sade', 'Sade')}${opt('theme', 'carpici', 'Çarpıcı')}${opt('hide', true, 'Tutarları gizle')}${opt('hide', false, 'Tutarları göster')}${opt('slogan', true, 'Slogan')}${opt('slogan', false, 'Slogansız')}</div>
+        <canvas id="shareCv" aria-label="Paylaşım kartı önizlemesi"></canvas>
+        <p class="muted small">Görsel bu cihazda çizilir; hiçbir yere gönderilmez. Ad, aracı kurum ya da fon adı yer almaz.</p>
+        <div class="actions"><button class="btn ghost" type="button" id="shClose">Kapat</button><button class="btn ghost" type="button" id="shSave">Görseli indir</button><button class="btn primary" type="button" id="shShare">Paylaş</button></div>
+      </div>`;
+    const cv = $('#shareCv', dlg);
+    const redraw = () => { drawShareCard(cv, d, shareOpts); $$('[data-so]', dlg).forEach(b => b.setAttribute('aria-pressed', String(shareOpts[b.dataset.so]) === b.dataset.sv)); };
+    $$('[data-so]', dlg).forEach(b => b.onclick = () => { const v = b.dataset.sv; shareOpts[b.dataset.so] = v === 'true' ? true : v === 'false' ? false : v; redraw(); });
+    const blob = () => new Promise(r => cv.toBlob(r, 'image/png'));
+    $('#shClose', dlg).onclick = () => dlg.close();
+    $('#shSave', dlg).onclick = async () => { const b = await blob(); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'fon-defterim-durumum.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+    $('#shShare', dlg).onclick = async () => {
+      const b = await blob(); const file = new File([b], 'fon-defterim-durumum.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: 'Kendi hesabını sen de tut: fondefterim.com · X: @fondefterimcom' }); } catch (e) { /* vazgeçildi */ } }
+      else $('#shSave', dlg).click();
+    };
+    redraw(); dlg.showModal();
+  }
   const sideTag = s => s === H.BUY ? '<span class="tag buy">Alış</span>' : '<span class="tag sell">Satış</span>';
   const tradeLine = t => H.isAmountOnly(t) ? `${tl(t.enteredAmount)} <span class="tag">yalnızca tutar</span>` : `${plain.format(t.units)} × ${plain.format(t.unitPrice)} = ${tl(H.amountOf(t))}`;
 
@@ -172,8 +356,25 @@
       const basisNote = (sel === 'net') !== (basis() === 'Net yatırım')
         ? `<div class="foot">Dava hesabı ${esc(basis().toLocaleLowerCase('tr-TR'))} esasına göre yapılıyor (Ayarlar).</div>` : '';
       const headline = r.isBaseNonPositive ? 'Esas sıfır: satışlarla geri alınmış' : r.isComplete ? 'Tamamı geri geldi' : 'Geri gelen';
+      // Anapara: fonlara cebinden koyduğun toplam para (bütün alışlar); satışlar düşülmez.
+      const principal = pos.reduce((t, x) => t + (x.amountBought || 0), 0);
+      const backShare = principal > 0 ? s.totalReceived / principal : null;
+      const er = erosionOf(p.trades);
+      VIEWS.ozet.shareData = { principal, back: s.totalReceived, er };
       return `
         ${backupBanner()}
+        <section class="principal-card" aria-label="Toplam anapara">
+          <div class="pc-head"><span class="lbl">Toplam anapara</span><button class="share-btn" type="button" id="shareBtn">Paylaş</button></div>
+          <div class="amt">${tl(principal)}</div>
+          <div class="c">Fonlara cebinden koyduğun toplam para (bütün alışlar)</div>
+          <div class="pc-back"><div><div class="t">Bugüne kadar geri gelen</div><div class="v">${tl(s.totalReceived)}</div></div><div class="p">${pct(backShare, 1)}</div></div>
+          <div class="pc-bar"><i style="width:${Math.min(100, (backShare || 0) * 100).toFixed(1)}%"></i></div>
+          <div class="pc-note">anaparaya göre · bekleyen ${tl(Math.max(0, principal - s.totalReceived))}</div>
+          ${er ? `<div class="pc-erode"><div class="pct" id="erodePct" data-to="${er.loss}">${pct(er.loss)}</div>
+            <div class="t"><b>Enflasyon anaparanı eritti.</b> Aynı parayla bugün ${pct(er.loss)} daha az şey alınıyor. Anaparanın bugünkü karşılığı <b>${tl(er.real)}</b>.
+            <small>TÜİK TÜFE ile, her alış kendi tarihinden ${monthLabel(er.upTo)} sonuna kadar${er.early ? `; ${monthLabel(er.start)} öncesi alışlar o aydan itibaren` : ''}. Tahminidir.</small></div></div>` : ''}
+          <div class="pc-clock"><span>Tasfiye kararından bu yana</span><b id="liveClock"></b></div>
+        </section>
         <section class="hero-card" aria-label="Kalan alacak">
           <div class="lbl">Kalan alacağım</div>
           <div class="seg" role="group" aria-label="Hesap esası">
@@ -187,10 +388,9 @@
           ${basisNote}
         </section>
         <div class="grid2">
-          <div class="tile"><div class="t">Net yatırım</div><div class="v">${tl(s.totalNetInvestment)}</div><div class="c">yatırılan − çekilen</div></div>
-          <div class="tile"><div class="t">16.09.2026 değeri</div><div class="v">${tl(s.totalValue1609)}</div><div class="c">${unitsMissing ? 'eksik: adedi girilmeyen fon var' : 'kalan adet × fiyat'}</div></div>
-          <div class="tile"><div class="t">Kâr / zarar</div><div class="v ${unitsMissing ? '' : s.profitLoss < 0 ? 'neg' : 'pos'}">${unitsMissing ? '–' : tl(s.profitLoss)}</div><div class="c">${unitsMissing ? '16.09 adedi girilince' : '16.09 değeri − net yatırım'}</div></div>
+          <div class="tile"><div class="t">Net yatırım</div><div class="v">${tl(s.totalNetInvestment)}</div><div class="c">anapara − tasfiye öncesi çekilen</div></div>
           <div class="tile"><div class="t">Alınan ödemeler</div><div class="v">${tl(s.totalReceived)}</div><div class="c">tasfiyeden gelen</div></div>
+          <div class="tile wide"><div class="t">16.09.2026 değeri</div><div class="v">${tl(s.totalValue1609)}</div><div class="c">${unitsMissing ? 'eksik: adedi girilmeyen fon var' : 'kalan adet × fiyat'}</div></div>
         </div>
         ${after.length ? `<div class="warnbox"><b>16.09.2026'dan sonra tarihli ${after.length} işlem var.</b> Tasfiye kararından sonraki alım-satımlar normalde olmaz; tarihleri kontrol et. Tasfiyeden gelen paraları işlem olarak değil, ödeme olarak gir.</div>` : ''}
         ${missingPrice.length ? `<div class="warnbox"><b>16.09 fiyatı yok:</b> ${missingPrice.map(x => `<a href="#fon/${esc(x.fund.code)}">${esc(x.fund.code)}</a>`).join(', ')}. Fon sayfasından ekstrendeki 16.09 fiyatını gir; girilene kadar 16.09 değeri 0 sayılır.</div>` : ''}
@@ -199,16 +399,21 @@
         <ul class="list">${bars.map(x => {
           const fr = H.fundRecovery(x, sel);
           return `<li><a class="it fundbar" href="#fon/${esc(x.fund.code)}" style="display:block">
-            <div class="top"><span><b>${esc(x.fund.code)}</b> <small class="muted">${esc(fundName(x.fund)).slice(0, 40)}</small></span><span>${tl(fr.remaining)}</span></div>
+            <div class="top"><span><b>${esc(x.fund.code)}</b> <small class="muted">${esc(fundName(x.fund)).slice(0, 40)}</small></span><span class="ana"><small>Anapara</small> ${tl(x.amountBought)}</span></div>
             <div class="bar dark"><i style="width:${(fr.fraction * 100).toFixed(1)}%"></i></div>
-            <div class="sum-line"><span>Alınan ${tl(fr.received)}</span><span>${fr.isBaseNonPositive ? '' : pct(fr.ratio)} geri geldi</span></div></a></li>`;
+            <div class="sum-line"><span>Alınan ${tl(fr.received)}</span><span>${fr.isBaseNonPositive ? '' : pct(fr.ratio)} geri geldi</span></div>
+            <div class="sum-line"><span>Kalan alacak <b>${tl(fr.remaining)}</b></span><span>Net yatırım ${tl(x.netInvestment)}</span></div>
+            ${sel === 'net' ? '' : `<div class="sum-line muted"><span></span><span>16.09 değeri ${tl(x.value1609)}</span></div>`}</a></li>`;
         }).join('')}</ul>` : ''}
         ${recent.length ? `<h2>Son ödemeler</h2><ul class="list">${recent.map(a => `<li><a class="it" href="#ekle/odeme/${esc(a.payment.id)}">
           <span class="l"><b>${esc(a.payment.fundCode)} · ${esc(a.payment.kind || 'Ödeme')}</b><small>${showDay(dayOf(a.payment.date))}${a.payment.broker ? ' · ' + esc(a.payment.broker) : ''}</small></span>
           <span class="r">${tl(a.payment.amount)}${a.toValue1609 != null ? `<small>16.09 değerinin ${pct(a.toValue1609)}</small>` : ''}</span></a></li>`).join('')}</ul>` : ''}
+        <div class="box pl-line"><span>Kâr / zarar <small class="muted">16.09 değeri − net yatırım</small></span><b class="${unitsMissing ? '' : s.profitLoss < 0 ? 'neg' : 'pos'}">${unitsMissing ? '16.09 adedi girilince' : tl(s.profitLoss)}</b></div>
         <p class="foot-note">Hukuki ya da yatırım tavsiyesi değildir. Resmî tutarları tasfiye süreci belirler; buradaki rakam kontrol amaçlıdır.</p>`;
     },
     bind() {
+      startClock(); animateErosion();
+      const sb = $('#shareBtn'); if (sb) sb.onclick = () => openShare(VIEWS.ozet.shareData);
       $$('[data-hb]').forEach(b => b.onclick = async () => { meta.heroBasis = b.dataset.hb; await D.setMeta({ heroBasis: b.dataset.hb }); render(); });
     },
   };
@@ -539,6 +744,7 @@
           <span class="muted small">Fon Mağduru Hesap Defteri (v1.x) Excel'i, aracı kurum dökümü ya da PDF ekstreler (birden çok PDF birlikte seçilebilir). Dosya bu cihazdan çıkmaz.</span>
           <input type="file" id="impFile" multiple accept=".xlsx,.xlsm,.csv,.txt,.tsv,.pdf,application/pdf,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
         </label>
+        <p class="small muted tip-oneri"><b>En kesin sonuç için küçük bir öneri:</b> İşlemlerini bir kereliğine <a href="#ekle">elle girmek</a> en doğru yoldur. Pek çok kurumun ekstresini tanıyoruz, ama her kurumun düzeni farklı; ara sıra bir satır eksik ya da yanlış okunabilir. Dosyadan aktarırsan sonucu bir kez ekstrenle karşılaştırman yeterli.</p>
         <div id="impMsg" class="small" style="margin:10px 0">${imp.msg}</div>
         ${body}`;
     },
@@ -583,13 +789,19 @@
     }
   }
   async function openPDFs(list, setMsg) {
-    const r = await IA.readPDFs(list, pdfFunds(), (k, name) => setMsg(`${list.length > 1 ? `${k + 1}/${list.length} · ` : ''}${esc(name)} okunuyor… (ilk PDF'te okuyucu birkaç saniyede yüklenir)`));
+    // Aracı kurumu boş eski kayıtların fonları: tahmin edilen kurum (Tera) bunlara yazılmaz, hesap bölünmesin.
+    const unlabeled = new Set(profile().trades.filter(t => !H.brokerClean(t.broker)).map(t => t.fundCode));
+    const r = await IA.readPDFs(list, pdfFunds(), (k, name) => setMsg(`${list.length > 1 ? `${k + 1}/${list.length} · ` : ''}${esc(name)} okunuyor… (ilk PDF'te okuyucu birkaç saniyede yüklenir)`), unlabeled);
     imp.pdf = { rows: r.trades.map(t => Object.assign(t, { on: !!(t.code && t.side) })), info: r, names: list.map(x => x.name) };
     const bits = [`${list.length > 1 ? list.length + ' ekstre' : '<b>' + esc(list[0].name) + '</b>'} okundu (${r.pages} sayfa${r.brokers.size ? ', ' + esc([...r.brokers].join(', ')) : ''}). Dosya bu cihazdan çıkmadı.`];
     bits.push(r.trades.length ? `Tasfiyedeki fonlarda <b>${r.trades.length}</b> işlem bulundu; ekstrenle karşılaştır.` : 'Tasfiyedeki fonlarda işlem bulunamadı.');
     if (r.dup) bits.push(`Birden fazla ekstrede geçen ${r.dup} işlem bir kez sayıldı.`);
     if (r.others.size) bits.push(`Listede olmayan ${r.others.size} kıymet (ör. ${esc([...r.others].slice(0, 4).join(', '))}) alınmadı.`);
     if (r.unread) bits.push(`${r.unread} satır işleme çevrilemedi (virman, masraf, bakiye gibi).`);
+    if (r.tax) bits.push(`${r.tax} stopaj (vergi) satırı işlem sayılmadı.`);
+    if (r.blocked) bits.push(`<b>${r.blocked} PBLK satış</b> alınmadı: MKK'da gerçekleşmemiş olabilir; gerçekleştiyse elle ekle.`);
+    if (r.notDone) bits.push(`${r.notDone} iptal edilmiş ya da bekleyen emir işlem sayılmadı.`);
+    if (r.trades.some(t => t.side === 'sell')) bits.push('Satışları MKK kaydınla karşılaştır; ekstrede görünen bir satış gerçekleşmemiş olabilir.');
     imp.msg = bits.join(' ');
     render();
   }
@@ -655,7 +867,7 @@
     imp.idx = i;
     const rows = imp.sheets[i].rows;
     imp.h = IA.headerRow(rows);
-    if (/ödeme|odeme/i.test(imp.sheets[i].name)) imp.kind = 'payments';
+    imp.kind = IA.guessKind(rows, imp.h, imp.sheets[i].name === 'CSV' ? imp.file : imp.sheets[i].name);
     imp.map = IA.guess(rows, imp.h, imp.kind);
   }
   function genericResult() {
@@ -682,6 +894,9 @@
       <div class="hint">Sütunlar başlıklara bakılarak tahmin edildi; yanlışsa buradan düzelt. ${imp.kind === 'trades' ? 'Tutar yoksa adet × birim fiyat kullanılır; yalnızca tutar varsa işlem tutarla kaydedilir. İşlem sütunu yoksa eksi tutar satış sayılır.' : ''}</div>
     </div>
     ${miss.length ? `<div class="warnbox"><b>Eksik sütun:</b> ${miss.map(f => esc(IA.LABELS[f])).join(', ')}</div>` : ''}
+    ${res.blocked ? `<div class="warnbox"><b>${res.blocked} satış kaydı</b> alınmadı: paylar bloke (PBLK), satış MKK'da gerçekleşmemiş görünüyor.</div>` : ''}
+    ${res.blockedProceeds ? `<div class="warnbox"><b>${res.blockedProceeds} satışın</b> bedeli bloke görünüyor. Satış kaydedilir; aracı kurumda kalan tutarı ayrıca takip et.</div>` : ''}
+    ${imp.kind === 'trades' && IA.guessKind(rows, imp.h, imp.sheets[imp.idx].name === 'CSV' ? imp.file : imp.sheets[imp.idx].name) === 'payments' ? `<div class="warnbox"><b>Bu dosya bir ödeme listesine benziyor.</b> Ödemeleri alış olarak eklememek için "Tasfiye ödemeleri"ni seç.</div>` : ''}
     <div class="okbox"><b>${n}</b> ${imp.kind === 'trades' ? 'işlem' : 'ödeme'} okunabildi.${res.unknownCodes.size ? ` Listede olmayan fon: ${esc([...res.unknownCodes].slice(0, 8).join(', '))} (kendi fonun olarak eklenir).` : ''}</div>
     ${res.skipped.length ? `<details class="box small"><summary>Alınmayan satır: ${res.skipped.length}</summary><ul>${res.skipped.slice(0, 60).map(([r, w]) => `<li>Satır ${r}: ${esc(w)}</li>`).join('')}</ul></details>` : ''}
     ${n ? previewTable(imp.kind === 'trades' ? res.trades : res.payments, imp.kind) : ''}
@@ -1143,6 +1358,7 @@
     window.addEventListener('hashchange', render);
     if (first || !ledger.acceptedDisclaimer) welcome();
     refreshCatalog().then(changed => { if (changed) render(); });
+    refreshTufe().then(changed => { if (changed) render(); });
     window.addEventListener('online', () => refreshCatalog().then(c => { if (c) render(); }));
   }
 

@@ -25,8 +25,9 @@
 <link rel="icon" href="/img/simge.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="stil.css?v=20261120b">
+<link rel="stylesheet" href="dramatik.css?v=20261204b">
 </head>
-<body>
+<body class="dramatik gecis">
 
 <header class="top">
   <div class="wrap" data-nosnippet>
@@ -69,7 +70,8 @@
         <span class="muted small">ya da buraya sürükle · birden fazla PDF ekstre seçebilirsin · dosya başına en fazla 15 MB</span>
         <input id="file" type="file" multiple accept=".xlsx,.csv,.txt,.pdf,text/csv,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
       </label>
-      <p id="fileStatus" class="muted small" aria-live="polite">Aracı kurum PDF ekstreleri (Midas, Tera ve benzerleri, İş Bankası hesap özeti), Fon Mağduru Hesap Defteri (Excel) biçimi ve <a href="sablon/islemler-sablonu.csv" download>Fon Defterim şablonu</a> doğrudan tanınır. Başka tablolarda sütunları aşağıdan seçebilirsin. Ekstreyi kurumdan nasıl alacağını <a href="ekstre.html">ekstre rehberinde</a> anlattık.</p>
+      <p id="fileStatus" class="muted small" aria-live="polite">Aracı kurum PDF ekstreleri (Midas, Tera ve benzerleri, İş Bankası hesap özeti, Yapı Kredi işlem ekstresi), Fon Mağduru Hesap Defteri (Excel) biçimi ve <a href="sablon/islemler-sablonu.csv" download>Fon Defterim şablonu</a> doğrudan tanınır. Başka tablolarda sütunları aşağıdan seçebilirsin. Ekstreyi kurumdan nasıl alacağını <a href="ekstre.html">ekstre rehberinde</a> anlattık.</p>
+      <p class="muted small"><b>En kesin sonuç için küçük bir öneri:</b> İşlemlerini bir kereliğine “Elle” sekmesinden girmek en doğru yoldur. Pek çok kurumun ekstresini tanıyoruz, ama her kurumun düzeni farklı; ara sıra bir satır eksik ya da yanlış okunabilir. Dosyadan aktarırsan sonucu bir kez ekstrenle karşılaştırman yeterli.</p>
 
       <div id="mapWrap" hidden>
         <h2 class="h3">Sütunlar</h2>
@@ -146,8 +148,8 @@
 </footer>
 
 <script src="fon-listesi.js?v=20261114c"></script>
-<script src="pdf-ekstre.js?v=20261124a"></script>
-<script src="ice-aktar.js?v=20261124a"></script>
-<script src="hesapla.js?v=20261124a"></script>
+<script src="pdf-ekstre.js?v=20261204b"></script>
+<script src="ice-aktar.js?v=20261204b"></script>
+<script src="hesapla.js?v=20261204b"></script>
 </body>
 </html>

@@ -24,6 +24,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>document.documentElement.classList.replace("no-js","js")</script>
 <link rel="stylesheet" href="stil.css?v=20261124b">
+<link rel="stylesheet" href="dramatik.css?v=20261204b">
 <style>
 /* App Store QR kodu: yalnızca fareli büyük ekranlarda (bilgisayar) görünür; telefonda gizli. */
 .qr-masaustu { display: none; }
@@ -44,7 +45,7 @@
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Fon Defterim", "operatingSystem": "iOS, iPadOS", "applicationCategory": "FinanceApplication", "inLanguage": "tr", "url": "https://apps.apple.com/app/id6836281635", "downloadUrl": "https://apps.apple.com/app/id6836281635", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}, "publisher": {"@id": "https://fondefterim.com/#kurulus"}}</script>
 </head>
-<body>
+<body class="dramatik">
 
 <header class="top">
   <div class="wrap" data-nosnippet>
@@ -62,12 +63,18 @@
     </nav>
   </div>
 </header>
+<div class="serit" id="serit" role="marquee" aria-label="Güncel durum"><div class="serit-ic"><span class="s-hot">Tasfiye kararından bu yana <b data-saat="kisa"></b></span></div></div>
 
 <main>
   <section class="hero2">
     <div class="wrap hero2-grid">
       <div class="hero2-text">
         <span class="tag-light">Türkiye'deki fon mağdurları için, mağdurlar tarafından</span>
+        <div class="drama">
+          <div class="drama-l">Tasfiye kararından bu yana</div>
+          <div class="drama-saat" data-saat="uzun"></div>
+          <div class="drama-alt" id="dramaAlt">Bekledikçe paramız eriyor. Hesabını sen tut, rakamını bil.</div>
+        </div>
         <h1>Tasfiyedeki fonlarda hesabını sen tut.</h1>
         <p class="lead">Net yatırımın, tasfiyeden gelen ödemeler ve kalan alacağın tek yerde. Ücretsiz, reklamsız; kayıtların yalnızca cihazında kalır.</p>
         <div class="store-row">
@@ -125,7 +132,7 @@
 
   <section class="stats-band">
     <div class="wrap stats">
-      <div><b id="fundCount">72</b><span>tasfiyedeki fon listede</span></div>
+      <div><b id="fundCount">72</b><span>fon takip listemizde</span></div>
       <div><b>0 TL</b><span>ücretsiz, reklamsız</span></div>
       <div><b>Hiç</b><span>kişisel veri toplanmaz</span></div>
       <div><b>Excel</b><span>CSV ve PDF ekstreden aktarım</span></div>
@@ -284,6 +291,8 @@
 <script src="ortak.js?v=20261114a"></script>
 <script src="veri.js?v=20261114a"></script>
 <script src="anim.js?v=20261114a"></script>
+<script src="tufe.js?v=20261204a"></script>
+<script src="dramatik.js?v=20261204a"></script>
 <script>
 (async function () {
   const box = document.getElementById('latest');

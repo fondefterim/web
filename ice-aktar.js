@@ -289,7 +289,8 @@ window.FonIceAktar = (function () {
     return out;
   }
   function sideRatio(rows, col, h) {
-    const vals = colValues(rows, col, h);
+    // Aynı sütunda ödeme ve stopaj gibi satırlar da olabilir (hesap özeti); oran onlarsız hesaplanır.
+    const vals = colValues(rows, col, h).filter(v => !isPaymentText(v) && !isCashMovementText(v));
     if (!vals.length) return 0;
     return vals.filter(v => parseNumber(v) == null && side(v) != null).length / vals.length;
   }
@@ -323,6 +324,15 @@ window.FonIceAktar = (function () {
     return m;
   }
 
+  // GenericImporter.guessKind: dosya/sayfa adında "ödeme" ya da yalnızca ödeme sütunları → 'payments'
+  function guessKind(rows, h, name) {
+    if (norm(name).includes('odeme')) return 'payments';
+    const heads = Array.from({ length: colCount(rows) }, (_, c) => norm(cellString(cellAt(rows, h, c)) || ''));
+    const pay = heads.some(t => t.includes('odeme'));
+    const trade = heads.some(t => ['adet', 'miktar', 'pay adedi', 'nominal', 'fiyat', 'alis', 'satis'].some(k => t.includes(k)));
+    return pay && !trade ? 'payments' : 'trades';
+  }
+
   // ColumnMapping.missing
   function missing(m, kind) {
     const out = [];
@@ -343,7 +353,35 @@ window.FonIceAktar = (function () {
     return {
       asset: find(['varlik tipi', 'varlik turu', 'varlik sinifi', 'urun tipi', 'urun turu', 'enstruman tipi', 'enstruman turu', 'menkul tipi', 'menkul turu', 'kiymet turu', 'asset type', 'asset class']),
       cur: find(['para birimi', 'doviz cinsi', 'doviz', 'pb', 'currency']),
+      status: find(['durum', 'emir durumu', 'islem durumu', 'statu', 'status', 'gerceklesme durumu']),
     };
+  }
+  // GenericImporter.rowStatus / isBlockedText / isPaymentText / isCashMovementText / nonPaymentReason
+  // "PBLK": paylar MKK'da bloke, satış gerçekleşmemiş. "Bloke/Blokeli" durumu ise bedelin bloke olduğunu anlatır (satış alınır).
+  const isBlockedText = v => norm(v).includes('pblk');
+  function rowStatus(v) {
+    const n = norm(v);
+    if (!n) return 'ok';
+    if (isBlockedText(v)) return 'blocked';
+    const not = ['gerceklesmedi', 'gerceklesmemis', 'iptal', 'reddedil', 'red ', 'basarisiz', 'cancel', 'reject', 'failed',
+      'beklemede', 'bekliyor', 'pending', 'iletilmedi', 'gecersiz'];
+    if (not.some(k => n.includes(k)) || n === 'red') return 'not';
+    return n.includes('bloke') ? 'proceeds' : 'ok';
+  }
+  const isPaymentText = v => { const n = norm(v); return n.includes('odeme') || n.includes('tasfiye') || n.includes('dagitim') || n.includes('payment'); };
+  const isCashMovementText = v => { const n = norm(v); return ['stopaj', 'vergi', 'nakit giris', 'para yatir', 'para cek', 'virman', 'devir', 'temerrut', 'komisyon', 'masraf', 'bsmv', 'faiz', 'havale', 'eft'].some(k => n.includes(k)); };
+  function nonPaymentReason(v) {
+    const raw = String(v == null ? '' : v).trim();
+    if (!norm(raw) || isPaymentText(raw)) return null;
+    return isBlockedText(raw) || norm(raw).includes('bloke') || isCashMovementText(raw) || side(raw) != null ? `ödeme değil (${raw})` : null;
+  }
+  // GenericImporter.transactionTypeColumn
+  function typeColumn(rows, h, map) {
+    const used = new Set(Object.values(map));
+    const keys = ['islem', 'islem turu', 'islem tipi', 'islem yonu', 'hareket', 'hareket turu', 'alis/satis', 'tur', 'tip', 'type'];
+    const heads = Array.from({ length: colCount(rows) }, (_, c) => norm(cellString(cellAt(rows, h, c)) || ''));
+    const i = heads.findIndex((t, col) => !used.has(col) && keys.includes(t) && !t.includes('tarih'));
+    return i < 0 ? null : i;
   }
   const isFundType = v => { const n = norm(v); return !n || n.includes('fon') || n.includes('fund'); };
   const isTL = v => { const n = norm(v).replace(/\s/g, ''); return !n || ['tl', 'try', '₺', 'turklirasi', 'trl'].includes(n); };
@@ -351,8 +389,9 @@ window.FonIceAktar = (function () {
   // GenericImporter.parse → { trades, payments, skipped: [[satır, neden]], unknownCodes }
   // Kayıtlar uygulamanın biçimindedir; tarih "yyyy-mm-dd" (day) olarak döner.
   function parseRecords(rows, h, m, kind, catalogCodes) {
-    const r = { trades: [], payments: [], skipped: [], unknownCodes: new Set() };
+    const r = { trades: [], payments: [], skipped: [], unknownCodes: new Set(), blocked: 0, blockedProceeds: 0 };
     const fc = filterCols(rows, h, m);
+    const typeCol = kind === 'payments' ? (m.kind != null ? m.kind : typeColumn(rows, h, m)) : m.side;
     const str = (row, c) => cellString(cellAt(rows, row, c));
     const nm = (row, c) => cellNumber(cellAt(rows, row, c));
     for (let row = h + 1; row < rows.length; row++) {
@@ -362,6 +401,21 @@ window.FonIceAktar = (function () {
       if (!rawCode && (dateCell == null || dateCell === '')) continue;
       if (fc.asset != null) { const v = str(row, fc.asset); if (v != null && !isFundType(v)) { r.skipped.push([excelRow, `fon değil (${v.trim()})`]); continue; } }
       if (fc.cur != null) { const v = str(row, fc.cur); if (v != null && !isTL(v)) { r.skipped.push([excelRow, `TL dışı (${v.trim()})`]); continue; } }
+      // Durum sütunu: gerçekleşmemiş ya da iptal edilmiş emirler hesaba katılmaz.
+      if (fc.status != null) {
+        const v = str(row, fc.status);
+        if (v != null) {
+          const st = rowStatus(v);
+          if (st === 'not') { r.skipped.push([excelRow, `gerçekleşmedi (${v.trim()})`]); continue; }
+          if (st === 'blocked') { if (kind === 'trades') r.blocked++; r.skipped.push([excelRow, `paylar bloke, satış gerçekleşmemiş (${v.trim()})`]); continue; }
+          if (st === 'proceeds' && kind === 'trades' && side(str(row, m.side)) === 'sell') r.blockedProceeds++;
+        }
+      }
+      const typeText = str(row, typeCol) || '';
+      if (kind === 'trades' && (isBlockedText(typeText) || isBlockedText(str(row, m.note) || ''))) {
+        r.blocked++; r.skipped.push([excelRow, `paylar bloke, satış gerçekleşmemiş (${typeText.trim()})`]); continue;
+      }
+      if (kind === 'payments') { const why = nonPaymentReason(typeText); if (why) { r.skipped.push([excelRow, why]); continue; } }
       const day = cellDay(dateCell);
       if (!day) { r.skipped.push([excelRow, 'tarih okunamadı']); continue; }
       const code = resolveFundCode(rawCode, catalogCodes);
@@ -373,7 +427,7 @@ window.FonIceAktar = (function () {
         const amount = nm(row, m.amount);
         let s = side(str(row, m.side));
         if (s == null && m.side == null) s = ((units ?? amount ?? 0) < 0) ? 'sell' : 'buy';
-        if (!s) { r.skipped.push([excelRow, 'Alış/Satış anlaşılamadı']); continue; }
+        if (!s) { r.skipped.push([excelRow, isPaymentText(typeText) ? 'ödeme satırı; Tasfiye ödemeleri olarak içe aktar' : 'Alış/Satış anlaşılamadı']); continue; }
         units = units == null ? null : Math.abs(units);
         price = price == null ? null : Math.abs(price);
         const amt = amount == null ? null : Math.abs(amount);
@@ -494,9 +548,10 @@ window.FonIceAktar = (function () {
 
   // ---------- PDF ekstreler (pdf-ekstre.js) ----------
   // list: [{ name, buf }]; funds: [{c, n, p}] → { trades: [{day, code, side, units, price, amount, broker}], pages, brokers, others, unread, dup }
-  async function readPDFs(list, funds, progress) {
+  // unlabeled: defterde aracı kurumu boş eski kaydı olan fon kodları; tahmin edilen kurum (Tera) o fonlara yazılmaz.
+  async function readPDFs(list, funds, progress, unlabeled) {
     if (!window.FonPDF) throw new Error('PDF okuyucu yüklenemedi. Sayfayı yenileyip tekrar dene.');
-    const out = { trades: [], pages: 0, brokers: new Set(), others: new Set(), unread: 0, dup: 0 };
+    const out = { trades: [], pages: 0, brokers: new Set(), others: new Set(), unread: 0, dup: 0, tax: 0, blocked: 0, notDone: 0 };
     const seen = new Set();
     for (let k = 0; k < list.length; k++) {
       const { name, buf } = list[k];
@@ -506,10 +561,15 @@ window.FonIceAktar = (function () {
       catch (e) { throw new Error(`${name}: ${e.message || 'okunamadı'}`); }
       out.pages += res.pages;
       const r = window.FonPDF.scan(res.lines, funds, num);
+      if (!r.broker && r.guess && !r.candidates.some(c => c.code && unlabeled && unlabeled.has(c.code))) r.broker = r.guess;
       if (r.broker) out.brokers.add(r.broker);
       r.others.forEach(o => out.others.add(o));
       out.unread += r.unread.length;
+      out.tax += (r.tax || []).length;
+      out.notDone += (r.notDone || []).length;
       for (const c of r.candidates) {
+        // "Bloke" ya da "PBLK" yazan satış MKK'da gerçekleşmemiş olabilir: eklenmez, kullanıcıya söylenir.
+        if (c.blocked) { out.blocked++; continue; }
         const key = [c.date, c.code, c.side, Math.round(c.units * 1e4), Math.round(c.amount * 100), r.broker || ''].join('|');
         if (seen.has(key)) { out.dup++; continue; }
         seen.add(key);
@@ -520,8 +580,8 @@ window.FonIceAktar = (function () {
   }
 
   return {
-    MAX_FILE, norm, num, parseNumber, cellString, cellNumber, cellDay, serialDay, dateKey, showDate, keyDay, side,
+    MAX_FILE, guessKind, norm, num, parseNumber, cellString, cellNumber, cellDay, serialDay, dateKey, showDate, keyDay, side,
     fundCode, resolveFundCode, readXLSX, readCSV, readFile, headerRow, guess, missing, FIELDS, LABELS,
-    filterCols, isFundType, isTL, parseRecords, v13, parseParameters, readPDFs, colIndex,
+    filterCols, isFundType, isTL, parseRecords, rowStatus, nonPaymentReason, isBlockedText, v13, parseParameters, readPDFs, colIndex,
   };
 })();

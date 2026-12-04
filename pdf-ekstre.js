@@ -204,8 +204,9 @@
 
   function side(line) {
     const n = ' ' + norm(line).replace(/[^a-z0-9 ]/g, ' ') + ' ';
-    const sell = [' satis', ' satim', ' iade', ' geri alim', ' geri satim', ' fon satis', ' sell', ' cikis '];
-    const buy = [' alis', ' alim', ' satin al', ' fon alim', ' buy', ' giris '];
+    // "Fon Al" / "Fon Sat": bazı bankaların (ör. QNB) işlem tipi yazımı.
+    const sell = [' satis', ' satim', ' iade', ' geri alim', ' geri satim', ' fon satis', ' fon sat ', ' sell', ' cikis '];
+    const buy = [' alis', ' alim', ' satin al', ' fon alim', ' fon al ', ' buy', ' giris '];
     const isSell = sell.some(k => n.includes(k)), isBuy = buy.some(k => n.includes(k));
     if (isSell && !isBuy) return 'sell';
     if (isBuy && !isSell) return 'buy';
@@ -223,14 +224,37 @@
     ['ing yatirim', 'ING Yatırım'], ['hsbc yatirim', 'HSBC Yatırım'], ['alnus yatirim', 'Alnus Yatırım'],
     ['phillipcapital', 'PhillipCapital'], ['a1 capital', 'A1 Capital'], ['colendi', 'Colendi'],
   ];
+  // Bankalar: unvan yalnızca başlıkta aranır. İşlem satırlarında (tarihli) başka bankaya giden EFT açıklaması
+  // olabilir ("AKBANK T.A.Ş."); aracı kurum yanlış yazılırsa net yatırım ayrı kurum sayılıp bölünür.
+  const BANKS = [
+    ['akbank t.a.s', 'Akbank'], ['qnb yatirim menkul', 'QNB Invest'], ['qnb bank a.s', 'QNB'],
+    ['qnb finansbank a.s', 'QNB'], ['enpara bank a.s', 'Enpara'], ['enpara.com', 'Enpara'],
+    ['ing bank a.s', 'ING'], ['ing bank anonim', 'ING'],
+  ];
+  const wordAt = (n, k) => { let i = n.indexOf(k); while (i >= 0) { if (i === 0 || !/[a-z0-9]/.test(n[i - 1])) return true; i = n.indexOf(k, i + 1); } return false; };
   function detectBroker(lines) {
     for (const line of lines.slice(0, 12)) {
       const n = norm(line);
       const hit = BROKERS.find(([k]) => n.includes(k));
       if (hit) return hit[1];
+      const bank = !extractDate(String(line)) && BANKS.find(([k]) => wordAt(n, k));
+      if (bank) return bank[1];
     }
     return null;
   }
+  // Emir durumu satırda yazıyor ve emir gerçekleşmemiş: "İptal Edildi", "Gerçekleşmedi", "Beklemede", "Reddedildi"…
+  // (ice-aktar.js rowStatus ile aynı sözcükler; "Gerçekleşti" yazan satırda "bekliyor" takas beklemesidir.)
+  // PDFStatementReader.isNotExecuted
+  function isNotExecuted(line) {
+    const n = norm(line);
+    if (['iptal', 'gerceklesmedi', 'gerceklesmemis', 'reddedil', 'basarisiz', 'iletilmedi', 'gecersiz', 'cancel', 'reject', 'failed'].some(k => n.includes(k))) return true;
+    return ['beklemede', 'bekliyor', 'pending'].some(k => n.includes(k)) && !n.includes('gerceklesti');
+  }
+  // Tera ekstrelerinde başlıkta kurum adı olmayabilir; adet ve fiyat "1.234 Payx1,234567" diye yazılır. Tahmindir.
+  const guessBroker = lines => lines.some(l => /\bpay\s*x\s*\d/i.test(String(l))) ? 'Tera Yatırım' : null;
+  // PDFStatementReader.isTaxLine / GenericImporter.isBlockedText
+  const isTaxLine = l => { const n = norm(l); return n.includes('stopaj') || n.includes('vergi tahsil') || n.includes('vergi kesinti'); };
+  const isBlocked = l => norm(l).includes('pblk');
 
   // funds: [{c: kod, n: ad, p: 16.09 fiyatı}]; num: sayı okuyucu (hesapla.js ile aynı).
   // ---------- Türkiye İş Bankası "Hesap Özeti" ----------
@@ -309,17 +333,51 @@
     return out;
   }
 
+  // Yapı Kredi Bankası "Sermaye Piyasası Araçları İşlem Ekstresi": her işlem üç satıra bölünür
+  // (tarih [+ fon adının başı] / [fon adı] hesap no, işlem tipi, adet, fiyat, tutar / saat [+ fon adının sonu ve kodu]).
+  // Uygulamadaki PDFStatementReader.mergeYapiKredi ile aynı kurallar.
+  function isYapiKredi(lines) {
+    const n = lines.slice(0, 600).map(norm);
+    return n.some(l => l.includes('yapikredi.com.tr') || l.includes('yapi ve kredi bankasi'))
+      && n.some(l => l.includes('sermaye piyasasi araclari islem ekstresi'));
+  }
+  function mergeYapiKredi(lines, num) {
+    const out = [];
+    const dateRow = l => { const d = extractDate(l); return !!d && extractNumbers(d.rest, num).length >= 2; };
+    for (let i = 0; i < lines.length; i++) {
+      const l = String(lines[i]);
+      const body = !extractDate(l) && extractNumbers(l, num).length >= 3 && (side(l) || isTaxLine(l) || isNonFundMovement(l));
+      if (!body) { out.push(l); continue; }
+      let pre = '', suf = '';
+      const prev = out[out.length - 1];
+      if (prev != null && extractDate(prev) && !dateRow(prev)) pre = out.pop();
+      const next = lines[i + 1];
+      if (next != null && /^\s*\d{1,2}:\d{2}/.test(next) && !dateRow(next)) { suf = String(next); i++; }
+      out.push([pre, l, suf].filter(Boolean).join('   '));
+    }
+    return out;
+  }
+
   function scan(lines, funds, num) {
     if (isBank(lines)) return ibScan(lines, funds);
+    const yk = isYapiKredi(lines);
+    if (yk) lines = mergeYapiKredi(lines, num);
     const codes = new Set(funds.map(f => f.c));
     const prices = Object.fromEntries(funds.filter(f => f.p > 0).map(f => [f.c, f.p]));
     const names = funds.map(f => [norm(f.n), f.c]).filter(([n]) => n.length >= 8).sort((a, b) => b[0].length - a[0].length);
-    const out = { candidates: [], unread: [], others: [], broker: detectBroker(lines) };
+    const out = { candidates: [], unread: [], others: [], tax: [], notDone: [], broker: yk ? 'Yapı Kredi' : detectBroker(lines) };
+    if (!out.broker) out.guess = guessBroker(lines);
     lines.forEach((original, i) => {
       // "1.234 Payx1,234567" (Tera): fiyat "x" harfine bitişik; sayı olarak okunabilsin diye ayrılır.
       const line = String(original).replace(/(pay)\s*x\s*(?=\d)/gi, '$1 x ');
       const d = extractDate(line);
       if (!d) return;
+      // Stopaj / vergi tahsili: satışın vergisi, ayrı işlem değil (alış/satış satırındaki stopaj sütunu hariç).
+      if (isTaxLine(line) && !side(line)) { out.tax.push(String(original)); return; }
+      // İptal edilmiş, bekleyen ya da gerçekleşmemiş emir (ör. 17 Eylül'de TEFAS'ın iptal ettikleri): işlem değil.
+      if (isNotExecuted(line) && (side(line) || fundCode(line, codes, names))) { out.notDone.push(String(original)); return; }
+      // Temerrüt ve iadesi: nakit hareketi; "iade" yüzünden satış sanılmasın.
+      if (norm(line).includes('temerrut')) { if (extractNumbers(d.rest, num).length >= 2) out.unread.push(line); return; }
       let explicit = null;
       const sym = orderSymbol(line);
       if (sym) {
@@ -332,10 +390,10 @@
       if (isNonFundMovement(line) && (!code || !side(line))) return;
       const t = bestTriple(numbers, code ? prices[code] : null);
       if (!t) { if (numbers.length >= 2) out.unread.push(line); return; }
-      out.candidates.push({ line: i + 1, date: d.date, code, side: side(line), units: t.units, price: t.price, amount: t.amount });
+      out.candidates.push({ line: i + 1, date: d.date, code, side: side(line), units: t.units, price: t.price, amount: t.amount, blocked: isBlocked(line) });
     });
     return out;
   }
 
-  window.FonPDF = { readLines, scan, _test: { isBank, ibScan, isNonFundMovement, fundCode, extractDate, extractNumbers, bestTriple, orderSymbol, side, detectBroker, groupRows } };
+  window.FonPDF = { readLines, scan, _test: { isBank, ibScan, isYapiKredi, mergeYapiKredi, isNonFundMovement, fundCode, extractDate, extractNumbers, bestTriple, orderSymbol, side, detectBroker, groupRows, isTaxLine, isBlocked, isNotExecuted } };
 })();

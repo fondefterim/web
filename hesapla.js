@@ -43,7 +43,12 @@
       if (x.every(c => c == null || c === '')) continue;
       const asset = fc.asset != null ? String(x[fc.asset] == null ? '' : x[fc.asset]).trim() : '';
       const cur = fc.cur != null ? String(x[fc.cur] == null ? '' : x[fc.cur]).trim() : '';
-      const skip = !isFundType(asset) ? 'fon değil (' + asset + ')' : !isTL(cur) ? 'TL dışı (' + cur + ')' : null;
+      const status = fc.status != null ? String(x[fc.status] == null ? '' : x[fc.status]).trim() : '';
+      const st = IA.rowStatus(status);
+      const blocked = st === 'blocked' || IA.isBlockedText(get('side') == null ? '' : String(get('side')));
+      const skip = !isFundType(asset) ? 'fon değil (' + asset + ')' : !isTL(cur) ? 'TL dışı (' + cur + ')'
+        : st === 'not' ? 'gerçekleşmedi (' + status + ')'
+        : blocked ? 'paylar bloke (PBLK), satış gerçekleşmemiş; hesaba katılmadı' : null;
       out.push({ row: r + 1, date: get('date'), code: get('code'), side: get('side'), units: get('units'), price: get('price'), amount: get('amount'), broker: get('broker'), skip });
     }
     return out;
@@ -205,7 +210,7 @@
     const status = $('fileStatus');
     if (!window.FonPDF) throw new Error('PDF okuyucu yüklenemedi. Sayfayı yenileyip tekrar dene.');
     const trades = [], seen = new Set(), others = new Set(), brokers = new Set();
-    let pages = 0, unread = 0, dup = 0, row = 0;
+    let pages = 0, unread = 0, dup = 0, row = 0, tax = 0, blocked = 0, notDone = 0;
     for (let k = 0; k < list.length; k++) {
       const { file, buf } = list[k];
       status.textContent = `${list.length > 1 ? `${k + 1}/${list.length} · ` : ''}${file.name} okunuyor… (ilk PDF'te okuyucu birkaç saniyede yüklenir)`;
@@ -214,10 +219,14 @@
       catch (e) { throw new Error(`${file.name}: ${e.message || 'okunamadı'}`); }
       pages += res.pages;
       const r = window.FonPDF.scan(res.lines, window.FON_LISTESI || [], num);
+      if (!r.broker && r.guess) r.broker = r.guess;   // hesaplayıcıda eski kayıt yok; tahmin uygulanır
       if (r.broker) brokers.add(r.broker);
       r.others.forEach(o => others.add(o));
       unread += r.unread.length;
+      tax += (r.tax || []).length;
+      notDone += (r.notDone || []).length;
       for (const c of r.candidates) {
+        if (c.blocked) { blocked++; continue; }
         const key = [c.date, c.code, c.side, Math.round(c.units * 1e4), Math.round(c.amount * 100), r.broker || ''].join('|');
         if (seen.has(key)) { dup++; continue; }
         seen.add(key);
@@ -241,6 +250,10 @@
     if (dup) bits.push(`Birden fazla ekstrede geçen ${dup} işlem bir kez sayıldı.`);
     if (others.size) bits.push(`Listede olmayan ${others.size} kıymet (ör. ${esc([...others].slice(0, 4).join(', '))}) hesaba katılmadı.`);
     if (unread) bits.push(`${unread} satır işleme çevrilemedi (virman, masraf, bakiye gibi).`);
+    if (tax) bits.push(`${tax} stopaj (vergi) satırı işlem sayılmadı.`);
+    if (blocked) bits.push(`<b>${blocked} PBLK satış</b> hesaba katılmadı: MKK'da gerçekleşmemiş olabilir.`);
+    if (notDone) bits.push(`${notDone} iptal edilmiş ya da bekleyen emir işlem sayılmadı.`);
+    if (found && trades.some(t => t.side === 'Satış')) bits.push(`Satışları MKK kaydınla karşılaştır; ekstrede görünen bir satış gerçekleşmemiş olabilir.`);
     status.innerHTML = bits.join(' ');
     compute();
   }
