@@ -237,7 +237,11 @@ window.FonHesap = (function () {
   const addYears = (iso, y) => { const d = isoDay(iso); return d ? (+d.slice(0, 4) + y) + d.slice(4) : ''; };
 
   // 2026 AAÜT (RG 03.11.2026): idare mahkemesi maktu duruşmasız 40.000 / duruşmalı 52.000 TL; Üçüncü Kısım dilimleri.
-  const MAKTU_LOW = 40000, MAKTU_HIGH = 52000, FIXED_COURT_FEES = 1000;
+  const MAKTU_LOW = 40000, MAKTU_HIGH = 52000;
+  // 2026 maktu harçlar (Harçlar K. Genel Tebliği Seri 98, (1) sayılı tarife): başvurma, vekaletname sureti, ret kararı.
+  const FILING_FEE = 732, POWER_OF_ATTORNEY_FEE = 104, REJECTION_DECISION_FEE = 732;
+  const FILING_FIXED_FEES = FILING_FEE + POWER_OF_ATTORNEY_FEE;
+  const FIXED_COURT_FEES = FILING_FEE + POWER_OF_ATTORNEY_FEE + REJECTION_DECISION_FEE;
   const TIERS = [[800000, 0.16], [800000, 0.15], [1600000, 0.14], [1600000, 0.13], [2400000, 0.11],
     [3200000, 0.08], [4000000, 0.05], [4800000, 0.03], [5600000, 0.02], [Infinity, 0.01]];
   // Nispi ücret maktunun altına inmez (m.13/1), kabul ya da reddedilen miktarı geçemez (m.13/2).
@@ -295,7 +299,7 @@ window.FonHesap = (function () {
       opposingMaktuHigh: p.opposingAttorneyFee != null ? p.opposingAttorneyFee : MAKTU_HIGH,
       opposingProportional: proportionalFee(claim),
       upfrontCourtFee: claim * p.courtFeeRate * p.courtFeeUpfrontShare,
-      fixedCourtFees: FIXED_COURT_FEES, expenses: p.expenseAdvance, ownLawyerFee: p.lawyerFixedFee,
+      filingFees: FILING_FIXED_FEES, fixedCourtFees: FIXED_COURT_FEES, expenses: p.expenseAdvance, ownLawyerFee: p.lawyerFixedFee,
     };
     const a = appealPlan(p);
     e.istinafFee = a.istinaf ? ISTINAF_FEE : 0;

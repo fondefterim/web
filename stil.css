@@ -600,36 +600,59 @@ a.store-badge:hover { transform: translateY(-1px); }
 .web-badge:hover { transform: translateY(-1px); }
 .web-badge:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-/* Ana sayfa: Android kapalı test kartı (indirme düğmelerinin altında) */
-.android-test { display: grid; grid-template-columns: 44px 1fr; align-items: start; gap: 10px 14px; max-width: 520px; margin-top: 18px; padding: 14px 16px; border-radius: 16px;
-  color: #fff; text-decoration: none; background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(143,224,198,.12));
-  border: 1px solid rgba(255,255,255,.28); box-shadow: 0 8px 24px rgba(0,0,0,.16); backdrop-filter: blur(6px); transition: transform .15s, background .15s; }
-.android-test:hover { transform: translateY(-1px); background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(143,224,198,.18)); }
-.android-test:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.android-test .at-ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: #fff; color: #0a4f46; }
-.android-test .at-ic svg { width: 26px; height: 26px; }
-.android-test .at-t { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.android-test .at-t b { font-size: 15.5px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-.android-test .at-chip { font-size: 11px; font-weight: 800; letter-spacing: .03em; padding: 2px 8px; border-radius: 999px; background: #ffc857; color: #3a2a00; }
-.android-test .at-t small { font-size: 13px; line-height: 1.45; opacity: .9; }
-.android-test .at-t u { text-decoration: none; font-weight: 700; white-space: nowrap; }
-.android-test .at-go { grid-column: 2; justify-self: start; font-size: 13px; font-weight: 800; padding: 8px 12px; border-radius: 999px; background: #fff; color: #0a4f46; white-space: nowrap; }
-
-/* Ana sayfa: mağdur buluşması kartı (tarihi geçince kendiliğinden gizlenir). Açık ve koyu temada aynı değişkenlerle. */
-.event-sec { padding: 28px 0 0; }
-.event-card { display: flex; align-items: center; gap: 18px; padding: 18px 20px; border-radius: 20px; color: var(--text);
-  background: linear-gradient(120deg, color-mix(in srgb, #e3261b 16%, var(--surface)), var(--surface) 62%);
-  border: 1px solid color-mix(in srgb, #e3261b 38%, var(--line)); box-shadow: 0 10px 28px rgba(180,40,30,.14); }
-.event-card .ev-date { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 78px; padding: 8px 0;
-  border-radius: 16px; background: linear-gradient(160deg, #e3261b, #b3160e); color: #fff; box-shadow: 0 6px 16px rgba(179,22,14,.3); }
-.event-card .ev-date span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; opacity: .9; }
-.event-card .ev-date b { font-size: 34px; line-height: 1; font-weight: 850; margin: 2px 0; }
-.event-card .ev-body { flex: 1; min-width: 0; }
-.event-card .ev-tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .03em; padding: 3px 9px; border-radius: 999px;
-  color: color-mix(in srgb, #e3261b 75%, var(--text)); background: color-mix(in srgb, #e3261b 16%, var(--surface)); }
-.event-card h2 { margin: 6px 0 4px; font-size: clamp(20px, 4.6vw, 26px); letter-spacing: -.01em; color: var(--text); }
-.event-card .ev-when { margin: 0; font-size: 15.5px; color: var(--text); }
-.event-card .ev-note { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
-.event-card .ev-go { flex: none; font-weight: 800; font-size: 15px; padding: 11px 16px; border-radius: 999px; background: #d0221a; color: #fff; text-decoration: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(200,30,20,.28); }
-.event-card .ev-go:hover { background: #a91810; }
-@media (max-width: 620px) { .event-card { flex-wrap: wrap; } .event-card .ev-go { width: 100%; text-align: center; } }
+/* Ana sayfa: en üstte iki kısa duyuru kartı (mağdur buluşması, Android kapalı test). Sayfaya girer girmez görünür.
+   Buluşma kartı tarihi geçince kendiliğinden kalkar; o zaman Android kartı tek başına tam genişlikte kalır. */
+.ust-duyuru { padding: 14px 0 4px; }
+.ud-grid { display: grid; gap: 10px; }
+@media (min-width: 880px) { .ud-grid { grid-template-columns: 1fr 1fr; gap: 14px; } .ud-grid > :only-child { grid-column: 1 / -1; } }
+.ud-kart { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 14px; padding: 12px 16px; border-radius: 18px;
+  color: var(--text); text-decoration: none; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.ud-kart:hover { transform: translateY(-1px); }
+.ud-kart:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.ud-bulusma { background: linear-gradient(120deg, color-mix(in srgb, #e3261b 22%, var(--surface)), var(--surface) 70%);
+  border: 1px solid color-mix(in srgb, #e3261b 45%, var(--line)); box-shadow: 0 8px 26px rgba(200,34,26,.18); }
+.ud-bulusma:hover { box-shadow: 0 10px 30px rgba(200,34,26,.28); }
+.ud-android { background: linear-gradient(120deg, color-mix(in srgb, var(--brand) 18%, var(--surface)), var(--surface) 70%);
+  border: 1px solid color-mix(in srgb, var(--brand) 40%, var(--line)); box-shadow: 0 8px 26px rgba(0,0,0,.18); }
+.ud-tarih { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 58px; padding: 6px 0; border-radius: 14px;
+  background: linear-gradient(160deg, #e3261b, #b3160e); color: #fff; box-shadow: 0 6px 16px rgba(179,22,14,.35); line-height: 1; }
+.ud-tarih span { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; opacity: .92; }
+.ud-tarih b { font-size: 26px; font-weight: 850; margin: 3px 0; }
+.ud-ikon { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 14px; background: color-mix(in srgb, var(--brand) 22%, var(--surface)); color: var(--brand); }
+.ud-ikon svg { width: 30px; height: 30px; }
+.ud-metin { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ud-ust { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.ud-etiket { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .03em; padding: 2px 8px; border-radius: 999px;
+  color: #ffb4a8; background: color-mix(in srgb, #e3261b 24%, var(--surface)); }
+.ud-etiket i { width: 7px; height: 7px; border-radius: 50%; background: #ff5a4e; box-shadow: 0 0 0 0 rgba(255,90,78,.6); animation: ud-nabiz 1.8s infinite; }
+.ud-etiket.altin { color: #3a2a00; background: #ffc857; }
+.ud-kalan { font-size: 11.5px; font-weight: 800; color: #ffc857; }
+.ud-metin b { font-size: clamp(15.5px, 2.2vw, 18px); letter-spacing: -.01em; line-height: 1.25; }
+.ud-alt { font-size: 13.5px; line-height: 1.4; color: var(--text); opacity: .92; }
+.ud-alt u { text-decoration: none; font-weight: 700; }
+.ud-metin small { font-size: 11.5px; line-height: 1.4; color: var(--muted); }
+.ud-tarih, .ud-ikon { grid-row: 1 / span 2; align-self: center; }
+.ud-git { grid-column: 2; justify-self: start; font-size: 13.5px; font-weight: 800; padding: 7px 14px; border-radius: 999px; white-space: nowrap; }
+.ud-bulusma .ud-git { background: #d0221a; color: #fff; box-shadow: 0 4px 12px rgba(200,30,20,.35); }
+.ud-android .ud-git { background: var(--brand); color: var(--brand-ink, #062a24); }
+@keyframes ud-nabiz { 70% { box-shadow: 0 0 0 7px rgba(255,90,78,0); } 100% { box-shadow: 0 0 0 0 rgba(255,90,78,0); } }
+@media (prefers-reduced-motion: reduce) { .ud-etiket i { animation: none; } .ud-kart { transition: none; } }
+.ud-kart .kisa { display: none; }
+@media (max-width: 560px) {
+  .ust-duyuru { padding: 10px 0 2px; }
+  .ud-grid { gap: 8px; }
+  .ud-kart { grid-template-columns: auto 1fr; gap: 6px 11px; padding: 10px 12px; border-radius: 16px; align-items: start; }
+  .ud-kart .uzun { display: none; }
+  .ud-kart .kisa { display: inline; }
+  .ud-tarih, .ud-ikon { align-self: start; }
+  .ud-git { padding: 6px 12px; font-size: 12.5px; }
+  .ud-tarih, .ud-ikon { width: 46px; }
+  .ud-ikon { height: 46px; border-radius: 12px; }
+  .ud-ikon svg { width: 26px; height: 26px; }
+  .ud-tarih { border-radius: 12px; padding: 5px 0; }
+  .ud-tarih span { font-size: 9.5px; }
+  .ud-tarih b { font-size: 21px; margin: 2px 0; }
+  .ud-metin b { font-size: 15.5px; }
+  .ud-alt { font-size: 13px; }
+  .ud-metin small { font-size: 11px; }
+}

@@ -23,7 +23,7 @@
 <link rel="icon" href="/img/simge.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>document.documentElement.classList.replace("no-js","js")</script>
-<link rel="stylesheet" href="stil.css?v=20261204c">
+<link rel="stylesheet" href="stil.css?v=20261204d">
 <link rel="stylesheet" href="dramatik.css?v=20261204b">
 <style>
 /* App Store QR kodu: yalnızca fareli büyük ekranlarda (bilgisayar) görünür; telefonda gizli. */
@@ -66,6 +66,37 @@
 <div class="serit" id="serit" role="marquee" aria-label="Güncel durum"><div class="serit-ic"><span class="s-hot">Tasfiye kararından bu yana <b data-saat="kisa"></b></span></div></div>
 
 <main>
+  <section class="ust-duyuru" aria-label="Duyurular">
+    <div class="wrap ud-grid">
+      <a class="ud-kart ud-bulusma" id="bulusma" data-bitis="2026-12-13T18:00:00+03:00" href="https://fonmagdurlarimp.com/istanbul-kayit" target="_blank" rel="noopener noreferrer">
+        <span class="ud-tarih" aria-hidden="true"><span>Aralık</span><b>13</b><span>Pazar</span></span>
+        <span class="ud-metin">
+          <span class="ud-ust"><span class="ud-etiket"><i aria-hidden="true"></i>Mağdur buluşması</span><span class="ud-kalan" id="bulusmaKalan"></span></span>
+          <b>Anapara için buluşuyoruz</b>
+          <span class="ud-alt"><span class="uzun">13 Aralık Pazar, 13.00 · İstanbul, Kartal Meydanı</span><span class="kisa">Saat 13.00 · Kartal Meydanı, İstanbul</span></span>
+          <small><span class="uzun">Düzenleyen: Fon Mağdurları Mücadele Platformu. Fon Defterim'in etkinliği değildir; kayıt düzenleyicinin sayfasında.</span><span class="kisa">Düzenleyen: Fon Mağdurları Mücadele Platformu (Fon Defterim'in etkinliği değildir).</span></small>
+        </span>
+        <span class="ud-git">Kayıt ›</span>
+      </a>
+      <a class="ud-kart ud-android" href="mailto:destek@fondefterim.com?subject=Android%20kapal%C4%B1%20test&amp;body=Google%20Play%27de%20kulland%C4%B1%C4%9F%C4%B1m%20e-posta%20adresi%3A%20">
+        <span class="ud-ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 8.6v4.8l4.2-2.4z" fill="currentColor"/><path d="M10.5 18.3h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <span class="ud-metin">
+          <span class="ud-ust"><span class="ud-etiket altin">Yakında</span></span>
+          <b>Android uygulaması kapalı testte</b>
+          <span class="ud-alt"><span class="uzun">Google Play'de kullandığın e-posta adresini <u>destek@fondefterim.com</u> adresine yaz, katılım bağlantısını gönderelim.</span><span class="kisa">Google Play e-posta adresini bize yaz, katılım bağlantısını gönderelim.</span></span>
+        </span>
+        <span class="ud-git">E-posta yaz ›</span>
+      </a>
+    </div>
+  </section>
+  <script>(function () {
+    var s = document.getElementById('bulusma'); if (!s) return;
+    var bitis = Date.parse(s.dataset.bitis);
+    if (Date.now() > bitis) { s.remove(); return; }
+    var g = new Date(2026, 11, 13), b = new Date(); b.setHours(0, 0, 0, 0);
+    var gun = Math.round((g - b) / 864e5), k = document.getElementById('bulusmaKalan');
+    if (k) k.textContent = gun > 1 ? gun + ' gün kaldı' : gun === 1 ? 'Yarın' : 'Bugün';
+  })();</script>
   <section class="hero2">
     <div class="wrap hero2-grid">
       <div class="hero2-text">
@@ -93,12 +124,6 @@
             <li>Üyelik yok</li><li>İnternetsiz çalışır</li><li>Veri toplanmaz</li>
           </ul>
         </div>
-        <a class="android-test" href="mailto:destek@fondefterim.com?subject=Android%20kapal%C4%B1%20test&amp;body=Google%20Play%27de%20kulland%C4%B1%C4%9F%C4%B1m%20e-posta%20adresi%3A%20">
-          <span class="at-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 8.6v4.8l4.2-2.4z" fill="currentColor"/><path d="M10.5 18.3h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-          <span class="at-t"><b>Android uygulaması kapalı testte <span class="at-chip">Yakında</span></b>
-            <small>Katılmak istersen Google Play'de kullandığın e-posta adresini <u>destek@fondefterim.com</u> adresine yaz; sana katılım bağlantısını gönderelim. O zamana kadar web defterini kullanabilirsin.</small></span>
-          <span class="at-go" aria-hidden="true">E-posta yaz ›</span>
-        </a>
         <div class="buttons">
           <a class="btn light big" href="hesapla.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Net yatırımını hemen hesapla</a>
           <a class="btn glass" href="net-yatirim.html">Nasıl hesaplanır?</a>
@@ -144,22 +169,6 @@
       <div><b>Excel</b><span>CSV ve PDF ekstreden aktarım</span></div>
     </div>
   </section>
-
-  <section class="event-sec" id="bulusma" data-bitis="2026-12-13T18:00:00+03:00">
-    <div class="wrap">
-      <div class="event-card">
-        <div class="ev-date" aria-hidden="true"><span>Aralık</span><b>13</b><span>Pazar</span></div>
-        <div class="ev-body">
-          <span class="ev-tag">Mağdur buluşması</span>
-          <h2>Anapara için buluşuyoruz</h2>
-          <p class="ev-when"><b>13 Aralık 2026 Pazar, 13.00</b> · İstanbul, Kartal Meydanı</p>
-          <p class="ev-note">Düzenleyen: Fon Mağdurları Mücadele Platformu. Fon Defterim'in düzenlediği bir etkinlik değildir; ayrıntılar ve kayıt düzenleyicinin sayfasında.</p>
-        </div>
-        <a class="ev-go" href="https://fonmagdurlarimp.com/istanbul-kayit" target="_blank" rel="noopener noreferrer">Kayıt formu ›</a>
-      </div>
-    </div>
-  </section>
-  <script>(function () { var s = document.getElementById('bulusma'); if (s && Date.now() > Date.parse(s.dataset.bitis)) s.remove(); })();</script>
 
   <section>
     <div class="wrap">
