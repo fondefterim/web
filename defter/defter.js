@@ -217,6 +217,17 @@
     const tick = () => { const e = elapsed(); el.innerHTML = `${e.d}<small>gün</small>${two(e.h)}<small>sa</small>${two(e.m)}<small>dk</small>${two(e.s)}<small>sn</small>`; };
     tick(); clockTimer = setInterval(() => { if (!document.body.contains(el)) { clearInterval(clockTimer); return; } tick(); }, 1000);
   }
+  let backAnimated = false;
+  function animateBack() {
+    const el = $('#backPct');
+    if (!el || el.dataset.to === '') return;
+    const to = Number(el.dataset.to) || 0;
+    if (backAnimated || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = pct(to, 1); return; }
+    backAnimated = true;
+    const t0 = performance.now();
+    const step = now => { const k = Math.min(1, (now - t0) / 2200), e = 1 - Math.pow(1 - k, 3); el.textContent = pct(to * e, 1); if (k < 1) requestAnimationFrame(step); };
+    el.textContent = pct(0, 1); requestAnimationFrame(step);
+  }
   function animateErosion() {
     const el = $('#erodePct');
     if (!el) return;
@@ -296,8 +307,8 @@
     // Altta sade bir satır: daha fazla ayrıntı uygulamada (reklam gibi durmasın, küçük ve silik)
     const by = Hh - 236;
     c.lineWidth = 1.5; c.strokeStyle = 'rgba(255,255,255,.18)'; roundRect(c, P - 14, by, W - 2 * P + 28, 84, 22); c.stroke();
-    c.fillStyle = 'rgba(255,255,255,.78)'; c.font = font(700, 28); c.fillText('Daha fazla detay Fon Defterim uygulamasında', P + 8, by + 38);
-    c.fillStyle = hot ? 'rgba(255,176,138,.8)' : 'rgba(143,224,198,.8)'; c.font = font(500, 24); c.fillText("App Store'da ücretsiz  ·  fondefterim.com", P + 8, by + 70);
+    c.fillStyle = 'rgba(255,255,255,.78)'; c.font = font(700, 28); c.fillText('Daha fazla detay ücretsiz Fon Defterim uygulamasında', P + 8, by + 38);
+    c.fillStyle = hot ? 'rgba(255,176,138,.8)' : 'rgba(143,224,198,.8)'; c.font = font(500, 24); c.fillText("App Store'da “Fon Defterim” diye arat  ·  fondefterim.com", P + 8, by + 70);
     // X hesabı: küçük, hologram gibi logo ve adres
     c.save(); c.translate(P, Hh - 148); c.scale(0.033, 0.033);
     const holo = c.createLinearGradient(0, 0, 1200, 1227);
@@ -363,8 +374,8 @@
           <div class="pc-head"><span class="lbl">Toplam anapara</span><button class="share-btn" type="button" id="shareBtn">Paylaş</button></div>
           <div class="amt">${tl(principal)}</div>
           <div class="c">Fonlara cebinden koyduğun toplam para (bütün alışlar)</div>
-          <div class="pc-back"><div><div class="t">Bugüne kadar geri gelen</div><div class="v">${tl(s.totalReceived)}</div></div><div class="p">${pct(backShare, 1)}</div></div>
-          <div class="pc-bar"><i style="width:${Math.min(100, (backShare || 0) * 100).toFixed(1)}%"></i></div>
+          <div class="pc-back"><div><div class="t">Bugüne kadar geri gelen</div><div class="v">${tl(s.totalReceived)}</div></div><div class="p${backShare != null && backShare >= 0.9995 ? ' full' : ''}" id="backPct" data-to="${backShare == null ? '' : backShare}">${pct(backShare, 1)}</div></div>
+          <div class="pc-bar${backShare != null && backShare >= 0.9995 ? ' full' : ''}"><i style="width:${Math.min(100, (backShare || 0) * 100).toFixed(1)}%"></i></div>
           <div class="pc-note">anaparaya göre · bekleyen ${tl(Math.max(0, principal - s.totalReceived))}</div>
           ${er ? `<div class="pc-erode"><div class="pct" id="erodePct" data-to="${er.loss}">${pct(er.loss)}</div>
             <div class="t"><b>Enflasyon anaparanı eritti.</b> Aynı parayla bugün ${pct(er.loss)} daha az şey alınıyor. Anaparanın bugünkü karşılığı <b>${tl(er.real)}</b>.
@@ -408,7 +419,7 @@
         <p class="foot-note">Hukuki ya da yatırım tavsiyesi değildir. Resmî tutarları tasfiye süreci belirler; buradaki rakam kontrol amaçlıdır.</p>`;
     },
     bind() {
-      startClock(); animateErosion();
+      startClock(); animateErosion(); animateBack();
       const sb = $('#shareBtn'); if (sb) sb.onclick = () => openShare(VIEWS.ozet.shareData);
       $$('[data-hb]').forEach(b => b.onclick = async () => { meta.heroBasis = b.dataset.hb; await D.setMeta({ heroBasis: b.dataset.hb }); render(); });
     },
@@ -449,6 +460,21 @@
   };
 
   // ---------- Fon sayfası ----------
+  // Fon sayfasının başı (Özet'teki anapara kartının fon bazında küçüğü; uygulamadaki FundPrincipalCard ile aynı).
+  function fundPrincipal(pos, er) {
+    const principal = pos.amountBought || 0, back = pos.paymentsReceived || 0, share = principal > 0 ? back / principal : null;
+    const full = share != null && share >= 0.9995 ? ' full' : '';
+    return `<section class="principal-card mini" aria-label="Bu fondaki anaparan">
+      <div class="lbl">Bu fondaki anaparan</div>
+      <div class="amt">${tl(principal)}</div>
+      <div class="c">Bu fona cebinden koyduğun para (bütün alışlar${pos.amountSold > 0 ? `; ${tl(pos.amountSold)} tutarındaki satışların düşülmedi` : ''})</div>
+      <div class="pc-back"><div><div class="t">Bugüne kadar geri gelen</div><div class="v">${tl(back)}</div></div><div class="p${full}">${pct(share, 1)}</div></div>
+      <div class="pc-bar${full}"><i style="width:${Math.min(100, (share || 0) * 100).toFixed(1)}%"></i></div>
+      <div class="pc-note">anaparaya göre · bekleyen ${tl(Math.max(0, principal - back))}</div>
+      ${er && er.loss > 0.0005 ? `<p class="pc-er"><b>Enflasyon bu anaparayı ${pct(er.loss)} eritti.</b> Bugünkü karşılığı <b>${tl(er.real)}</b>. TÜİK TÜFE ile, tahminidir.</p>` : ''}
+    </section>`;
+  }
+
   VIEWS.fon = {
     html(r) {
       const code = r.parts[1];
@@ -464,6 +490,7 @@
       return `<p><a href="#fonlar">‹ Fonlarım</a></p>
         <h1>${esc(code)}</h1>
         ${f.name ? `<p class="muted" style="margin-top:-8px">${esc(f.name)}${f.status ? ` · <span class="chip">${esc(f.status)}</span>` : ''}</p>` : '<p class="muted" style="margin-top:-8px">Listede olmayan fon</p>'}
+        ${pos.amountBought > 0 ? fundPrincipal(pos, erosionOf(p.trades.filter(t => t.fundCode === code))) : ''}
         ${pos.missingPrice1609 ? '<div class="warnbox"><b>16.09 fiyatı yok.</b> Ekstrendeki 16.09.2026 birim fiyatını aşağıya gir; girilene kadar 16.09 değeri 0 sayılır.</div>' : ''}
         ${pos.unitsUnknown ? '<div class="warnbox"><b>16.09\'daki adet eksik.</b> Bu fonda yalnızca tutarla girilen işlem var. 16.09 değerini hesaplamak için o gün elinde kalan toplam adedi aşağıya gir.</div>' : ''}
         <div class="box"><div class="kv">
@@ -1143,6 +1170,34 @@
     <div class="legend"><span><i class="k1"></i>Nominal</span><span><i class="k2"></i>Reel (16.09 fiyatıyla)</span></div>`;
   }
 
+  // Dava: "Bu rakamlar nasıl hesaplandı?" (uygulamadaki HowCalculatedCard ile aynı metin, seçili senaryo ve süreyle).
+  function howCalc(o, e, params) {
+    const p = Object.assign(H.defaultParameters(), params || {}), a = H.assumptions(p, o.scenario);
+    const pc = v => '%' + nf(v * 100, 2);
+    const item = (t, x) => `<p><b>${t}</b><br>${x}</p>`;
+    const costs = p.costsRecoveredIfWon
+      ? ' Kazanınca harç ve avansların karşı taraftan geri alındığı varsayılır.'
+      : ` Harç ve avanslar (${tl(o.unrecoveredCosts)}) da düşülür.`;
+    const offset = o.awardedFeeOffset > 0
+      ? ` Sözleşmene göre karşı taraftan alınan vekâlet ücreti (${tl(o.awardedFeeOffset)}) avukat ücretinden düşülür.` : '';
+    const opposing = p.opposingAttorneyFee != null
+      ? `Parametrelerde girilen karşı vekâlet ücreti ${tl(e.opposingMaktuHigh)}`
+      : `Karşı tarafın avukatına mahkemenin vereceği sabit (maktu) vekâlet ücreti ${tl(e.opposingMaktuHigh)} (2026 tarifesi, duruşmalı; duruşmasız olursa ${tl(e.opposingMaktuLow)})`;
+    const appeal = e.appealCosts > 0 ? ` + seçtiğin üst mahkeme aşamaları ${tl(e.appealCosts)}` : '';
+    return `<details class="box howcalc">
+      <summary>Bu rakamlar nasıl hesaplandı?</summary>
+      <div class="howcalc-body">
+        <p>Hepsi tahmindir. Senin kayıtların ve defterin parametrelerindeki varsayımlarla hesaplanır; mahkemenin kararı, davanın süresi, faiz ve masraflar farklı olabilir.</p>
+        ${item('Dava değeri', `Kalan alacağın: ${tl(o.principal)} (${esc(basis().toLocaleLowerCase('tr-TR'))} esasına göre, tasfiyeden gelen ödemeler düşülmüş).`)}
+        ${item('Dava açarken', `Peşin harç ${tl(e.upfrontCourtFee)} (nispi harç oranı binde ${nf(p.courtFeeRate * 1000, 2)}; dava açarken bunun ${pct(p.courtFeeUpfrontShare)} kadarı ödenir) + gider avansı ${tl(p.expenseAdvance)} + avukatının sabit ücreti ${tl(p.lawyerFixedFee)}.`)}
+        ${item('Kazanırsan', `Dava değerine ${esc(o.scenario)} senaryosunda yıllık ${pc(o.interestRate)} ${p.interestType === 'Avans faizi' ? 'avans faizi' : 'yasal faiz'}, ${o.years} yıl boyunca basit faizle eklenir: ${tl(o.grossJudgment)}. Bundan avukatının sabit ücreti (${tl(o.lawyerFixedFee)}) ve başarı ücreti (${pc(p.lawyerSuccessRate)}: ${tl(o.lawyerSuccessFee)}) düşülür.${costs}${offset} Sonuç ≈ ${tl(o.netNominal)}. Paranın faizin başladığı ${showDay(H.isoDay(p.interestStartDate))} tarihinden ${o.years} yıl sonra, ${showDay(o.collectionDay)} civarında eline geçtiği varsayılır.`)}
+        ${item('Bugünkü para ve dolar', `Bugünkü parayla tutar, yılda ortalama ${pc(a.inflation)} enflasyon varsayımıyla hesaplanır: ≈ ${tl(o.netReal)}. Dolar karşılığında TL'nin dolara karşı yılda ${pc(a.fxDepreciation)} değer kaybettiği ve ABD'de yıllık ${pc(a.usInflation)} enflasyon olduğu varsayılır: ≈ ${usd(o.netUSDToday)}.`)}
+        ${item('Kaybedersen', `${opposing} + maktu harçlar ≈ ${tl(e.fixedCourtFees)} + bilirkişi, posta, keşif avansı ${tl(e.expenses)}${appeal} + kendi avukatının sabit ücreti ${tl(e.ownLawyerFee)} ≈ ${tl(e.totalMaktuHigh + e.ownLawyerFee)}. Kaybeden tazminat ödemez. Peşin harcın fazlası geri istenebildiği için toplama katılmadı. Mahkeme nispi ücret hesaplarsa en kötü durumda ≈ ${tl(e.totalProportional + e.ownLawyerFee)}.`)}
+        <p class="muted">Faiz, enflasyon ve kur varsayımları iPhone uygulamasının Ayarlar › Parametreler'inden gelir; en doğrusu avukatınla netleştirmek. Bu hesap hukuki görüş değildir.</p>
+      </div>
+    </details>`;
+  }
+
   VIEWS.dava = {
     html() {
       const p = profile(), params = p.parameters;
@@ -1166,14 +1221,15 @@
         <div class="seg2" role="group" aria-label="Senaryo">${H.SCENARIOS.map(s => `<button type="button" data-sc="${s}" aria-pressed="${dava.scenario === s}">${s}</button>`).join('')}</div>
         <div class="seg2" role="group" aria-label="Süre" style="margin-top:8px">${durations.map(y => `<button type="button" data-yr="${y}" aria-pressed="${dava.years === y}">${y} yıl</button>`).join('')}</div>
         <section class="box" style="margin-top:14px">
-          <div class="muted small">${o.years} yıl sonra net ele geçen</div>
-          <div style="font-size:clamp(28px,8vw,36px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums">${tl(o.netNominal)}</div>
-          <div class="muted small">Tahmini tahsil: ${showDay(o.collectionDay)}</div>
+          <div class="muted small">Kazanırsan ${o.years} yıl sonra net ele geçen (tahmini · ${esc(o.scenario)})</div>
+          <div style="font-size:clamp(28px,8vw,36px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums">≈ ${tl(o.netNominal)}</div>
+          <div class="muted small">Faiz, süre ve enflasyon varsayımdır; mahkemenin kararı farklı olabilir. Tahmini tahsil: ${showDay(o.collectionDay)}</div>
           <div class="grid2" style="margin:12px 0 0">
             <div><div class="muted small">Bugünkü TL karşılığı</div><b>${tl(o.netReal)}</b><div class="small ${o.purchasingPowerRatio >= 1 ? 'pos' : 'warn-t'}">anaparanın ${pctPoss(o.purchasingPowerRatio)}</div></div>
             <div><div class="muted small">Bugünkü dolar</div><b>${usd(o.netUSDToday)}</b><div class="small ${o.usdGainLoss >= 0 ? 'pos' : 'neg'}">${o.usdGainLossPercent >= 0 ? '+' : ''}${pct(o.usdGainLossPercent)} · 16.09: ${usd(o.claimUSD1609)}</div></div>
           </div>
         </section>
+        ${howCalc(o, e, params)}
         <h2>Avukat ücretin</h2>
         <form class="box form" id="lawForm">
           <div class="two">

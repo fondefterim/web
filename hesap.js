@@ -312,7 +312,7 @@ window.FonHesap = (function () {
   }
 
   return {
-    SCENARIOS, lawsuitOutcome, lawsuitOutcomes, lawsuitProjection, lossEstimate, proportionalFee, appealPlan,
+    SCENARIOS, lawsuitOutcome, lawsuitOutcomes, lawsuitProjection, lossEstimate, proportionalFee, appealPlan, assumptions,
     REFERENCE_DAY, BUY, SELL, defaultParameters, brokerClean, brokerKey, brokerCompatible, referencePrice, referencePriceDate,
     amountOf, isAmountOnly, fundList, positions, activePositions, summary, recovery, fundRecovery,
     paymentAnalyses, isoDay, dayISO, tradesAfterReference, ownLiquidationDay,

@@ -599,3 +599,37 @@ a.store-badge:hover { transform: translateY(-1px); }
 .web-badge small { font-size: 10px; font-weight: 600; opacity: .75; letter-spacing: 0; }
 .web-badge:hover { transform: translateY(-1px); }
 .web-badge:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* Ana sayfa: Android kapalı test kartı (indirme düğmelerinin altında) */
+.android-test { display: grid; grid-template-columns: 44px 1fr; align-items: start; gap: 10px 14px; max-width: 520px; margin-top: 18px; padding: 14px 16px; border-radius: 16px;
+  color: #fff; text-decoration: none; background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(143,224,198,.12));
+  border: 1px solid rgba(255,255,255,.28); box-shadow: 0 8px 24px rgba(0,0,0,.16); backdrop-filter: blur(6px); transition: transform .15s, background .15s; }
+.android-test:hover { transform: translateY(-1px); background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(143,224,198,.18)); }
+.android-test:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.android-test .at-ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: #fff; color: #0a4f46; }
+.android-test .at-ic svg { width: 26px; height: 26px; }
+.android-test .at-t { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.android-test .at-t b { font-size: 15.5px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.android-test .at-chip { font-size: 11px; font-weight: 800; letter-spacing: .03em; padding: 2px 8px; border-radius: 999px; background: #ffc857; color: #3a2a00; }
+.android-test .at-t small { font-size: 13px; line-height: 1.45; opacity: .9; }
+.android-test .at-t u { text-decoration: none; font-weight: 700; white-space: nowrap; }
+.android-test .at-go { grid-column: 2; justify-self: start; font-size: 13px; font-weight: 800; padding: 8px 12px; border-radius: 999px; background: #fff; color: #0a4f46; white-space: nowrap; }
+
+/* Ana sayfa: mağdur buluşması kartı (tarihi geçince kendiliğinden gizlenir). Açık ve koyu temada aynı değişkenlerle. */
+.event-sec { padding: 28px 0 0; }
+.event-card { display: flex; align-items: center; gap: 18px; padding: 18px 20px; border-radius: 20px; color: var(--text);
+  background: linear-gradient(120deg, color-mix(in srgb, #e3261b 16%, var(--surface)), var(--surface) 62%);
+  border: 1px solid color-mix(in srgb, #e3261b 38%, var(--line)); box-shadow: 0 10px 28px rgba(180,40,30,.14); }
+.event-card .ev-date { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 78px; padding: 8px 0;
+  border-radius: 16px; background: linear-gradient(160deg, #e3261b, #b3160e); color: #fff; box-shadow: 0 6px 16px rgba(179,22,14,.3); }
+.event-card .ev-date span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; opacity: .9; }
+.event-card .ev-date b { font-size: 34px; line-height: 1; font-weight: 850; margin: 2px 0; }
+.event-card .ev-body { flex: 1; min-width: 0; }
+.event-card .ev-tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .03em; padding: 3px 9px; border-radius: 999px;
+  color: color-mix(in srgb, #e3261b 75%, var(--text)); background: color-mix(in srgb, #e3261b 16%, var(--surface)); }
+.event-card h2 { margin: 6px 0 4px; font-size: clamp(20px, 4.6vw, 26px); letter-spacing: -.01em; color: var(--text); }
+.event-card .ev-when { margin: 0; font-size: 15.5px; color: var(--text); }
+.event-card .ev-note { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.event-card .ev-go { flex: none; font-weight: 800; font-size: 15px; padding: 11px 16px; border-radius: 999px; background: #d0221a; color: #fff; text-decoration: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(200,30,20,.28); }
+.event-card .ev-go:hover { background: #a91810; }
+@media (max-width: 620px) { .event-card { flex-wrap: wrap; } .event-card .ev-go { width: 100%; text-align: center; } }

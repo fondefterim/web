@@ -1,7 +1,7 @@
 // Web defterinin internetsiz açılması için: defterin kendi dosyaları cihazda saklanır.
 // Yalnızca sitenin kendi dosyaları saklanır; kullanıcının kayıtları burada değil, IndexedDB'dedir.
 // Yeni sürüm yayınlanınca SURUM değiştirilir; eski kopya silinir.
-const SURUM = 'defter-2026-12-04m';
+const SURUM = 'defter-2026-12-04n';
 const DOSYALAR = [
   './', './index.html', './defter.css', './defter.js', './depo.js', './manifest.webmanifest',
   './img/simge-192.png', './img/simge-512.png',
