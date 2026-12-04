@@ -194,9 +194,17 @@ window.FonHesap = (function () {
     return new Date(t).toISOString().replace(/\.\d{3}Z$/, 'Z');
   }
   // Portfolio.tradesAfterReferenceDate
-  function tradesAfterReference(profile) {
+  // Tasfiyesi daha sonra başlayan fonlarda (ör. "Olağan tasfiye (26.10)") o günden sonrası.
+  function ownLiquidationDay(fund) {
+    const m = /tasfiye\s*\((\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?\)/i.exec((fund && fund.status) || '');
+    if (!m || +m[1] < 1 || +m[1] > 31 || +m[2] < 1 || +m[2] > 12) return null;
+    return `${m[3] || '2026'}-${String(m[2]).padStart(2, '0')}-${String(m[1]).padStart(2, '0')}`;
+  }
+  function tradesAfterReference(profile, funds) {
     const ref = profile.parameters && profile.parameters.referenceDate ? isoDay(profile.parameters.referenceDate) : REFERENCE_DAY;
-    return (profile.trades || []).filter(t => isoDay(t.date) > ref);
+    const own = {};
+    for (const f of funds || []) { const d = ownLiquidationDay(f); if (d) own[f.code] = d; }
+    return (profile.trades || []).filter(t => { const o = own[t.fundCode]; return isoDay(t.date) > (o && o > ref ? o : ref); });
   }
 
   // Parameters.defaults (v1.3 Excel'in 03.11.2026 varsayılanları), uygulamanın yedek dosyasındaki yazımıyla.
@@ -228,15 +236,21 @@ window.FonHesap = (function () {
   const usdTry1609 = p => p.fxChoice === 'Satış' ? p.usdTrySelling1609 : p.usdTryBuying1609;
   const addYears = (iso, y) => { const d = isoDay(iso); return d ? (+d.slice(0, 4) + y) + d.slice(4) : ''; };
 
-  const MAKTU_LOW = 30000, MAKTU_HIGH = 40000, FIXED_COURT_FEES = 1000;
-  const TIERS = [[600000, 0.16], [600000, 0.15], [1200000, 0.14], [1200000, 0.13], [1800000, 0.11],
-    [2400000, 0.08], [3000000, 0.05], [3600000, 0.03], [4200000, 0.02], [Infinity, 0.01]];
+  // 2026 AAÜT (RG 03.11.2026): idare mahkemesi maktu duruşmasız 40.000 / duruşmalı 52.000 TL; Üçüncü Kısım dilimleri.
+  const MAKTU_LOW = 40000, MAKTU_HIGH = 52000, FIXED_COURT_FEES = 1000;
+  const TIERS = [[800000, 0.16], [800000, 0.15], [1600000, 0.14], [1600000, 0.13], [2400000, 0.11],
+    [3200000, 0.08], [4000000, 0.05], [4800000, 0.03], [5600000, 0.02], [Infinity, 0.01]];
+  // Nispi ücret maktunun altına inmez (m.13/1), kabul ya da reddedilen miktarı geçemez (m.13/2).
   function proportionalFee(claim) {
     if (!(claim > 0)) return 0;
     let left = claim, fee = 0;
     for (const [w, r] of TIERS) { if (!(left > 0)) break; const part = Math.min(left, w); fee += part * r; left -= part; }
-    return Math.min(fee, claim);
+    return Math.min(Math.max(fee, MAKTU_LOW), claim);
   }
+  // Üst mahkeme (2026): istinaf / temyiz başvuru harçları (Harç Tebliği Seri 98) ve duruşmalı aşamada karşı vekâlet
+  // (AAÜT m.2/2; 18-b, 22). Eski kayıtlarda `appeals` yok: istinafa gidilir, duruşma yok, temyiz yok.
+  const ISTINAF_FEE = 2002, TEMYIZ_FEE = 3608.5, ISTINAF_HEARING_FEE = 28000, TEMYIZ_HEARING_FEE = 50000;
+  const appealPlan = p => Object.assign({ istinaf: true, istinafHearing: false, temyiz: false, temyizHearing: false }, (p && p.appeals) || {});
   const opposingAttorneyFee = (claim, p) => p.opposingAttorneyFee != null ? p.opposingAttorneyFee : Math.round(claim * 0.04 / 1000) * 1000;
 
   function lawsuitOutcome(claim, scenario, years, params) {
@@ -281,8 +295,15 @@ window.FonHesap = (function () {
       opposingMaktuHigh: p.opposingAttorneyFee != null ? p.opposingAttorneyFee : MAKTU_HIGH,
       opposingProportional: proportionalFee(claim),
       upfrontCourtFee: claim * p.courtFeeRate * p.courtFeeUpfrontShare,
-      fixedCourtFees: FIXED_COURT_FEES, expenses: p.expenseAdvance, ownLawyerFee: p.lawyerFixedFee, appealCosts: p.appealCostIfLost,
+      fixedCourtFees: FIXED_COURT_FEES, expenses: p.expenseAdvance, ownLawyerFee: p.lawyerFixedFee,
     };
+    const a = appealPlan(p);
+    e.istinafFee = a.istinaf ? ISTINAF_FEE : 0;
+    e.istinafHearingFee = a.istinaf && a.istinafHearing ? ISTINAF_HEARING_FEE : 0;
+    e.temyizFee = a.temyiz ? TEMYIZ_FEE : 0;
+    e.temyizHearingFee = a.temyiz && a.temyizHearing ? TEMYIZ_HEARING_FEE : 0;
+    e.otherAppealCosts = p.appealCostIfLost || 0;
+    e.appealCosts = e.istinafFee + e.istinafHearingFee + e.temyizFee + e.temyizHearingFee + e.otherAppealCosts;
     e.otherCosts = e.fixedCourtFees + e.expenses + e.appealCosts;
     e.totalMaktuLow = e.opposingMaktuLow + e.otherCosts;
     e.totalMaktuHigh = e.opposingMaktuHigh + e.otherCosts;
@@ -291,9 +312,9 @@ window.FonHesap = (function () {
   }
 
   return {
-    SCENARIOS, lawsuitOutcome, lawsuitOutcomes, lawsuitProjection, lossEstimate, proportionalFee,
+    SCENARIOS, lawsuitOutcome, lawsuitOutcomes, lawsuitProjection, lossEstimate, proportionalFee, appealPlan,
     REFERENCE_DAY, BUY, SELL, defaultParameters, brokerClean, brokerKey, brokerCompatible, referencePrice, referencePriceDate,
     amountOf, isAmountOnly, fundList, positions, activePositions, summary, recovery, fundRecovery,
-    paymentAnalyses, isoDay, dayISO, tradesAfterReference,
+    paymentAnalyses, isoDay, dayISO, tradesAfterReference, ownLiquidationDay,
   };
 })();

@@ -58,7 +58,12 @@
     el.innerHTML = `<div class="serit-ic">${tek}<i aria-hidden="true">●</i></div><div class="serit-ic" aria-hidden="true">${tek}<i aria-hidden="true">●</i></div>`;
     saatleri();
     const alt = document.getElementById('dramaAlt');
-    if (alt && t) alt.innerHTML = `Bu sürede enflasyon bekleyen her lirayı <b>${yuzde(t.karardan)}</b> eritti. Hesabını sen tut, rakamını bil.`;
+    if (alt && t) {
+      // Alım gücü kaybı (uygulamadaki gibi): aynı parayla bugün bu oranda daha az şey alınıyor.
+      const kayip = 1 - 1 / (1 + t.karardan);
+      const bin = Math.round(1e6 * kayip / 1000);
+      alt.innerHTML = `Bu sürede enflasyon bekleyen her lirayı <b>${yuzde(kayip)}</b> eritti: tasfiyede 1 milyon lirası bekleyenin yaklaşık <b>${new Intl.NumberFormat('tr-TR').format(bin)} bin lirası</b> eridi. Hesabını sen tut, rakamını bil.`;
+    }
   }
 
   async function tufeYukle() {

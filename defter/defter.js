@@ -261,13 +261,6 @@
     if (hot) { g.addColorStop(0, '#3a0d0a'); g.addColorStop(0.55, '#120606'); g.addColorStop(1, '#060202'); }
     else { g.addColorStop(0, '#13786a'); g.addColorStop(1, '#052f2a'); }
     c.fillStyle = g; c.fillRect(0, 0, W, Hh);
-    // Arka planda silik, hologram gibi X logosu (Fon Defterim'in X hesabı)
-    c.save(); c.translate(W - 500, Hh - 820); c.rotate(-0.12); c.scale(0.58, 0.58);
-    const holo = c.createLinearGradient(0, 0, 1200, 1227);
-    holo.addColorStop(0, '#8fe0c6'); holo.addColorStop(0.5, '#b9a6ff'); holo.addColorStop(1, '#ffb58a');
-    c.globalAlpha = hot ? 0.07 : 0.09; c.fillStyle = holo; c.fill(X_LOGO);
-    c.globalAlpha = 0.12; c.lineWidth = 3; c.strokeStyle = '#fff'; c.stroke(X_LOGO);
-    c.restore();
     const accent = hot ? '#ff6a3d' : '#ffb58a', mint = hot ? '#f1e6e2' : '#8fe0c6';
     const font = (w, px) => `${w} ${px}px -apple-system, "Segoe UI", Roboto, sans-serif`;
     const P = 80; let y = 120;
@@ -305,10 +298,13 @@
     c.lineWidth = 1.5; c.strokeStyle = 'rgba(255,255,255,.18)'; roundRect(c, P - 14, by, W - 2 * P + 28, 84, 22); c.stroke();
     c.fillStyle = 'rgba(255,255,255,.78)'; c.font = font(700, 28); c.fillText('Daha fazla detay Fon Defterim uygulamasında', P + 8, by + 38);
     c.fillStyle = hot ? 'rgba(255,176,138,.8)' : 'rgba(143,224,198,.8)'; c.font = font(500, 24); c.fillText("App Store'da ücretsiz  ·  fondefterim.com", P + 8, by + 70);
-    // X hesabı: küçük logo ve adres
-    c.save(); c.translate(P, Hh - 146); c.scale(0.03, 0.03); c.fillStyle = 'rgba(255,255,255,.85)'; c.fill(X_LOGO); c.restore();
+    // X hesabı: küçük, hologram gibi logo ve adres
+    c.save(); c.translate(P, Hh - 148); c.scale(0.033, 0.033);
+    const holo = c.createLinearGradient(0, 0, 1200, 1227);
+    holo.addColorStop(0, '#8fe0c6'); holo.addColorStop(0.5, '#b9a6ff'); holo.addColorStop(1, '#ffb58a');
+    c.fillStyle = holo; c.fill(X_LOGO); c.restore();
     c.fillStyle = 'rgba(255,255,255,.85)'; c.font = font(700, 32); c.fillText('@fondefterimcom', P + 50, Hh - 116);
-    c.fillStyle = 'rgba(255,255,255,.5)'; c.font = font(400, 26); c.fillText('Kişinin kendi kayıtlarından hesaplanır, resmî değildir.' + (d.er ? ` TÜFE: ${monthLabel(d.er.upTo)}'a kadar.` : ''), P, Hh - 64);
+    c.fillStyle = 'rgba(255,255,255,.5)'; c.font = font(400, 26); c.fillText('Kişinin kendi kayıtlarından hesaplanır, resmî değildir.' + (d.er ? ` TÜFE: ${monthLabel(d.er.upTo)} sonuna kadar.` : ''), P, Hh - 64);
   }
   function roundRect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   function openShare(d) {
@@ -348,7 +344,7 @@
       const sel = heroBasis();
       const r = H.recovery(pos, sel);
       const unitsMissing = pos.some(x => x.unitsUnknown);
-      const after = H.tradesAfterReference(p);
+      const after = H.tradesAfterReference(p, funds());
       const missingPrice = pos.filter(x => x.missingPrice1609);
       const unknownUnits = pos.filter(x => x.unitsUnknown);
       const bars = pos.filter(x => x.remainingUnits > 0 || x.unitsUnknown).sort((a, b) => b.value1609 - a.value1609).slice(0, 8);
@@ -392,7 +388,7 @@
           <div class="tile"><div class="t">Alınan ödemeler</div><div class="v">${tl(s.totalReceived)}</div><div class="c">tasfiyeden gelen</div></div>
           <div class="tile wide"><div class="t">16.09.2026 değeri</div><div class="v">${tl(s.totalValue1609)}</div><div class="c">${unitsMissing ? 'eksik: adedi girilmeyen fon var' : 'kalan adet × fiyat'}</div></div>
         </div>
-        ${after.length ? `<div class="warnbox"><b>16.09.2026'dan sonra tarihli ${after.length} işlem var.</b> Tasfiye kararından sonraki alım-satımlar normalde olmaz; tarihleri kontrol et. Tasfiyeden gelen paraları işlem olarak değil, ödeme olarak gir.</div>` : ''}
+        ${after.length ? `<div class="warnbox"><b>Tasfiye başladıktan sonra tarihli ${after.length} işlem var</b> (çoğu fon için 16.09.2026 sonrası). Tasfiye kararından sonraki alım-satımlar normalde olmaz; tarihleri kontrol et. Tasfiyeden gelen paraları işlem olarak değil, ödeme olarak gir.</div>` : ''}
         ${missingPrice.length ? `<div class="warnbox"><b>16.09 fiyatı yok:</b> ${missingPrice.map(x => `<a href="#fon/${esc(x.fund.code)}">${esc(x.fund.code)}</a>`).join(', ')}. Fon sayfasından ekstrendeki 16.09 fiyatını gir; girilene kadar 16.09 değeri 0 sayılır.</div>` : ''}
         ${unknownUnits.length ? `<div class="warnbox"><b>16.09'daki adet eksik:</b> ${unknownUnits.map(x => `<a href="#fon/${esc(x.fund.code)}">${esc(x.fund.code)}</a>`).join(', ')}. Bu fonlarda yalnızca tutarla girilen işlem var; 16.09 değeri için fon sayfasından adedi gir.</div>` : ''}
         ${bars.length ? `<h2>Fon bazında alınan ve kalan</h2>
@@ -1157,7 +1153,7 @@
       if (!(claim > 0)) return head + `<div class="box empty"><h2>Dava değeri yok</h2><p class="muted">Kalan alacağın olduğunda dava senaryoları burada hesaplanır.</p><a class="btn ghost" href="#ekle">Kayıt ekle</a></div>`;
       const outs = H.lawsuitOutcomes(claim, params);
       const o = H.lawsuitOutcome(claim, dava.scenario, dava.years, params);
-      const e = H.lossEstimate(claim, params);
+      const e = H.lossEstimate(claim, params), ap = H.appealPlan(params);
       const find = (s, y) => outs.find(x => x.scenario === s && x.years === y);
       const be = (win, loss) => win > 0 && win + loss > 0 ? loss / (win + loss) : null;
       const range = e.opposingMaktuLow === e.opposingMaktuHigh ? tl(e.totalMaktuHigh) : `${tl(e.totalMaktuLow)} ile ${tl(e.totalMaktuHigh)} arası`;
@@ -1214,15 +1210,27 @@
           <div class="warn-t" style="font-size:17px;font-weight:700;margin-top:10px;font-variant-numeric:tabular-nums">${minus(e.totalProportional)}</div>
           <div class="muted small">En kötü senaryo · mahkeme nispi ücret hesaplar ve istinafta düzeltilmezse</div>
           <div class="kv" style="margin-top:12px">
-            <span>Karşı vekâlet – maktu<small>${params.opposingAttorneyFee == null ? '2025-2026 AAÜT: duruşmasız 30.000, duruşmalı 40.000 TL' : 'Parametrelerde girilen tutar'}</small></span><span class="v">${e.opposingMaktuLow === e.opposingMaktuHigh ? minus(e.opposingMaktuHigh) : `−${nf(e.opposingMaktuLow, 0)} / ${nf(e.opposingMaktuHigh, 0)} TL`}</span>
-            <span>Karşı vekâlet – nispi (risk)<small>AAÜT Üçüncü Kısım dilimleri; reddedilen miktarı geçemez</small></span><span class="v">${minus(e.opposingProportional)}</span>
+            <span>Karşı vekâlet – maktu<small>${params.opposingAttorneyFee == null ? '2026 AAÜT (RG 03.11.2026), idare mahkemesi: duruşmasız 40.000, duruşmalı 52.000 TL. Dava tamamen reddedilirse ücret maktudur (m.13/4).' : 'Parametrelerde girilen tutar'}</small></span><span class="v">${e.opposingMaktuLow === e.opposingMaktuHigh ? minus(e.opposingMaktuHigh) : `−${nf(e.opposingMaktuLow, 0)} / ${nf(e.opposingMaktuHigh, 0)} TL`}</span>
+            <span>Karşı vekâlet – nispi (risk)<small>Mahkeme yanlışlıkla nispi hesaplarsa: AAÜT Üçüncü Kısım dilimleri; maktunun altına inmez, reddedilen miktarı geçemez</small></span><span class="v">${minus(e.opposingProportional)}</span>
             <span>Bilirkişi, posta, keşif avansları</span><span class="v">${minus(e.expenses)}</span>
             <span>Maktu harçlar<small>Peşin harcın fazlası iade edilir (Harçlar K. m.31)</small></span><span class="v">${minus(e.fixedCourtFees)}</span>
-            <span>İstinaf / temyiz harçları</span><span class="v">${minus(e.appealCosts)}</span>
+            ${e.istinafFee > 0 ? `<span>İstinaf başvuru harcı<small>Bölge mahkemesine başvuru (2026 harç tarifesi)</small></span><span class="v">${minus(e.istinafFee)}</span>` : ''}
+            ${e.istinafHearingFee > 0 ? `<span>İstinaf duruşması – karşı vekâlet<small>2026 AAÜT: bir duruşma 28.000 TL; birden fazla duruşma ya da keşif olursa 55.000 TL</small></span><span class="v">${minus(e.istinafHearingFee)}</span>` : ''}
+            ${e.temyizFee > 0 ? `<span>Temyiz başvuru harcı<small>Danıştay ya da Yargıtay'a başvuru (2026 harç tarifesi)</small></span><span class="v">${minus(e.temyizFee)}</span>` : ''}
+            ${e.temyizHearingFee > 0 ? `<span>Temyiz duruşması – karşı vekâlet<small>2026 AAÜT: Danıştay / Yargıtay'da temyiz duruşması 50.000 TL</small></span><span class="v">${minus(e.temyizHearingFee)}</span>` : ''}
+            ${e.otherAppealCosts > 0 ? `<span>Diğer üst mahkeme masrafları<small>Parametrelerde girilen tutar</small></span><span class="v">${minus(e.otherAppealCosts)}</span>` : ''}
+          </div>
+          <div class="okbox" style="margin-top:12px">
+            <b>Kaybedersen üst mahkemeye gidilirse</b>
+            <label class="check"><input type="checkbox" data-ap="istinaf" ${ap.istinaf ? 'checked' : ''}><span>İstinaf (bölge mahkemesi)</span></label>
+            ${ap.istinaf ? `<label class="check" style="margin-left:24px"><input type="checkbox" data-ap="istinafHearing" ${ap.istinafHearing ? 'checked' : ''}><span>İstinafta duruşma olur</span></label>` : ''}
+            <label class="check"><input type="checkbox" data-ap="temyiz" ${ap.temyiz ? 'checked' : ''}><span>Temyiz (Danıştay ya da Yargıtay)</span></label>
+            ${ap.temyiz ? `<label class="check" style="margin-left:24px"><input type="checkbox" data-ap="temyizHearing" ${ap.temyizHearing ? 'checked' : ''}><span>Temyizde duruşma olur</span></label>` : ''}
+            <p class="hint" style="margin:6px 0 0">Duruşma olmazsa karşı tarafa ek vekâlet ücreti çıkmaz, yalnızca başvuru harcı ödenir. Temyiz her davada açık değildir, dava değerine bağlıdır. Avukatın üst mahkeme için ayrıca ücret istiyorsa onu yukarıdaki sabit ücrete ekle.</p>
           </div>
           <p class="hint">Kendi avukatına ödeyeceğin ${tl(e.ownLawyerFee)} (sabit ücret) bu toplama dahil değil: davayı kazansan da kaybetsen de ödenir. Kazanırsan karşı taraftan alınan vekâlet ücreti de avukatına aittir (Avukatlık K. m.164).</p>
           <p class="hint">Dava açarken peşin harç olarak ${tl(e.upfrontCourtFee)} ödenir. Dava reddedilirse kalan 3/4 istenmez; maktu harcı aşan kısım talep üzerine iade edilir.</p>
-          <p class="hint">Kaybeden tazminat ödemez; yalnız yargılama giderlerini ve karşı vekâlet ücretini öder. Kaybetme maliyeti senaryodan ve süreden bağımsızdır.</p>
+          <p class="hint">Kaybeden tazminat ödemez; yalnız yargılama giderlerini ve karşı vekâlet ücretini öder. AYM bireysel başvuruda ve AİHM'de karşı tarafa ödeme yoktur. Kaybetme maliyeti senaryodan ve süreden bağımsızdır.</p>
         </div>
         <h3>Kazanırsan / kaybedersen (bugünkü TL)</h3>
         ${matrix(x => { if (!x) return '–'; const b = be(x.netReal, e.totalMaktuHigh + e.ownLawyerFee); return `<span class="pos">+${short(x.netReal)}</span><br><span class="neg">−${short(e.totalMaktuHigh)}</span>${b != null ? `<br><span class="muted">en az ${pct(b)}</span>` : ''}`; })}
@@ -1233,6 +1241,10 @@
     bind() {
       $$('[data-sc]').forEach(b => b.onclick = () => { dava.scenario = b.dataset.sc; render(); });
       $$('[data-yr]').forEach(b => b.onclick = () => { dava.years = +b.dataset.yr; render(); });
+      $$('[data-ap]').forEach(c => c.onchange = () => commit(l => {
+        const q = l.profiles.find(x => x.id === l.activeProfileID);
+        q.parameters.appeals = Object.assign(H.appealPlan(q.parameters), { [c.dataset.ap]: c.checked });
+      }, { undo: false }));
       const f = $('#lawForm');
       if (f) f.onsubmit = async e => {
         e.preventDefault();

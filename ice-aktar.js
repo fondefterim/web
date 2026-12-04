@@ -215,7 +215,7 @@ window.FonIceAktar = (function () {
 
   function readCSV(text) {
     if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
-    const first = text.split(/\r?\n/, 1)[0];
+    const first = text.split(/\r\n|\r|\n/, 1)[0];
     const delim = [';', '\t', ','].sort((a, b) => first.split(b).length - first.split(a).length)[0];
     const rows = []; let row = [], field = '', q = false;
     for (let i = 0; i < text.length; i++) {
@@ -258,7 +258,7 @@ window.FonIceAktar = (function () {
   };
   const LABELS = { date: 'Tarih', code: 'Fon kodu', side: 'İşlem (Alış/Satış)', units: 'Adet', price: 'Birim fiyat', amount: 'Tutar', kind: 'Ödeme türü', note: 'Not / açıklama', broker: 'Aracı kurum' };
   const KEYS = {
-    date: ['tarih', 'islem tarihi', 'valor', 'date'],
+    date: ['gerceklesme tarihi', 'gerceklesme', 'islem tarihi', 'tarih', 'valor', 'date'],
     code: ['fon kodu', 'kod', 'fon', 'menkul', 'enstruman', 'kiymet', 'varlik', 'urun', 'fund'],
     side: ['islem', 'islem turu', 'islem tipi', 'islem yonu', 'yon', 'alis/satis', 'alis satis', 'hareket', 'tur', 'tip', 'side', 'type'],
     units: ['adet', 'miktar', 'pay adedi', 'pay', 'nominal', 'units', 'quantity'],
@@ -306,7 +306,9 @@ window.FonIceAktar = (function () {
       let best = null;
       heads.forEach((hd, col) => {
         if (used.has(col) || !hd) return;
-        const s = Math.max(0, ...KEYS[f].map(k => { const sc = score(hd, k); return sc > 0 ? sc * 100 + k.length : 0; }));
+        let s = Math.max(0, ...KEYS[f].map(k => { const sc = score(hd, k); return sc > 0 ? sc * 100 + k.length : 0; }));
+        // İki tarih sütunu varsa (Emir tarihi / Gerçekleşme tarihi) emir tarihi ancak tek seçenekse alınır.
+        if (f === 'date' && s > 0 && (hd.includes('emir') || hd.includes('talimat'))) s = Math.max(1, s - 60);
         if (s > 0 && s > (best ? best.s : 0)) best = { col, s };
       });
       if (best) { m[f] = best.col; used.add(best.col); }
@@ -369,6 +371,7 @@ window.FonIceAktar = (function () {
     return n.includes('bloke') ? 'proceeds' : 'ok';
   }
   const isPaymentText = v => { const n = norm(v); return n.includes('odeme') || n.includes('tasfiye') || n.includes('dagitim') || n.includes('payment'); };
+  const isLiquidationPaymentText = v => isPaymentText(v) && !norm(v).includes('satis') && !norm(v).includes('alis');
   const isCashMovementText = v => { const n = norm(v); return ['stopaj', 'vergi', 'nakit giris', 'para yatir', 'para cek', 'virman', 'devir', 'temerrut', 'komisyon', 'masraf', 'bsmv', 'faiz', 'havale', 'eft'].some(k => n.includes(k)); };
   function nonPaymentReason(v) {
     const raw = String(v == null ? '' : v).trim();
@@ -426,6 +429,8 @@ window.FonIceAktar = (function () {
         let units = nm(row, m.units), price = nm(row, m.price);
         const amount = nm(row, m.amount);
         let s = side(str(row, m.side));
+        // "Tasfiye iadesi", "Tasfiye ödemesi": tasfiyeden gelen para; "iade" sözcüğü yüzünden satış sayılmaz.
+        if (m.side != null && isLiquidationPaymentText(typeText)) s = null;
         if (s == null && m.side == null) s = ((units ?? amount ?? 0) < 0) ? 'sell' : 'buy';
         if (!s) { r.skipped.push([excelRow, isPaymentText(typeText) ? 'ödeme satırı; Tasfiye ödemeleri olarak içe aktar' : 'Alış/Satış anlaşılamadı']); continue; }
         units = units == null ? null : Math.abs(units);
