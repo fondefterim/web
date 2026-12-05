@@ -35,6 +35,13 @@
   .qr-masaustu { display: inline-flex; align-items: center; gap: 12px; color: rgba(255,255,255,.9); font-size: 14px; line-height: 1.35; text-decoration: none; }
   .qr-masaustu img { width: 84px; height: 84px; background: #fff; border-radius: 10px; padding: 4px; image-rendering: pixelated; }
 }
+/* Giriş vitrin videosu (web defteri, örnek veri). Zemin videonun kendi rengi; kenarlar yumuşakça sayfaya karışır. */
+.fd-hero-kutu { position: relative; z-index: 1; margin: 44px auto 0; }
+.fd-hero { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #0a1311;
+  --fd-mask: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%), linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-image: var(--fd-mask); -webkit-mask-composite: source-in; mask-image: var(--fd-mask); mask-composite: intersect; }
+.fd-hero-kutu figcaption { margin-top: 10px; text-align: center; font-size: 14px; color: rgba(255,255,255,.7); }
+@media (max-width: 900px) { .fd-hero-kutu { margin-top: 28px; } }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Fon Defterim","alternateName":"Fon Defterim – Tasfiye Takibi","url":"https://fondefterim.com/","inLanguage":"tr-TR",
@@ -159,6 +166,18 @@
         <div class="dots" id="dots"><button type="button" aria-label="Özet ekranı" aria-current="true"></button><button type="button" aria-label="Fonlarım ekranı"></button><button type="button" aria-label="Dava ekranı"></button><button type="button" aria-label="Kolay mod ekranı"></button></div>
       </div>
     </div>
+    <figure class="wrap fd-hero-kutu">
+      <video class="fd-hero" autoplay muted loop playsinline preload="metadata" poster="fondefterim-hero-poster.webp" width="1600" height="1000" aria-label="Web defterinden kısa görüntü: Özet ve Fonlarım ekranları, örnek veriyle">
+        <source src="fondefterim-hero.webm" type='video/webm; codecs="vp9"'>
+        <source src="fondefterim-hero.mp4" type="video/mp4">
+      </video>
+      <script>(function () {
+        // "Hareketi azalt" açıksa video oynamaz, yerinde durağan kapak görseli kalır.
+        var v = document.currentScript.previousElementSibling;
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+      })();</script>
+      <figcaption>Web defteri: Android'de ve bilgisayarda tarayıcıda çalışır. Görüntüdeki rakamlar örnek veridir.</figcaption>
+    </figure>
   </section>
 
   <section class="stats-band">
