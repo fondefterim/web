@@ -42,6 +42,17 @@
   -webkit-mask-image: var(--fd-mask); -webkit-mask-composite: source-in; mask-image: var(--fd-mask); mask-composite: intersect; }
 .fd-hero-kutu figcaption { margin-top: 10px; text-align: center; font-size: 14px; color: rgba(255,255,255,.7); }
 @media (max-width: 900px) { .fd-hero-kutu { margin-top: 28px; } }
+/* Pankart kartı: duyuruların en üstünde, tam genişlik */
+.ud-pankart { grid-column: 1 / -1; grid-template-columns: auto 1fr auto; background: linear-gradient(120deg, color-mix(in srgb, #ffd60a 16%, var(--surface)), var(--surface) 72%);
+  border: 1px solid color-mix(in srgb, #ffd60a 45%, var(--line)); box-shadow: 0 8px 26px rgba(0,0,0,.22); }
+.ud-pankart:hover { box-shadow: 0 10px 30px rgba(255,214,10,.18); }
+.ud-gorsel { grid-row: 1 / span 2; align-self: center; width: 220px; }
+.ud-gorsel img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.ud-etiket.yeni { color: #2a2100; background: #ffd60a; }
+.ud-pankart .ud-git { background: #ffd60a; color: #1a1400; box-shadow: 0 4px 12px rgba(255,214,10,.25); }
+@media (min-width: 761px) { .ud-pankart .ud-git { grid-column: 3; grid-row: 1 / span 2; align-self: center; font-size: 15px; padding: 10px 18px; } }
+@media (max-width: 760px) { .ud-pankart { grid-template-columns: auto 1fr; } .ud-gorsel { width: 132px; } }
+@media (max-width: 560px) { .ud-gorsel { width: 104px; align-self: start; } }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Fon Defterim","alternateName":"Fon Defterim – Tasfiye Takibi","url":"https://fondefterim.com/","inLanguage":"tr-TR",
@@ -75,6 +86,15 @@
 <main>
   <section class="ust-duyuru" aria-label="Duyurular">
     <div class="wrap ud-grid">
+      <a class="ud-kart ud-pankart" href="pankart.html">
+        <span class="ud-gorsel" aria-hidden="true"><img src="img/pankart-kart.jpg" alt="" width="520" height="212"></span>
+        <span class="ud-metin">
+          <span class="ud-ust"><span class="ud-etiket yeni">Yeni</span></span>
+          <b>Pankartını hazırla</b>
+          <span class="ud-alt"><span class="uzun">Kendi rakamlarınla ya da "Anapara + enflasyon farkı ödensin" talebiyle sana özgü bir pankart. Yazdır, baskıcıya götür ya da X'te paylaş.</span><span class="kisa">Kendi rakamınla ya da "anapara + enflasyon farkı" talebiyle. Yazdır ya da paylaş.</span></span>
+        </span>
+        <span class="ud-git">Pankart yap ›</span>
+      </a>
       <a class="ud-kart ud-bulusma" id="bulusma" data-bitis="2026-12-13T18:00:00+03:00" href="https://fonmagdurlarimp.com/istanbul-kayit" target="_blank" rel="noopener noreferrer">
         <span class="ud-tarih" aria-hidden="true"><span>Aralık</span><b>13</b><span>Pazar</span></span>
         <span class="ud-metin">

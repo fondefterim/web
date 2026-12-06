@@ -5,7 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pankartını hazırla – Fon Defterim</title>
 <meta name="description" content="Kendi rakamlarınla sana özgü bir pankart hazırla; yazdır ya da PDF olarak kaydedip baskıcıya götür. Rakamların cihazından çıkmaz.">
-<meta name="robots" content="noindex">
+<meta property="og:title" content="Pankartını hazırla – Fon Defterim">
+<meta property="og:description" content="Kendi rakamlarınla ya da &quot;anapara + enflasyon farkı ödensin&quot; talebiyle pankart hazırla. Yazdır, baskıcıya götür ya da paylaş. Rakamların cihazından çıkmaz.">
+<meta property="og:image" content="https://fondefterim.com/img/pankart-paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="İki pankart: Anapara + enflasyon farkı ödensin; Birikimimiz güvence altına alınsın">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://fondefterim.com/pankart.html">
+<meta property="og:site_name" content="Fon Defterim">
+<meta property="og:locale" content="tr_TR">
 <meta name="theme-color" content="#0e6b5f">
 <link rel="canonical" href="https://fondefterim.com/pankart.html">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -43,8 +52,12 @@
   .pk-ozet { font-size: 14px; color: var(--muted); margin: 16px 0 0; }
   .pk-duvar { max-width: 1240px; margin: 22px auto 0; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 30px 24px; }
   .pk-duvar figure { margin: 0; }
-  .pk-duvar figcaption { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .pk-duvar figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 10px; margin-top: 10px; font-size: 13px; color: var(--muted); }
   .pk-duvar figcaption .dram { color: #ff8f8f; }
+  .pk-duvar figcaption .talep { color: #5be3a8; }
+  .pk-dugmeler { display: flex; gap: 8px; margin-left: auto; }
+  .pk-paylas { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
+  .pk-not { flex-basis: 100%; margin: 2px 0 0; font-size: 13px; color: var(--text); }
   .pk-yazdir { font: inherit; font-size: 14px; font-weight: 600; border: 0; border-radius: 9px; padding: 8px 14px; background: var(--brand); color: var(--brand-ink); cursor: pointer; white-space: nowrap; }
   .pk-yazdir:disabled { background: var(--surface-2); color: var(--muted); cursor: default; }
   .pk-nasil { margin-top: 44px; }
@@ -166,6 +179,9 @@
   .fis-dip { text-align: center; font-size: 1.5cqw; color: #666; margin-top: .8cqw; }
   .barkod { height: 4cqw; margin-top: 1.8cqw; background: repeating-linear-gradient(90deg, #222 0 .3cqw, transparent .3cqw .7cqw, #222 .7cqw .8cqw, transparent .8cqw 1.3cqw, #222 1.3cqw 1.8cqw, transparent 1.8cqw 2.1cqw); }
   .tema-fis .not { color: #ddd; }
+  /* Sitenin ana sayfa kayan şeridi (.serit) pankart şeridine karışmasın: kenar gölgesi yok */
+  .pankart .serit { display: block; position: static; overflow: visible; }
+  .pankart .serit::before, .pankart .serit::after { content: none; }
 </style>
 </head>
 <body class="dramatik gecis">
@@ -190,7 +206,7 @@
 <main class="page">
   <div class="wrap genis">
     <h1>Pankartını hazırla</h1>
-    <p class="meta">Kendi rakamlarınla, sana özgü bir pankart. Rakamların bu cihazdan çıkmaz, hiçbir yere gönderilmez. Beğendiğini yazdır ya da PDF olarak kaydedip baskıcıya götür.</p>
+    <p class="meta">Kendi rakamlarınla, sana özgü bir pankart. Rakamların bu cihazdan çıkmaz, hiçbir yere gönderilmez. Beğendiğini yazdır, PDF olarak kaydedip baskıcıya götür ya da resim olarak paylaş.</p>
 
     <section class="pk-kutu" aria-labelledby="b1">
       <h2 id="b1">1. Rakamların</h2>
@@ -233,6 +249,12 @@
       <li>Beğendiğin pankartın altındaki <b>Yazdır / PDF</b> düğmesine bas.</li>
       <li>Açılan pencerede yazıcını seç ya da <b>PDF olarak kaydet</b>. Telefonda açılan ekranda Paylaş'a basıp PDF olarak kaydedebilirsin.</li>
       <li>PDF'i baskıcıya götür. A4 olarak hazırlanır ama yazılar netliğini kaybetmeden büyür: A3, A2, hatta branda boyutunda basılabilir. Uzaktan okunsun istiyorsan en az A3 ve kalın kâğıt ya da fotoblok iste.</li>
+    </ol>
+    <h2>Nasıl paylaşırım?</h2>
+    <ol>
+      <li><b>Telefonda:</b> pankartın altındaki <b>Paylaş</b>'a bas. Pankart resim olarak hazırlanır; açılan listeden X'i (ya da WhatsApp, Instagram) seç. Yazısı da hazır gelir.</li>
+      <li><b>Bilgisayarda:</b> <b>X'te paylaş</b>'a bas. Pankart resmi kopyalanır ve X yeni sekmede gönderi yazısı hazır açılır. Gönderi kutusuna tıklayıp <b>Cmd+V</b> (Windows'ta <b>Ctrl+V</b>) yap, resim eklenir. Tarayıcın kopyalamaya izin vermezse resim bilgisayarına iner; onu gönderiye ekle.</li>
+      <li>Göndermeden önce yazıya ve resme bir bak. <b>Gönder</b>'e sen basarsın; senin adına hiçbir şey paylaşılmaz. Paylaştığın oranlar ve tutarlar herkese açık olur.</li>
     </ol>
     <p class="muted">Hazır sözler yalnızca olanı söyler; kimsenin adı ya da suçlama yok. Rakamlar senin kendi kaydından gelir, resmî bir tutar değildir. Enflasyonlu rakamlar tahminidir.</p>
   </div>
@@ -376,6 +398,20 @@
     { ton: 'dram', gorsel: G_YUZDE, hikaye: true, f: b => ({ ust: b.h.join(' '), buyuk: `%${b.p}'${iy(b.p)}`, alt: 'GERİ GELDİ', serit: bekl(b) }) },
     { ton: 'dram', gorsel: G_HEPSI, hikaye: true, f: b => ({ ust: b.h.join(' '), buyuk: `%${b.k}'${iy(b.k)}`, alt: 'HÂLÂ YOK' }) },
     { ton: 'dram', gorsel: G_GUN, hikaye: true, f: b => ({ ust: b.h[0], buyuk: b.h[1], alt: `${b.g} GÜNDÜR %${b.k}'${iy(b.k)} GERİ GELMEDİ` }) },
+
+    // Talep: anapara + enflasyon (TÜFE) farkı güvence altına alınıp ödensin. "genel" olanlar kişinin rakamını kullanmaz.
+    { ton: 'talep', genel: true, gorsel: G_GUN, f: b => ({ ust: 'ANAPARA + ENFLASYON FARKI', buyuk: 'ÖDENSİN', serit: bekl(b) }) },
+    { ton: 'talep', genel: true, gorsel: ['yok'], f: b => ({ ust: 'BİRİKİMİMİZ', buyuk: 'GÜVENCE ALTINA', alt: 'ALINSIN', serit: 'anapara + enflasyon farkı' }) },
+    { ton: 'talep', genel: true, gorsel: G_GUN, f: b => ({ ust: 'TALEBİMİZ AÇIK:', buyuk: 'ANAPARA', alt: '+ ENFLASYON (TÜFE) FARKI', serit: bekl(b) }) },
+    { ton: 'talep', genel: true, gorsel: ['yok'], f: b => ({ ust: 'PARAMIZ ERİMESİN:', buyuk: 'ENFLASYON FARKIYLA', alt: 'ÖDENSİN' }) },
+    { ton: 'talep', genel: true, gorsel: G_GUN, f: b => ({ ust: 'SADECE ANAPARA DEĞİL,', buyuk: 'ENFLASYON FARKI', alt: 'DA ÖDENSİN', serit: bekl(b) }) },
+    { ton: 'talep', genel: true, gorsel: G_GUN, f: b => ({ ust: `${b.g} GÜNDÜR ERİYOR.`, buyuk: 'GÜVENCE', alt: 'İSTİYORUZ', serit: 'anapara + enflasyon farkı' }) },
+    { ton: 'talep', genel: true, gorsel: G_GUN, f: b => ({ ust: 'TEK İSTEĞİMİZ:', buyuk: 'TAM ÖDEME', alt: 'ANAPARA + ENFLASYON FARKI', serit: bekl(b) }) },
+    { ton: 'talep', genel: true, gorsel: ['yok'], f: b => ({ ust: 'ERİYEN BİRİKİM', buyuk: 'TELAFİ EDİLSİN', alt: 'ANAPARA + ENFLASYON FARKI' }) },
+    { ton: 'talep', genel: true, gorsel: ['yok'], f: b => ({ ust: 'BUGÜNÜN PARASIYLA', buyuk: 'TAM ÖDEME', serit: 'anapara + enflasyon farkı' }) },
+    { ton: 'talep', gorsel: G_YUZDE, kosul: b => b.p >= 1, f: b => ({ ust: `ANAPARAMIN %${b.p}'${iy(b.p)} GELDİ.`, buyuk: 'KALANI', alt: 'ENFLASYON FARKIYLA ÖDENSİN', serit: bekl(b) }) },
+    { ton: 'talep', gorsel: G_YUZDE, enf: true, kosul: b => b.pr >= 1, f: b => ({ ust: `BUGÜNÜN PARASIYLA %${b.pr}'${iy(b.pr)} GELDİ.`, buyuk: 'KALANI', alt: 'ENFLASYON FARKIYLA ÖDENSİN', serit: bekl(b) }) },
+    { ton: 'talep', gorsel: ['yok', 'cubuk'], tl: true, f: b => ({ ust: 'KALAN ALACAĞIM', buyuk: `${tl(b.kalan)} TL`, alt: '+ ENFLASYON FARKI ÖDENSİN', serit: bekl(b) }) },
   ];
 
   // ---- Görünümler ----
@@ -413,13 +449,15 @@
   const tonUyar = t => durum.ton === 'hepsi' || durum.ton === t;
   const uygunMu = (s, b) => tonUyar(s.ton) && (!s.tl || b.tl) && (!s.enf || b.enf) && (!s.hikaye || b.h) && (!s.kosul || s.kosul(b));
   const uygunSozler = b => SOZLER.map((_, i) => i).filter(i => uygunMu(SOZLER[i], b));
-  const klasikTemalar = () => Object.keys(TEMALAR).filter(t => !TEMALAR[t].ozel && tonUyar(TEMALAR[t].ton));
+  const temaUyar = t => durum.ton === 'talep' || tonUyar(t);
+  const klasikTemalar = () => Object.keys(TEMALAR).filter(t => !TEMALAR[t].ozel && temaUyar(TEMALAR[t].ton));
 
   function karistir() {
     const b = bilgi();
     if (b.hata) { ciz(); return; }
     const havuz = karisik(uygunSozler(b));
-    const once = []; // açılan seçenek (TL, enflasyon, hikâye) mutlaka görünsün
+    const once = []; // açılan seçenek (TL, enflasyon, hikâye) mutlaka görünsün; "Hepsi"nde en az 2 talep sözü
+    if (durum.ton === 'hepsi') once.push(...havuz.filter(i => SOZLER[i].ton === 'talep').slice(0, 2));
     for (const [anahtar, acik] of [['tl', b.tl], ['enf', b.enf], ['hikaye', !!b.h]]) if (acik) once.push(...havuz.filter(i => SOZLER[i][anahtar] && !once.includes(i)).slice(0, 2));
     const sira = [...once, ...havuz.filter(i => !once.includes(i))];
     const temalar = karisik(klasikTemalar());
@@ -442,7 +480,7 @@
     uyari.textContent = b.notu; uyari.hidden = !b.notu;
     durumOrnek = b.ornek;
     $('ozet').textContent = b.ornek
-      ? `Şu an örnek rakamlar gösteriliyor (anapara ₺${tl(b.ana)}, geri gelen ₺${tl(b.gelen)}). Kendi rakamlarını yazınca pankartlar seninkilerle değişir.`
+      ? `Şu an örnek rakamlar gösteriliyor (anapara ₺${tl(b.ana)}, geri gelen ₺${tl(b.gelen)}). Kendi rakamlarını yazınca pankartlar seninkilerle değişir. Rakam içermeyen talep pankartları hemen yazdırılıp paylaşılabilir.`
       : `Senin rakamların: anapara ₺${tl(b.ana)}, geri gelen ₺${tl(b.gelen)} (%${b.p})` +
         (b.enf ? `, enflasyonla bugünkü karşılığı ₺${tl(b.real)} (tahmini)` : '') + ` · ${uzunTarih(durum.tarih)}: tasfiye kararının ${b.gun}. günü`;
     if (!secim.length) { karistir(); return; }
@@ -453,23 +491,35 @@
         const yeni = uygun.find(i => !kullanilan.has(i) && !SOZLER[i].tur) ?? uygun[0];
         s.soz = yeni;
         if (SOZLER[yeni].tur) { s.tema = SOZLER[yeni].tur; s.gorsel = 'yok'; }
-        else { if (TEMALAR[s.tema].ozel || !tonUyar(TEMALAR[s.tema].ton)) s.tema = klasikTemalar()[0]; if (!SOZLER[yeni].gorsel.includes(s.gorsel)) s.gorsel = 'yok'; }
+        else { if (TEMALAR[s.tema].ozel || !temaUyar(TEMALAR[s.tema].ton)) s.tema = klasikTemalar()[0]; if (!SOZLER[yeni].gorsel.includes(s.gorsel)) s.gorsel = 'yok'; }
       }
       kullanilan.add(s.soz);
-      const fig = kart(s, b), p = fig.querySelector('.pankart');
-      if (b.ornek) p.classList.add('ornek');
+      const S = SOZLER[s.soz], fig = kart(s, b), p = fig.querySelector('.pankart'), alt = fig.querySelector('figcaption');
+      const kilitli = b.ornek && !S.genel;
+      if (kilitli) p.classList.add('ornek');
+      const dugmeler = document.createElement('div');
+      dugmeler.className = 'pk-dugmeler';
       const btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'pk-yazdir';
-      btn.textContent = b.ornek ? 'Önce rakamlarını yaz' : 'Yazdır / PDF';
-      btn.disabled = b.ornek;
+      btn.textContent = kilitli ? 'Önce rakamlarını yaz' : 'Yazdır / PDF';
+      btn.disabled = kilitli;
       btn.onclick = () => yazdir(p);
-      fig.querySelector('figcaption').appendChild(btn);
+      dugmeler.appendChild(btn);
+      if (!kilitli) {
+        const pb = document.createElement('button');
+        pb.type = 'button'; pb.className = 'pk-yazdir pk-paylas';
+        pb.textContent = TELEFON ? 'Paylaş' : "X'te paylaş";
+        const metin = paylasMetni(S, b);
+        pb.onclick = () => paylas(p, metin, pb, alt);
+        dugmeler.appendChild(pb);
+      }
+      alt.appendChild(dugmeler);
       duvar.appendChild(fig);
     }
     duvar.querySelectorAll('.pankart').forEach(sigdir);
   }
 
-  const notMetni = s => (durumOrnek ? 'ÖRNEK RAKAMLAR · ' : '') + `${uzunTarih(durum.tarih)} itibarıyla · Rakamlar kendi kayıtlarımdan` + (s.enf ? ' · enflasyon TÜFE ile tahmini' : '') + ' · fondefterim.com';
+  const notMetni = s => s.genel ? `${uzunTarih(durum.tarih)} · fondefterim.com` : (durumOrnek ? 'ÖRNEK RAKAMLAR · ' : '') + `${uzunTarih(durum.tarih)} itibarıyla · Rakamlar kendi kayıtlarımdan` + (s.enf ? ' · enflasyon TÜFE ile tahmini' : '') + ' · fondefterim.com';
   const temaStil = t => `--bg:${t.bg};--fg:${t.fg};--ust:${t.ust};--buyuk:${t.buyuk};--serit-bg:${t.seritBg};--serit-fg:${t.seritFg};--dolgu:${t.dolgu};--bos:${t.bos};--font:var(--${t.font})`;
 
   function kart(sec, b) {
@@ -481,7 +531,7 @@
     const ekler = sec.tema === 'yirtik' ? '<i class="bantcik sol"></i><i class="bantcik sag"></i>' : '';
     const fig = document.createElement('figure');
     fig.innerHTML = `<div class="pankart tema-${sec.tema}" style="${temaStil(t)}">${ic}${ekler}<div class="not" data-b="1.7">${notMetni(s)}</div></div>` +
-      `<figcaption><span class="pk-ad">${t.ad}${s.tur ? '' : ' · ' + GORSEL_AD[sec.gorsel]}${s.ton === 'dram' ? ' · <span class="dram">dramatik</span>' : ''}</span></figcaption>`;
+      `<figcaption><span class="pk-ad">${t.ad}${s.tur ? '' : ' · ' + GORSEL_AD[sec.gorsel]}${s.ton === 'dram' ? ' · <span class="dram">dramatik</span>' : ''}${s.ton === 'talep' ? ' · <span class="talep">talep</span>' : ''}</span></figcaption>`;
     if (sec.tema === 'yirtik') fig.querySelector('.ic').style.clipPath = yirtikKenar();
     return fig;
   }
@@ -557,27 +607,142 @@
   }
 
   // ---- Baskı: seçilen pankart tek başına, tam A4 yatay sayfa ----
-  function yazdir(p) {
-    const kap = $('baski');
-    kap.innerHTML = '';
-    // Kopya önce ekran dışında baskı boyutunda (A4 yatay ≈ 1121×792 px) yeniden sığdırılır
+  // Kopya önce ekran dışında A4 yatay boyutunda (≈ 1121×792 px) yeniden sığdırılır
+  function hazirKopya(p) {
     const olcu = document.createElement('div');
     olcu.style.cssText = 'position:fixed;left:-20000px;top:0;width:1121px;height:792px';
     const c = p.cloneNode(true);
+    c.classList.remove('ornek');
     c.style.width = '1121px'; c.style.height = '792px'; c.style.aspectRatio = 'auto';
     olcu.appendChild(c); document.body.appendChild(olcu);
     sigdir(c);
-    // Baskıda yazı tipi ekrandan bir tık farklı ölçülebilir: her satırı %2 küçült, kenara değmesin
+    // Yazı tipi ekrandan bir tık farklı ölçülebilir: her satırı %2 küçült, kenara değmesin
     c.querySelectorAll('[data-b]').forEach(el => { el.style.fontSize = (parseFloat(el.style.fontSize) * .98) + 'cqw'; });
     c.style.width = ''; c.style.height = ''; c.style.aspectRatio = '';
-    kap.appendChild(c); olcu.remove();
+    olcu.remove();
+    return c;
+  }
+
+  function yazdir(p) {
+    const kap = $('baski');
+    kap.innerHTML = '';
+    kap.appendChild(hazirKopya(p));
     window.print();
+  }
+
+  // ---- Paylaşım: pankart resim (PNG) olur; telefonda paylaş menüsü, bilgisayarda X yeni sekmede ----
+  const TELEFON = matchMedia('(pointer: coarse)').matches && typeof navigator.share === 'function';
+  const SAYFA_LINKI = 'https://fondefterim.com/pankart.html';
+
+  // Pankarttaki büyük harfli sözü normal cümleye çevirir: "ANAPARAMIN %20'Sİ GELDİ." -> "Anaparamın %20'si geldi."
+  function cumle(metin, b) {
+    let t = metin.toLocaleLowerCase('tr-TR').replace(/\s+/g, ' ').trim();
+    t = t.replace(/(^|[^\d][.?!…]\s+)(\S)/g, (_, a, h) => a + h.toLocaleUpperCase('tr-TR'));
+    t = t.replace(/\btl\b/g, 'TL').replace(/tüfe/g, 'TÜFE');
+    if (b.enb) t = t.split(b.enb.toLocaleLowerCase('tr-TR')).join(b.enb);
+    return /[.?!…:]$/.test(t) ? t : t + '.';
+  }
+  function paylasMetni(S, b) {
+    let ana;
+    if (S.tur) ana = `Birikimimin %${b.k}'${iy(b.k)} hâlâ geri gelmedi. ${b.g} gündür bekliyorum.`;
+    else {
+      const z = S.f(b);
+      let bas = [z.ust, z.buyuk].filter(Boolean).join(' ');
+      if (z.alt) bas += (/^([%\d+]|ANAPARA \+)/.test(z.alt) && !/[,:]$/.test(bas) ? '. ' : ' ') + z.alt;
+      ana = cumle(bas, b) + (z.serit ? ' ' + cumle(z.serit, b) : '');
+    }
+    return `${ana}
+
+Kendi pankartını hazırla: ${SAYFA_LINKI}
+#FonTasfiyesi`;
+  }
+
+  // Pankartın kopyası SVG içinde resme çizilir; sayfa dışına hiçbir şey gönderilmez
+  async function pngYap(p) {
+    const G = 2000, Y = Math.round(G * 210 / 297);
+    const c = hazirKopya(p);
+    c.style.cssText += `;width:${G}px;height:${Y}px;aspect-ratio:auto;border-radius:0;box-shadow:none`;
+    const kap = document.createElement('div');
+    const stil = document.createElement('style');
+    stil.textContent = document.querySelector('head style').textContent;
+    kap.append(stil, c);
+    const xhtml = new XMLSerializer().serializeToString(kap);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${G}" height="${Y}"><foreignObject x="0" y="0" width="100%" height="100%">${xhtml}</foreignObject></svg>`;
+    const img = new Image();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    await img.decode();
+    const tuval = document.createElement('canvas');
+    tuval.width = G; tuval.height = Y;
+    const ctx = tuval.getContext('2d');
+    ctx.drawImage(img, 0, 0, G, Y);
+    await new Promise(r => requestAnimationFrame(r));
+    ctx.drawImage(img, 0, 0, G, Y); // Safari bazen ilk çizimde yazıyı atlıyor
+    return await new Promise((ok, hata) => tuval.toBlob(bl => bl ? ok(bl) : hata(new Error('resim yok')), 'image/png'));
+  }
+
+  function bilgiNotu(alt, metin, link) {
+    let n = alt.querySelector('.pk-not');
+    if (!n) { n = document.createElement('p'); n.className = 'pk-not'; n.setAttribute('role', 'status'); alt.appendChild(n); }
+    n.textContent = metin;
+    if (link) {
+      const a = document.createElement('a');
+      a.href = link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = "X'i aç";
+      n.append(' ', a);
+    }
+  }
+
+  async function paylas(p, metin, btn, alt) {
+    const dosyaAdi = `pankart-${inputTarih(durum.tarih)}.png`;
+    if (TELEFON) {
+      // Resim önceden hazırsa paylaş menüsü hemen açılır (bazı telefonlar beklemeye izin vermiyor)
+      try {
+        if (!btn._dosya) {
+          btn.disabled = true; btn.textContent = 'Hazırlanıyor…';
+          btn._dosya = new File([await pngYap(p)], dosyaAdi, { type: 'image/png' });
+          btn.disabled = false; btn.textContent = 'Paylaş';
+        }
+        const veri = { files: [btn._dosya], text: metin };
+        if (navigator.canShare && !navigator.canShare(veri)) delete veri.files;
+        await navigator.share(veri);
+      } catch (e) {
+        btn.disabled = false; btn.textContent = 'Paylaş';
+        if (e.name === 'NotAllowedError') bilgiNotu(alt, "Resim hazır. Paylaşmak için Paylaş'a bir kez daha bas.");
+        else if (e.name !== 'AbortError') bilgiNotu(alt, 'Resim hazırlanamadı. Pankartın ekran görüntüsünü alıp paylaşabilirsin.');
+      }
+      return;
+    }
+    // Bilgisayar: X bir linkle resim ekletmiyor. Resim panoya kopyalanır (olmazsa iner), sonra X yazısı hazır açılır.
+    const xLinki = 'https://x.com/intent/tweet?text=' + encodeURIComponent(metin);
+    const tus = /Mac/.test(navigator.userAgent) ? 'Cmd+V' : 'Ctrl+V';
+    btn.disabled = true; btn.textContent = 'Resim hazırlanıyor…';
+    const resim = pngYap(p);
+    // Pano yazımı tıklama anında başlamalı (Safari böyle istiyor); resim hazır olunca panoya girer
+    const panoya = (async () => {
+      if (!navigator.clipboard || !navigator.clipboard.write || typeof ClipboardItem !== 'function') return false;
+      try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': resim })]); return true; } catch (e) { return false; }
+    })();
+    let bl = null;
+    try { bl = await resim; } catch (e) { bl = null; }
+    const kopyalandi = bl ? await panoya : false;
+    if (bl && !kopyalandi) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(bl); a.download = dosyaAdi;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    }
+    const pencere = window.open(xLinki, '_blank');
+    if (pencere) pencere.opener = null;
+    const xNotu = pencere ? '' : ' X kendiliğinden açılmadıysa:';
+    if (kopyalandi) bilgiNotu(alt, `Pankart resmi kopyalandı. X'te gönderi kutusuna tıklayıp ${tus} yap, resim eklenir. Sonra Gönder'e bas.` + xNotu, pencere ? null : xLinki);
+    else if (bl) bilgiNotu(alt, `Pankart resmi indirildi (${dosyaAdi}). X'te açılan gönderiye resim simgesinden ekle, sonra Gönder'e bas.` + xNotu, pencere ? null : xLinki);
+    else bilgiNotu(alt, 'Resim hazırlanamadı. Pankartın ekran görüntüsünü alıp gönderiye ekleyebilirsin.' + xNotu, pencere ? null : xLinki);
+    btn.disabled = false; btn.textContent = "X'te paylaş";
   }
   window.addEventListener('afterprint', () => { $('baski').innerHTML = ''; });
 
   // ---- Kontroller ----
   const tonKap = $('tonlar');
-  [['hepsi', 'Hepsi'], ['sakin', 'Sakin'], ['dram', 'Dramatik']].forEach(([deger, ad]) => {
+  [['hepsi', 'Hepsi'], ['sakin', 'Sakin'], ['dram', 'Dramatik'], ['talep', 'Talep']].forEach(([deger, ad]) => {
     const btn = document.createElement('button');
     btn.type = 'button'; btn.textContent = ad;
     btn.classList.toggle('aktif', durum.ton === deger);
