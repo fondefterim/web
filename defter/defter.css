@@ -218,3 +218,7 @@ body.defter .principal-card { box-shadow: 0 0 0 1px rgba(143,224,198,.18), 0 16p
 .principal-card.mini .pc-back .p { font-size: clamp(24px, 7.5vw, 32px); }
 .principal-card .pc-er { margin: 12px 0 0; font-size: 13.5px; line-height: 1.45; }
 .principal-card .pc-er b { color: #ffb58a; }
+
+/* Dil düğmesi (sitedeki .dil ile aynı görünüm; burada bir düğme) */
+.d-top .dil { margin-left: auto; font: inherit; font-size: 13px; font-weight: 600; background: none; color: var(--muted); cursor: pointer; }
+.d-top .dil:hover { color: var(--text); }

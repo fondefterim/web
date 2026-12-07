@@ -5,17 +5,20 @@ window.FonDepo = (function () {
   'use strict';
   const DB = 'fondefterim', STORE = 'kv', MAGIC = 'FONDEFTERIM-YEDEK', ITER = 210000;
   const SNAPSHOTS = 3;
+  // Ekrandaki iletiler sayfanın diline göre (dil.js <html lang>'ı ayarlar); kayıtlar ve yedek biçimi dilden bağımsızdır.
+  const EN = /^en/i.test(document.documentElement.lang);
+  const T = (tr, en) => EN ? en : tr;
 
   // ---------- IndexedDB ----------
   let dbp = null;
   function db() {
     if (!dbp) dbp = new Promise((res, rej) => {
-      if (!('indexedDB' in window)) { rej(new Error('Bu tarayıcı kayıt tutamıyor.')); return; }
+      if (!('indexedDB' in window)) { rej(new Error(T('Bu tarayıcı kayıt tutamıyor.', 'This browser can\'t store records.'))); return; }
       const r = indexedDB.open(DB, 1);
       r.onupgradeneeded = () => r.result.createObjectStore(STORE);
       r.onsuccess = () => res(r.result);
-      r.onerror = () => rej(r.error || new Error('Kayıt alanı açılamadı.'));
-      r.onblocked = () => rej(new Error('Defter başka bir sekmede güncelleniyor. Diğer sekmeleri kapatıp yenile.'));
+      r.onerror = () => rej(r.error || new Error(T('Kayıt alanı açılamadı.', 'Couldn\'t open the storage area.')));
+      r.onblocked = () => rej(new Error(T('Defter başka bir sekmede güncelleniyor. Diğer sekmeleri kapatıp yenile.', 'The ledger is being updated in another tab. Close the other tabs and refresh.')));
     });
     return dbp;
   }
@@ -40,7 +43,7 @@ window.FonDepo = (function () {
     (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16))).toUpperCase();
   const newProfile = (name, colorIndex = 0) => ({ id: uuid(), name, colorIndex, trades: [], payments: [], overrides: {}, parameters: window.FonHesap.defaultParameters() });
   function newLedger() {
-    const p = newProfile('Ben');
+    const p = newProfile(T('Ben', 'Me'));
     return { version: 2, profiles: [p], activeProfileID: p.id, customFunds: [], acceptedDisclaimer: false };
   }
 
@@ -52,7 +55,7 @@ window.FonDepo = (function () {
     if (Array.isArray(raw.profiles)) {
       l = raw;
     } else {
-      const me = newProfile('Ben');
+      const me = newProfile(T('Ben', 'Me'));
       me.trades = raw.trades || []; me.payments = raw.payments || []; me.overrides = raw.overrides || {};
       if (raw.parameters) me.parameters = raw.parameters;
       l = { version: 2, profiles: [me], activeProfileID: me.id, customFunds: raw.customFunds || [], acceptedDisclaimer: !!raw.acceptedDisclaimer };
@@ -60,7 +63,7 @@ window.FonDepo = (function () {
     if (typeof l.version !== 'number') l.version = 2;
     if (!Array.isArray(l.customFunds)) l.customFunds = [];
     if (typeof l.acceptedDisclaimer !== 'boolean') l.acceptedDisclaimer = false;
-    if (!l.profiles.length) l.profiles = [newProfile('Ben')];
+    if (!l.profiles.length) l.profiles = [newProfile(T('Ben', 'Me'))];
     for (const p of l.profiles) {
       if (!p || typeof p.id !== 'string' || typeof p.name !== 'string') throw new Error('corrupt');
       if (typeof p.colorIndex !== 'number') p.colorIndex = 0;
@@ -85,7 +88,7 @@ window.FonDepo = (function () {
   // Başka bir sekme defteri değiştirdiyse üzerine yazmaz (eski hâlin yenisini silmesini önler).
   async function save(ledger, opts = {}) {
     const current = (await get('rev')) || 0;
-    if (current !== rev) { const e = new Error('Defter başka bir sekmede değişti. Sayfa yenileniyor.'); e.conflict = true; throw e; }
+    if (current !== rev) { const e = new Error(T('Defter başka bir sekmede değişti. Sayfa yenileniyor.', 'The ledger changed in another tab. Refreshing the page.')); e.conflict = true; throw e; }
     const meta = (await get('meta')) || {};
     if (!opts.noCount) meta.changesSinceBackup = (meta.changesSinceBackup || 0) + 1;
     meta.firstSavedAt = meta.firstSavedAt || new Date().toISOString();
@@ -136,17 +139,17 @@ window.FonDepo = (function () {
 
   class BackupError extends Error {}
   const ERR = {
-    notABackup: 'Bu dosya bir Fon Defterim yedeği değil.',
-    unsupportedVersion: 'Bu yedek Fon Defterim\'in daha yeni bir sürümüyle alınmış. Sayfayı yenileyip tekrar dene.',
-    passwordRequired: 'Bu yedek şifreli. Açmak için şifreyi gir.',
-    wrongPassword: 'Şifre yanlış.',
-    corrupt: 'Yedek dosyası bozuk.',
+    notABackup: T('Bu dosya bir Fon Defterim yedeği değil.', 'This file isn\'t a Fon Defterim backup.'),
+    unsupportedVersion: T('Bu yedek Fon Defterim\'in daha yeni bir sürümüyle alınmış. Sayfayı yenileyip tekrar dene.', 'This backup was made with a newer version of Fon Defterim. Refresh the page and try again.'),
+    passwordRequired: T('Bu yedek şifreli. Açmak için şifreyi gir.', 'This backup is password-protected. Enter the password to open it.'),
+    wrongPassword: T('Şifre yanlış.', 'Wrong password.'),
+    corrupt: T('Yedek dosyası bozuk.', 'The backup file is damaged.'),
   };
   const fail = code => { const e = new BackupError(ERR[code]); e.code = code; throw e; };
 
   async function makeBackup(ledger, password) {
     if (password) {
-      if (!crypto.subtle) throw new Error('Bu tarayıcı şifreli yedek alamıyor (güvenli bağlantı gerekli).');
+      if (!crypto.subtle) throw new Error(T('Bu tarayıcı şifreli yedek alamıyor (güvenli bağlantı gerekli).', 'This browser can\'t make a password-protected backup (a secure connection is needed).'));
       const salt = crypto.getRandomValues(new Uint8Array(16)), nonce = crypto.getRandomValues(new Uint8Array(12));
       const key = await deriveKey(password, salt);
       const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, key, enc.encode(JSON.stringify(ledger))));
@@ -200,7 +203,7 @@ window.FonDepo = (function () {
     for (const p0 of backup.profiles) {
       const p = JSON.parse(JSON.stringify(p0));
       p.id = uuid();
-      if (names.has(p.name)) p.name += ' (yedek)';
+      if (names.has(p.name)) p.name += T(' (yedek)', ' (backup)');
       result.profiles.push(p);
     }
     for (const f of backup.customFunds) if (!result.customFunds.some(x => x.code === f.code)) result.customFunds.push(f);

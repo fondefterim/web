@@ -1,11 +1,11 @@
 // Web defterinin internetsiz açılması için: defterin kendi dosyaları cihazda saklanır.
 // Yalnızca sitenin kendi dosyaları saklanır; kullanıcının kayıtları burada değil, IndexedDB'dedir.
 // Yeni sürüm yayınlanınca SURUM değiştirilir; eski kopya silinir.
-const SURUM = 'defter-2026-12-04o';
+const SURUM = 'defter-2026-12-07a';
 const DOSYALAR = [
-  './', './index.html', './defter.css', './defter.js', './depo.js', './manifest.webmanifest',
+  './', './index.html', './dil.js', './defter.css', './defter.js', './depo.js', './manifest.webmanifest',
   './img/simge-192.png', './img/simge-512.png',
-  '../stil.css', '../hesap.js', '../tufe.js', '../ice-aktar.js', '../pdf-ekstre.js', '../fon-listesi.js', '../veri.js',
+  '../stil.css', '../hesap.js', '../tufe.js', '../ice-aktar.js', '../pdf-ekstre.js', '../fon-listesi.js', '../fon-ceviri.js', '../veri.js',
   '../vendor/pdfjs/pdf.min.mjs', '../vendor/pdfjs/pdf.worker.min.mjs',
   '../favicon.ico', '../img/simge.svg', '../apple-touch-icon.png',
 ];
