@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your poster – Fon Defterim</title>
+<meta name="description" content="Make a poster of your own with your own figures; print it, or save it as a PDF and take it to a print shop. Your figures never leave your device. Poster text is in Turkish.">
+<meta property="og:title" content="Make your poster – Fon Defterim">
+<meta property="og:description" content="Make a poster with your own figures or the demand &quot;Pay back the principal plus the inflation difference&quot;. Print it, take it to a print shop or share it. Your figures never leave your device. Poster text is in Turkish.">
+<meta property="og:image" content="https://fondefterim.com/img/pankart-paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two posters in Turkish, reading: Pay back the principal plus the inflation difference; Secure our savings">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://fondefterim.com/en/pankart.html">
+<meta property="og:site_name" content="Fon Defterim">
+<meta property="og:locale" content="en_GB">
+<meta name="theme-color" content="#0e6b5f">
+<link rel="canonical" href="https://fondefterim.com/en/pankart.html">
+<link rel="alternate" hreflang="tr" href="https://fondefterim.com/pankart.html">
+<link rel="alternate" hreflang="en" href="https://fondefterim.com/en/pankart.html">
+<link rel="alternate" hreflang="x-default" href="https://fondefterim.com/pankart.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/img/simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/stil.css?v=20261207a">
+<link rel="stylesheet" href="/dramatik.css?v=20261204b">
+<style>
+  :root {
+    --agir: "Avenir Next Condensed", "Helvetica Neue", "Arial Narrow", Arial, sans-serif;
+    --el: "Marker Felt", "Chalkboard SE", "Comic Sans MS", cursive;
+    --serif: Georgia, "Times New Roman", serif;
+    --mono: Menlo, "SF Mono", "Courier New", monospace;
+    --not: Noteworthy, "Bradley Hand", "Marker Felt", cursive;
+  }
+  /* ---------- Sayfa ---------- */
+  .genis { max-width: 1240px; }
+  .pk-kutu { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px 20px; margin-top: 18px; }
+  .pk-kutu h2 { font-size: 18px; margin: 0 0 14px; }
+  .pk-alanlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px 16px; }
+  .pk-alanlar label { display: grid; gap: 6px; align-content: start; font-size: 14px; font-weight: 600; }
+  .pk-alanlar small { font-weight: 400; color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+  .pk-kutu input, .pk-kutu select { font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); width: 100%; min-width: 0; }
+  .pk-ipucu { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+  .pk-uyari { color: var(--warn); background: var(--warn-soft); padding: 10px 12px; border-radius: 10px; font-size: 14px; margin: 14px 0 0; }
+  .pk-secenekler { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+  .pk-secenekler label { font-size: 14px; display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+  .pk-secenekler label:has(input:disabled) { opacity: .5; cursor: default; }
+  .pk-secenekler input[type=checkbox] { width: 18px; height: 18px; padding: 0; accent-color: var(--brand); }
+  .pk-secenekler select, .pk-secenekler input[type=date] { width: auto; font-size: 15px; padding: 8px 10px; }
+  .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+  .seg button { border: 0; background: transparent; color: var(--text); font: inherit; font-size: 14px; padding: 7px 12px; border-radius: 8px; cursor: pointer; }
+  .seg button.aktif { background: var(--brand); color: var(--brand-ink); font-weight: 600; }
+  .pk-ozet { font-size: 14px; color: var(--muted); margin: 16px 0 0; }
+  .pk-duvar { max-width: 1240px; margin: 22px auto 0; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 30px 24px; }
+  .pk-duvar figure { margin: 0; }
+  .pk-duvar figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 10px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .pk-duvar figcaption .dram { color: #ff8f8f; }
+  .pk-duvar figcaption .talep { color: #5be3a8; }
+  .pk-dugmeler { display: flex; gap: 8px; margin-left: auto; }
+  .pk-paylas { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
+  .pk-not { flex-basis: 100%; margin: 2px 0 0; font-size: 13px; color: var(--text); }
+  .pk-yazdir { font: inherit; font-size: 14px; font-weight: 600; border: 0; border-radius: 9px; padding: 8px 14px; background: var(--brand); color: var(--brand-ink); cursor: pointer; white-space: nowrap; }
+  .pk-yazdir:disabled { background: var(--surface-2); color: var(--muted); cursor: default; }
+  .pk-nasil { margin-top: 44px; }
+  .pk-nasil ol { padding-left: 22px; line-height: 1.55; }
+  .pk-nasil li { margin: 6px 0; }
+  .pankart.ornek::after { content: 'SAMPLE'; position: absolute; z-index: 5; top: 5cqw; right: -8.5cqw; width: 34cqw; text-align: center; transform: rotate(35deg);
+    background: #ffd60a; color: #111; font: 800 2.8cqw/1 var(--agir); padding: 1.1cqw 0; letter-spacing: .14em; box-shadow: 0 .4cqw 1cqw rgba(0,0,0,.3); }
+
+  /* ---------- Baskı: yalnızca seçilen pankart, tam A4 yatay sayfa ---------- */
+  #baski { display: none; }
+  @media print {
+    @page { size: A4 landscape; margin: 0; }
+    html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+    body > *:not(#baski) { display: none !important; }
+    #baski { display: block !important; }
+    #baski .pankart { width: 296.5mm; height: 209.5mm; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+    #baski, #baski * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+
+  /* ---------- Pankart iskeleti: A4 yatay; yazılar karta göre ölçeklenir, sığmayan satır küçülür ---------- */
+  .pankart { aspect-ratio: 297 / 210; container-type: inline-size; position: relative; overflow: hidden; border-radius: 4px;
+    background: var(--bg); color: var(--fg); box-shadow: 0 10px 24px rgba(0,0,0,.18), 0 2px 4px rgba(0,0,0,.12); }
+  .ic { position: absolute; inset: 0; padding: 6.5cqw 7cqw 8cqw; display: flex; flex-direction: column; justify-content: center; font-family: var(--font); }
+  .govde { display: flex; align-items: center; gap: 5cqw; min-width: 0; }
+  .metin { flex: 1; min-width: 0; }
+  .satir { white-space: nowrap; line-height: .92; font-weight: 800; letter-spacing: -.01em; }
+  .ust { color: var(--ust); }
+  /* Üst boşluk yazıyla birlikte büyür: büyük İ'nin noktası üstteki satıra binmesin */
+  .buyuk { color: var(--buyuk); line-height: .84; margin: .9cqw 0 .7cqw -.4cqw; padding-top: .14em; }
+  .serit { align-self: flex-start; max-width: 100%; margin-top: 3cqw; background: var(--serit-bg); color: var(--serit-fg);
+    padding: 1.2cqw 2cqw 1cqw; font-weight: 800; white-space: nowrap; line-height: 1; }
+  /* Alt yazı tek satır kalır; uzunsa (tarih + enflasyon notu) küçülür, pankartın yazısına binmez */
+  .not { position: absolute; left: 7cqw; right: 7cqw; bottom: 3cqw; font-size: 1.7cqw; white-space: nowrap; overflow: hidden; opacity: .72; letter-spacing: .02em; font-family: -apple-system, system-ui, sans-serif; color: var(--fg); }
+
+  /* ---------- Görseller ---------- */
+  .kareler { display: grid; grid-template-columns: repeat(10, 1fr); gap: .7cqw; width: 29cqw; flex: none; }
+  .kareler i { aspect-ratio: 1; background: var(--bos); border-radius: .5cqw; }
+  .kareler i.dolu { background: var(--dolgu); }
+  .cizgiler { display: grid; gap: .3cqw; margin-bottom: 3cqw; }
+  .cizgiler i { height: 3.2cqw; background: var(--dolgu); border-radius: .2cqw; opacity: .8; max-width: .8cqw; }
+  .cubuk { height: 5.4cqw; border-radius: 2.7cqw; background: var(--bos); margin-top: 3.4cqw; overflow: hidden; }
+  .cubuk i { display: block; height: 100%; background: var(--dolgu); border-radius: 2.7cqw; }
+  .etiket { display: flex; justify-content: space-between; font-size: 2.6cqw; margin-top: 1.2cqw; opacity: .85; font-family: -apple-system, system-ui, sans-serif; }
+  .pil { width: 23cqw; height: 11cqw; border: .7cqw solid var(--fg); border-radius: 1.6cqw; padding: .8cqw; position: relative; flex: none; margin-right: 1.6cqw; }
+  .pil::after { content: ''; position: absolute; right: -2.3cqw; top: 50%; transform: translateY(-50%); width: 1.3cqw; height: 4.4cqw; background: var(--fg); border-radius: 0 .6cqw .6cqw 0; }
+  .pil i { display: block; height: 100%; background: var(--dolgu); border-radius: .7cqw; }
+  .halka-kap { position: relative; width: 25cqw; aspect-ratio: 1; flex: none; display: grid; place-items: center; }
+  .halka { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--dolgu) calc(var(--p) * 1%), var(--bos) 0);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3.6cqw), #000 calc(100% - 3.5cqw)); mask: radial-gradient(farthest-side, transparent calc(100% - 3.6cqw), #000 calc(100% - 3.5cqw)); }
+  .halka-kap b { font-family: var(--agir); font-weight: 800; font-size: 6.4cqw; color: var(--fg); }
+
+  /* ---------- Görünümlere özel dokunuşlar ---------- */
+  .tema-karton .ic { transform: rotate(-2deg); }
+  .tema-karton .satir, .tema-karton .serit, .tema-defter .satir, .tema-defter .serit, .tema-bant .satir, .tema-bant .serit { font-weight: 700; line-height: 1.02; }
+  .tema-karton .serit, .tema-defter .serit { padding-left: 0; text-decoration: underline; text-decoration-thickness: .5cqw; text-underline-offset: 1cqw; }
+
+  .tema-gazete::before { content: ''; position: absolute; inset: 3.4% 2.4%; border: 4px double #111; pointer-events: none; }
+  .tema-gazete .satir { font-weight: 700; letter-spacing: -.02em; }
+  .gazete-etiket { align-self: flex-start; background: #c8102e; color: #fff; font-family: var(--agir); font-weight: 800; font-size: 2.8cqw; padding: .8cqw 1.6cqw .6cqw; margin-bottom: 2.4cqw; letter-spacing: .06em; }
+
+  .tema-erime .buyuk { position: relative; width: fit-content; max-width: 100%; margin-bottom: .3em; }
+  .damla { position: absolute; top: 86%; width: .075em; border-radius: 0 0 .06em .06em; background: var(--buyuk); }
+
+  .tema-bant .ic { padding-top: 5cqw; }
+  .tema-bant .metin { display: flex; flex-direction: column; gap: 1.4cqw; align-items: flex-start; }
+  .tema-bant .satir, .tema-bant .serit { width: fit-content; max-width: 100%; background: linear-gradient(180deg, #e4e4e4, #bdbdbd 60%, #d2d2d2); color: #151515;
+    padding: .14em .3em .08em; box-shadow: 0 .4cqw .9cqw rgba(0,0,0,.4); margin: 0; }
+  .tema-bant .satir:nth-child(odd) { transform: rotate(-1.6deg); }
+  .tema-bant .satir:nth-child(even) { transform: rotate(1.2deg); }
+  .tema-bant .serit { margin-top: 2.4cqw; transform: rotate(-.8deg); }
+
+  .tema-yirtik .ic { inset: 4% 4% 10% 4%; background: #f1eee6; padding: 4.5cqw 5.5cqw 4.5cqw; }
+  .tema-yirtik .not { color: #ddd; }
+  .bantcik { position: absolute; width: 11cqw; height: 3.6cqw; background: rgba(236, 226, 196, .85); box-shadow: 0 .2cqw .4cqw rgba(0,0,0,.2); z-index: 2; }
+  .bantcik.sol { left: 1.5cqw; top: 2cqw; transform: rotate(-24deg); }
+  .bantcik.sag { right: 1.5cqw; top: 2cqw; transform: rotate(22deg); }
+
+  .tema-neon .satir { text-shadow: 0 0 .05em currentColor, 0 0 .16em currentColor, 0 0 .4em currentColor; }
+  .tema-neon .serit { box-shadow: 0 0 1.6cqw var(--serit-bg); }
+  .tema-isik .buyuk { text-shadow: 0 0 .22em rgba(255, 50, 50, .5); }
+
+  .tema-defter .ic { padding-left: 12.5cqw;
+    background: linear-gradient(90deg, transparent 9cqw, #e79a9a 9cqw 9.35cqw, transparent 9.35cqw),
+                repeating-linear-gradient(180deg, transparent 0 6.2cqw, #bcd4ec 6.2cqw 6.45cqw); }
+
+  .tema-ekran .ic { background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 .3cqw, transparent .3cqw .6cqw); }
+  .tema-ekran .satir { font-weight: 700; letter-spacing: -.03em; }
+  .tema-ekran .buyuk { text-shadow: 0 0 .12em rgba(61, 255, 122, .55); }
+  .tema-ekran .buyuk::after { content: '▌'; animation: yanip 1.1s steps(1) infinite; }
+  @keyframes yanip { 50% { opacity: 0; } }
+
+  .tema-manset .buyuk { text-decoration: underline; text-decoration-color: #e11d2a; text-decoration-thickness: .07em; text-underline-offset: .06em; }
+
+  /* Kayıp ilanı */
+  .tema-kayip::before { content: ''; position: absolute; inset: 3.4% 2.4% 21% 2.4%; border: .7cqw solid #111; pointer-events: none; }
+  .tema-kayip .ic { align-items: center; text-align: center; padding: 5cqw 7cqw 22cqw; }
+  .tema-kayip .satir { align-self: stretch; } /* satır kart genişliğini bilsin; uzun tutar sığmazsa küçülsün */
+  .kayip-baslik { font-size: 20cqw; color: #111; letter-spacing: .02em; }
+  .kayip-ana { color: #b3001b; margin-top: 1.4cqw; }
+  .kayip-alt { color: #222; margin-top: 2cqw; font-weight: 700; }
+  .kopar { position: absolute; left: 2.4%; right: 2.4%; bottom: 0; height: 13.5cqw; display: flex; }
+  .kopar span { flex: 1; border-right: .25cqw dashed #444; border-top: .25cqw dashed #444; writing-mode: vertical-rl; transform: rotate(180deg);
+    display: flex; align-items: center; justify-content: center; font-size: 1.55cqw; font-family: -apple-system, system-ui, sans-serif; color: #333; }
+  .kopar span:first-child { border-left: .25cqw dashed #444; }
+  .tema-kayip .not { bottom: 15.5cqw; left: 5cqw; right: 5cqw; text-align: center; }
+
+  /* Fiş */
+  .tema-fis .ic { align-items: center; padding: 3.5cqw 7cqw 7cqw; }
+  .fis-kap { filter: drop-shadow(0 1cqw 1.4cqw rgba(0,0,0,.55)); transform: rotate(-2.2deg); }
+  .fis { --z: 1.6cqw; width: 50cqw; background: #fbfbf6; color: #222; font-family: var(--mono); padding: 3.4cqw 3.2cqw 3.6cqw;
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--z) 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--z) 51% repeat-x;
+            mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--z) 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--z) 51% repeat-x; }
+  .fis-baslik { text-align: center; font-size: 3.6cqw; font-weight: 700; letter-spacing: .12em; }
+  .fis-ust { text-align: center; font-size: 1.75cqw; margin-top: .6cqw; color: #555; }
+  .fis hr { border: 0; border-top: .25cqw dashed #444; margin: 1.5cqw 0; }
+  .fis-satir { display: flex; justify-content: space-between; gap: 2cqw; font-size: 2.4cqw; margin: .7cqw 0; }
+  .fis-toplam { font-size: 3.8cqw; font-weight: 800; color: #b3001b; }
+  .fis-son { text-align: center; font-size: 2.5cqw; font-weight: 700; }
+  .fis-dip { text-align: center; font-size: 1.5cqw; color: #666; margin-top: .8cqw; }
+  .barkod { height: 4cqw; margin-top: 1.8cqw; background: repeating-linear-gradient(90deg, #222 0 .3cqw, transparent .3cqw .7cqw, #222 .7cqw .8cqw, transparent .8cqw 1.3cqw, #222 1.3cqw 1.8cqw, transparent 1.8cqw 2.1cqw); }
+  .tema-fis .not { color: #ddd; }
+  /* Sitenin ana sayfa kayan şeridi (.serit) pankart şeridine karışmasın: kenar gölgesi yok */
+  .pankart .serit { display: block; position: static; overflow: visible; }
+  .pankart .serit::before, .pankart .serit::after { content: none; }
+</style>
+</head>
+<body class="dramatik gecis">
+
+<header class="top">
+  <div class="wrap" data-nosnippet>
+    <a class="logo" href="./" aria-label="Fon Defterim home page">
+      <svg viewBox="0 0 100 106" aria-hidden="true"><path d="M50 3 92 17v35c0 28-20 42-42 51C28 94 8 80 8 52V17Z" fill="var(--brand)"/><g fill="var(--bg)"><rect x="30" y="34" width="40" height="6" rx="3"/><rect x="30" y="47" width="40" height="6" rx="3"/><rect x="30" y="60" width="27" height="6" rx="3"/></g></svg>
+      <span>Fon Defterim</span>
+    </a>
+    <nav class="nav" aria-label="Pages">
+      <a href="hesapla.html"><span class="long">Calculate</span><span class="short">Calculate</span></a>
+      <a href="/defter/"><span class="long">Web ledger</span><span class="short">Ledger</span></a>
+      <a href="net-yatirim.html"><span class="long">Net investment guide</span><span class="short">Guide</span></a>
+      <a href="fonlar.html"><span class="long">Funds</span><span class="short">Funds</span></a>
+      <a href="duyurular.html"><span class="long">Announcements</span><span class="short">News</span></a>
+      <a href="destek.html"><span class="long">FAQ</span><span class="short">FAQ</span></a>
+    </nav>
+    <a class="dil" href="/pankart.html" hreflang="tr" lang="tr" title="Türkçe sürüm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.8 12h18.4M12 2.8c2.6 2.5 3.9 5.6 3.9 9.2s-1.3 6.7-3.9 9.2c-2.6-2.5-3.9-5.6-3.9-9.2s1.3-6.7 3.9-9.2Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>TR</a>
+  </div>
+</header>
+
+<main class="page">
+  <div class="wrap genis">
+    <h1>Make your poster</h1>
+    <p class="meta">A poster of your own, with your own figures. Your figures never leave this device and are not sent anywhere. Print the one you like, save it as a PDF and take it to a print shop, or share it as an image.</p>
+
+    <section class="pk-kutu" aria-labelledby="b1">
+      <h2 id="b1">1. Your figures</h2>
+      <div class="pk-alanlar">
+        <label>Principal (TL)<input id="ana" inputmode="decimal" autocomplete="off" placeholder="e.g. 250,000"><small>The total money you put into the funds (all buys)</small></label>
+        <label>Paid back (TL)<input id="gelen" inputmode="decimal" autocomplete="off" placeholder="e.g. 50,000"><small>The total you have received from the liquidation so far. If nothing yet, enter 0.</small></label>
+        <label>How many funds did you have money in?<input id="fonsay" type="number" min="1" max="50" inputmode="numeric" placeholder="Optional"><small>Used in some slogans</small></label>
+        <label>Which fund held your largest savings?<select id="enb"><option value="">Don't show</option></select><small>Optional</small></label>
+        <label>Your principal's worth in today's money, adjusted for inflation (TL)<input id="real" inputmode="decimal" autocomplete="off" placeholder="Optional"><small>Shown under Summary in the app or the web ledger. The poster marks it as an estimate.</small></label>
+      </div>
+      <p class="pk-ipucu">Don't know your figures? Load your statement into the <a href="/defter/">web ledger</a> (in Turkish for now) and look at the summary.</p>
+      <p class="pk-uyari" id="uyari" role="status" hidden></p>
+    </section>
+
+    <section class="pk-kutu" aria-labelledby="b2">
+      <h2 id="b2">2. Choose</h2>
+      <div class="pk-secenekler">
+        <div class="seg" id="tonlar" role="group" aria-label="Tone"></div>
+        <select id="hikaye" aria-label="Story (optional)">
+          <option value="">Story: none</option>
+          <option value="emeklilik">My retirement money</option>
+          <option value="ev">To buy a home</option>
+          <option value="cocuk">My children's future</option>
+          <option value="omur">My life savings</option>
+        </select>
+        <label><input type="checkbox" id="tl"> Show TL amounts</label>
+        <label><input type="checkbox" id="enf"> Inflation difference (estimated)</label>
+        <label title="The day count follows the date you pick; the paid-back percentage comes from the figures you enter.">As of: <input type="date" id="tarih"></label>
+        <button class="btn primary" id="karistir" type="button">Shuffle</button>
+      </div>
+      <p class="pk-ipucu">Poster text is in Turkish, for use in Türkiye. Calm and dramatic posters put your own figures into words (how much has been paid back, how long you have waited); demand posters ask for the principal plus the inflation difference to be paid.</p>
+    </section>
+    <p class="pk-ozet" id="ozet" aria-live="polite"></p>
+  </div>
+
+  <div class="pk-duvar" id="duvar"></div>
+
+  <div class="wrap narrow pk-nasil">
+    <h2>How do I get it printed?</h2>
+    <ol>
+      <li>Press <b>Print / PDF</b> under the poster you like.</li>
+      <li>In the window that opens, choose your printer or <b>Save as PDF</b>. On a phone, tap Share on the screen that opens to save it as a PDF.</li>
+      <li>Take the PDF to a print shop. It is made in A4, but the text scales up without losing sharpness: it can be printed at A3, A2, even banner size. If you want it readable from a distance, ask for at least A3 on thick paper or foam board.</li>
+    </ol>
+    <h2>How do I share it?</h2>
+    <ol>
+      <li><b>On a phone:</b> tap <b>Share</b> under the poster. The poster is turned into an image; pick X (or WhatsApp, Instagram) from the list that opens. The post text comes ready too (in Turkish).</li>
+      <li><b>On a computer:</b> press <b>Share on X</b>. The poster image is copied and X opens in a new tab with the post text ready. Click in the post box and press <b>Cmd+V</b> (<b>Ctrl+V</b> on Windows) to add the image. If your browser doesn't allow copying, the image is downloaded to your computer; add it to the post.</li>
+      <li>Check the text and the image before posting. You press <b>Post</b> yourself; nothing is shared on your behalf. The percentages and amounts you share become public.</li>
+    </ol>
+    <p class="muted">The ready-made slogans only state what happened; no names, no accusations. The figures come from your own records and are not official amounts. Inflation-adjusted figures are estimates.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer links">
+      <a href="hesapla.html">Calculate your net investment</a>
+      <a href="net-yatirim.html">Net investment guide</a>
+      <a href="fonlar.html">Funds in liquidation</a>
+      <a href="duyurular.html">Announcements</a>
+      <a href="sozluk.html">Glossary</a>
+      <a href="dolandiricilik.html">Beware of scammers</a>
+      <a href="destek.html">FAQ and support</a>
+      <a href="gizlilik.html">Privacy</a>
+      <a href="kullanim-kosullari.html">Terms of use</a>
+      <a href="mailto:destek@fondefterim.com">destek@fondefterim.com</a>
+      <a href="https://x.com/fondefterimcom" rel="me noopener noreferrer" aria-label="Our X (Twitter) account @fondefterimcom"><svg width="13" height="13" style="vertical-align:-1px;margin-right:5px" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@fondefterimcom</a>
+    </nav>
+    <div>Not legal or investment advice. Official amounts are set by the liquidation process; the information here is for checking only. For official information, rely on KAP and CMB (SPK) announcements.</div>
+    <div>© 2026 Fon Defterim · Made by affected investors, for affected investors in Türkiye.</div>
+  </div>
+</footer>
+
+<div id="baski" aria-hidden="true"></div>
+
+<script src="/fon-listesi.js?v=20261114c"></script>
+<script src="/ortak.js?v=20261207a"></script>
+<script>
+(function () {
+  // Hiçbir veri gönderilmez, saklanmaz: rakamlar yalnızca bu sayfada, bu cihazda kullanılır.
+  const KARAR = new Date(2026, 8, 17); // tasfiye kararı, 17.09.2026
+  /* tr{ */ const HIKAYELER = { emeklilik: ['EMEKLİLİK', 'PARAMDI.'], ev: ['EV ALMAK İÇİN', 'BİRİKTİRDİM.'], cocuk: ['ÇOCUKLARIMIN', 'GELECEĞİYDİ.'], omur: ['ÖMRÜMÜN', 'BİRİKİMİYDİ.'] }; /* }tr */
+  const KART_SAYISI = 9;
+  // Rakam yazılmadan önce gösterilen örnek (uygulamanın Örnek defteri); bunlarla yazdırılamaz.
+  const ORNEK = { ana: 1172500, gelen: 240000, f: 4, enb: 'TLY', real: 1358205 };
+  const $ = id => document.getElementById(id);
+
+  // ---- Türkçe ekler ----
+  /* tr{ */ const UNLU = 'aeıioöuü';
+  const sonUnlu = s => [...s].reverse().find(c => UNLU.includes(c));
+  // Sayının okunuşuna göre iyelik eki: 20'si, 80'i, 79'u, 100'ü, 6'sı
+  function iy(n) {
+    const birler = ['sıfır','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'];
+    const onlar = ['','on','yirmi','otuz','kırk','elli','altmış','yetmiş','seksen','doksan'];
+    const son = n === 0 ? 'sıfır' : n % 100 === 0 ? 'yüz' : n % 10 === 0 ? onlar[(n % 100) / 10] : birler[n % 10];
+    const ek = { a: 'ı', ı: 'ı', o: 'u', u: 'u', e: 'i', i: 'i', ö: 'ü', ü: 'ü' }[sonUnlu(son)];
+    return (UNLU.includes(son.at(-1)) ? 's' : '') + ek;
+  }
+  const iyBelirtme = n => { const e = iy(n); return e + 'n' + sonUnlu(e); }; // 14'ünü, 20'sini
+  // Fon kodu harf harf okunur (TLY = te-le-ye): TLY'deydi, TP2'deydi
+  function deydi(kod) {
+    const harf = { A:'a',B:'be',C:'ce','Ç':'çe',D:'de',E:'e',F:'fe',G:'ge',H:'he',I:'ı','İ':'i',J:'je',K:'ke',L:'le',M:'me',N:'ne',O:'o','Ö':'ö',P:'pe',R:'re',S:'se','Ş':'şe',T:'te',U:'u','Ü':'ü',V:'ve',Y:'ye',Z:'ze' };
+    const rakam = ['sıfır','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'];
+    const c = kod.at(-1), oku = /\d/.test(c) ? rakam[+c] : (harf[c] || 'e');
+    const kalin = 'aıou'.includes(sonUnlu(oku)), sert = 'fstkçşhp'.includes(oku.at(-1));
+    return (sert ? 't' : 'd') + (kalin ? 'aydı' : 'eydi'); /* }tr */
+  }
+  const BUYUK = s => s.toLocaleUpperCase('tr-TR');
+  const tl = n => new Intl.NumberFormat('tr-TR').format(n);
+  // İngilizce arayüz: ekranda görünen rakam ve tarihler en-GB; pankartın kendi yazısı (tl, uzunTarih) Türkçe kalır
+  const tlUI = n => new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 }).format(n);
+  const AYLAR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const tarihUI = d => `${d.getDate()} ${AYLAR[d.getMonth()]} ${d.getFullYear()}`;
+
+  const bugun = new Date(); bugun.setHours(0, 0, 0, 0);
+  const durum = { ton: 'hepsi', tl: false, enf: false, hikaye: '', tarih: bugun };
+  let durumOrnek = true;
+  const uzunTarih = d => new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+  const kisaTarih = d => new Intl.DateTimeFormat('tr-TR').format(d);
+  const inputTarih = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+  // ---- Kişinin yazdığı rakamlar ----
+  const sayi = el => el.value.trim() === '' ? null : FonOrtak.num(el.value);
+  function girdi() {
+    const ana = sayi($('ana')), gelen = sayi($('gelen')), real = sayi($('real'));
+    const f = parseInt($('fonsay').value, 10), enb = $('enb').value;
+    if (ana === null && gelen === null) return { ornek: true, ...ORNEK };
+    if (!ana || ana <= 0) return { hata: 'Enter your principal.' };
+    if (gelen === null) return { hata: 'Enter the amount paid back. If nothing yet, enter 0.' };
+    if (gelen < 0) return { hata: "The amount paid back can't be negative." };
+    if (gelen >= ana) return { hata: 'The amount paid back looks equal to or more than your principal. These posters are for people with a remaining claim.' };
+    const notu = real !== null && real <= ana ? "The inflation-adjusted worth should be more than your principal; that figure wasn't used." : '';
+    return { ornek: false, ana, gelen, f: f > 0 ? Math.min(f, 50) : 1, enb, real: real !== null && real > ana ? real : null, notu };
+  }
+
+  function bilgi() {
+    const v = girdi();
+    if (v.hata) return v;
+    const oran = v.gelen / v.ana * 100, p = Math.round(oran), k = 100 - p;
+    if (k < 1) return { hata: 'Almost all of your principal has been paid back. These posters are for people with a remaining claim.' };
+    const g = Math.max(0, Math.round((durum.tarih - KARAR) / 86400000));
+    let kesir = { n: p, d: 100 };
+    for (const d of [2, 3, 4, 5, 10]) { const n = Math.round(oran * d / 100); if (n >= 1 && n < d && Math.abs(n / d * 100 - oran) <= 1) { kesir = { n, d }; break; } }
+    const real = v.real;
+    return { ornek: v.ornek, notu: v.notu || '', ana: v.ana, gelen: v.gelen, kalan: v.ana - v.gelen, p, k, g, gun: g + 1, hafta: Math.floor(g / 7),
+      f: v.f, enb: v.enb || null, kesir, real, er: real ? Math.round((1 - v.ana / real) * 100) : 0, pr: real ? Math.round(v.gelen / real * 100) : 0,
+      tl: durum.tl, enf: durum.enf && !!real, h: HIKAYELER[durum.hikaye] };
+  }
+
+  // ---- Sözler: hepsi yalnızca olanı söyler; kişi ya da kurum adı, suçlama yok ----
+  const G_HEPSI = ['yok', 'cubuk', 'kare', 'cizgi', 'pil', 'halka'];
+  const G_YUZDE = ['yok', 'cubuk', 'kare', 'pil', 'halka'];
+  const G_GUN = ['yok', 'cizgi'];
+  /* tr{ */ const bekl = b => `${b.g} gündür bekliyorum`;
+  const SOZLER = [
+    // Sakin
+    { ton: 'sakin', gorsel: G_HEPSI, kosul: b => b.p >= 1, f: b => ({ ust: 'ANAPARAMIN SADECE', buyuk: `%${b.p}'${iy(b.p)}`, alt: 'GERİ GELDİ', serit: bekl(b) }) },
+    { ton: 'sakin', gorsel: G_HEPSI, f: b => ({ ust: 'BİRİKİMİMİN', buyuk: `%${b.k}'${iy(b.k)}`, alt: 'HÂLÂ GERİ GELMEDİ', serit: bekl(b) }) },
+    { ton: 'sakin', gorsel: G_YUZDE, kosul: b => b.p >= 1, f: b => ({ ust: `HER ${b.kesir.d} LİRAMDAN`, buyuk: `SADECE ${b.kesir.n}'${iy(b.kesir.n)}`, alt: 'GERİ DÖNDÜ', serit: bekl(b) }) },
+    { ton: 'sakin', gorsel: G_YUZDE, kosul: b => b.f >= 2, f: b => ({ ust: `${b.f} FONDA BİRİKİMİM VARDI`, buyuk: `%${b.p}'${iy(b.p)}`, alt: 'GERİ GELDİ' }) },
+    { ton: 'sakin', gorsel: G_HEPSI, kosul: b => !!b.enb, f: b => ({ ust: b.f > 1 ? 'EN BÜYÜK BİRİKİMİM' : 'BİRİKİMİM', buyuk: `${b.enb}'${deydi(b.enb)}`, alt: `ANAPARAMIN %${b.p}'${iy(b.p)} GERİ GELDİ`, serit: bekl(b) }) },
+    { ton: 'sakin', gorsel: G_HEPSI, f: b => ({ ust: `ANAPARAMIN %${b.p}'${iy(b.p)} GELDİ.`, buyuk: 'YA GERİSİ?', serit: bekl(b) }) },
+    { ton: 'sakin', gorsel: G_YUZDE, f: b => ({ ust: 'BU BİR RAKAM DEĞİL,', buyuk: 'BİRİKİMİM', alt: `%${b.k}'${iy(b.k)} HÂLÂ GERİ GELMEDİ` }) },
+    { ton: 'sakin', gorsel: G_GUN, f: b => ({ ust: `${b.f > 1 ? b.f + ' FON, ' : ''}${b.g} GÜN,`, buyuk: 'TEK SORU:', alt: 'GERİSİ NE ZAMAN?', serit: `anaparamın %${b.p}'${iy(b.p)} geri geldi` }) },
+    { ton: 'sakin', gorsel: G_HEPSI, f: b => ({ ust: `${b.hafta} HAFTADIR`, buyuk: 'BEKLİYORUM', alt: `ANAPARAMIN %${b.p}'${iy(b.p)} GERİ GELDİ` }) },
+    { ton: 'sakin', gorsel: G_HEPSI, f: b => ({ ust: 'ANAPARAMDAN GERİ GELEN', buyuk: `%${b.p}`, alt: `${b.g} GÜNDE`, serit: 'kalanını bekliyorum' }) },
+    { ton: 'sakin', gorsel: G_YUZDE, f: b => ({ ust: 'HER 100 LİRAMIN', buyuk: `${b.k}'${iy(b.k)}`, alt: 'HÂLÂ GERİ GELMEDİ', serit: bekl(b) }) },
+    { ton: 'sakin', gorsel: G_GUN, f: b => ({ buyuk: `${b.g} GÜNDÜR`, alt: 'BEKLİYORUM', serit: `anaparamın %${b.k}'${iy(b.k)} hâlâ geri gelmedi` }) },
+    { ton: 'sakin', gorsel: G_YUZDE, f: b => ({ ust: 'GERİ GELEN', buyuk: `%${b.p}`, alt: `BEKLENEN %${b.k}`, serit: `${b.gun}. gün` }) },
+    { ton: 'sakin', gorsel: G_YUZDE, kosul: b => b.f >= 2, f: b => ({ ust: `${b.f} FON. TEK DİLEĞİM:`, buyuk: 'KALANI', alt: 'GERİ GELSİN.' }) },
+    { ton: 'sakin', gorsel: G_HEPSI, f: b => ({ ust: 'BİR SORUM VAR:', buyuk: 'KALANI?', alt: `%${b.k}'${iy(b.k)} · ${b.g} GÜN` }) },
+    { ton: 'sakin', gorsel: ['yok', 'cubuk', 'pil'], tl: true, f: b => ({ ust: 'YATIRDIĞIM', buyuk: `${tl(b.ana)} TL`, alt: `GERİ GELEN ${tl(b.gelen)} TL`, serit: 'kalanını bekliyorum' }) },
+    { ton: 'sakin', gorsel: ['yok', 'cubuk', 'cizgi'], tl: true, f: b => ({ ust: 'HÂLÂ GERİ GELMEYEN', buyuk: `${tl(b.kalan)} TL`, alt: 'BENİM BİRİKİMİM', serit: bekl(b) }) },
+    { ton: 'sakin', gorsel: G_YUZDE, enf: true, f: b => ({ ust: 'BUGÜNÜN PARASIYLA', buyuk: `%${b.pr}'${iy(b.pr)}`, alt: 'GERİ GELDİ', serit: bekl(b) }) },
+    { ton: 'sakin', gorsel: ['yok', 'cubuk'], enf: true, tl: true, f: b => ({ ust: 'BİRİKİMİMİN BUGÜNKÜ KARŞILIĞI', buyuk: `${tl(b.real)} TL`, alt: `ELİME GEÇEN ${tl(b.gelen)} TL` }) },
+
+    // Dramatik
+    { ton: 'dram', tur: 'kayip', f: b => ({ ana: `BİRİKİMİMİN %${b.k}'${iy(b.k)}`, alt: `${b.g} gündür haber alamıyorum` }) },
+    { ton: 'dram', tur: 'kayip', tl: true, f: b => ({ ana: `BİRİKİMİMDEN ${tl(b.kalan)} TL`, alt: `${b.g} gündür haber alamıyorum` }) },
+    { ton: 'dram', tur: 'fis', f: b => ({}) },
+    { ton: 'dram', gorsel: G_GUN, f: b => ({ ust: `${b.g} GÜN.`, buyuk: `${b.g} GECE.`, alt: `ANAPARAMIN %${b.k}'${iy(b.k)} HÂLÂ YOK` }) },
+    { ton: 'dram', gorsel: G_HEPSI, f: b => ({ ust: `%${b.k}'${iy(b.k)} HÂLÂ YOK.`, buyuk: 'UMUDUM VAR.', serit: bekl(b) }) },
+    { ton: 'dram', gorsel: G_YUZDE, f: b => ({ ust: '100 LİRA KOYDUM.', buyuk: `${b.p} LİRA`, alt: 'ALDIM.', serit: `${b.g} gündür kalanını bekliyorum` }) },
+    { ton: 'dram', gorsel: G_YUZDE, f: b => ({ ust: 'YILLARIN BİRİKİMİNDEN', buyuk: `%${b.p}`, alt: 'GERİ DÖNDÜ', serit: bekl(b) }) },
+    { ton: 'dram', gorsel: G_HEPSI, f: b => ({ ust: 'SESİMİ DUYUN:', buyuk: `%${b.k}'${iy(b.k)}`, alt: 'HÂLÂ GERİ GELMEDİ', serit: bekl(b) }) },
+    { ton: 'dram', gorsel: ['cubuk'], f: b => ({ ust: 'BİRİKİMİM GERİ YÜKLENİYOR…', buyuk: `%${b.p}`, alt: `${b.g} GÜNDÜR` }) },
+    { ton: 'dram', gorsel: G_GUN, f: b => ({ ust: 'HER SABAH SAYIYORUM:', buyuk: `${b.gun}. GÜN`, alt: `%${b.k}'${iy(b.k)} HÂLÂ YOK` }) },
+    { ton: 'dram', gorsel: G_YUZDE, f: b => ({ ust: 'BİRİKİMİM DEĞİL,', buyuk: 'GELECEĞİMDİ', alt: `%${b.k}'${iy(b.k)} HÂLÂ GERİ GELMEDİ` }) },
+    { ton: 'dram', gorsel: G_HEPSI, f: b => ({ ust: 'BEKLEMEKTEN', buyuk: 'YORULDUM', alt: `${b.g} GÜN · %${b.k} HÂLÂ YOK` }) },
+    { ton: 'dram', gorsel: G_HEPSI, f: b => ({ ust: `%${b.k}'${iy(b.k)} HÂLÂ GELMEDİ.`, buyuk: 'ALIN TERİMDİ.', serit: bekl(b) }) },
+    { ton: 'dram', gorsel: G_GUN, enf: true, f: b => ({ ust: 'BEKLERKEN ENFLASYON DA', buyuk: `%${b.er}'${iyBelirtme(b.er)}`, alt: 'YEDİ', serit: `anaparamın %${b.k}'${iy(b.k)} hâlâ geri gelmedi` }) },
+    { ton: 'dram', gorsel: G_YUZDE, enf: true, f: b => ({ ust: 'BEKLEDİKÇE ERİYOR:', buyuk: `%${b.pr}`, alt: 'BUGÜNÜN PARASIYLA GERİ GELEN', serit: bekl(b) }) },
+    { ton: 'dram', gorsel: G_YUZDE, hikaye: true, f: b => ({ ust: b.h.join(' '), buyuk: `%${b.p}'${iy(b.p)}`, alt: 'GERİ GELDİ', serit: bekl(b) }) },
+    { ton: 'dram', gorsel: G_HEPSI, hikaye: true, f: b => ({ ust: b.h.join(' '), buyuk: `%${b.k}'${iy(b.k)}`, alt: 'HÂLÂ YOK' }) },
+    { ton: 'dram', gorsel: G_GUN, hikaye: true, f: b => ({ ust: b.h[0], buyuk: b.h[1], alt: `${b.g} GÜNDÜR %${b.k}'${iy(b.k)} GERİ GELMEDİ` }) },
+
+    // Talep: anapara + enflasyon (TÜFE) farkı güvence altına alınıp ödensin. "genel" olanlar kişinin rakamını kullanmaz.
+    { ton: 'talep', genel: true, gorsel: G_GUN, f: b => ({ ust: 'ANAPARA + ENFLASYON FARKI', buyuk: 'ÖDENSİN', serit: bekl(b) }) },
+    { ton: 'talep', genel: true, gorsel: ['yok'], f: b => ({ ust: 'BİRİKİMİMİZ', buyuk: 'GÜVENCE ALTINA', alt: 'ALINSIN', serit: 'anapara + enflasyon farkı' }) },
+    { ton: 'talep', genel: true, gorsel: G_GUN, f: b => ({ ust: 'TALEBİMİZ AÇIK:', buyuk: 'ANAPARA', alt: '+ ENFLASYON (TÜFE) FARKI', serit: bekl(b) }) },
+    { ton: 'talep', genel: true, gorsel: ['yok'], f: b => ({ ust: 'PARAMIZ ERİMESİN:', buyuk: 'ENFLASYON FARKIYLA', alt: 'ÖDENSİN' }) },
+    { ton: 'talep', genel: true, gorsel: G_GUN, f: b => ({ ust: 'SADECE ANAPARA DEĞİL,', buyuk: 'ENFLASYON FARKI', alt: 'DA ÖDENSİN', serit: bekl(b) }) },
+    { ton: 'talep', genel: true, gorsel: G_GUN, f: b => ({ ust: `${b.g} GÜNDÜR ERİYOR.`, buyuk: 'GÜVENCE', alt: 'İSTİYORUZ', serit: 'anapara + enflasyon farkı' }) },
+    { ton: 'talep', genel: true, gorsel: G_GUN, f: b => ({ ust: 'TEK İSTEĞİMİZ:', buyuk: 'TAM ÖDEME', alt: 'ANAPARA + ENFLASYON FARKI', serit: bekl(b) }) },
+    { ton: 'talep', genel: true, gorsel: ['yok'], f: b => ({ ust: 'ERİYEN BİRİKİM', buyuk: 'TELAFİ EDİLSİN', alt: 'ANAPARA + ENFLASYON FARKI' }) },
+    { ton: 'talep', genel: true, gorsel: ['yok'], f: b => ({ ust: 'BUGÜNÜN PARASIYLA', buyuk: 'TAM ÖDEME', serit: 'anapara + enflasyon farkı' }) },
+    { ton: 'talep', gorsel: G_YUZDE, kosul: b => b.p >= 1, f: b => ({ ust: `ANAPARAMIN %${b.p}'${iy(b.p)} GELDİ.`, buyuk: 'KALANI', alt: 'ENFLASYON FARKIYLA ÖDENSİN', serit: bekl(b) }) },
+    { ton: 'talep', gorsel: G_YUZDE, enf: true, kosul: b => b.pr >= 1, f: b => ({ ust: `BUGÜNÜN PARASIYLA %${b.pr}'${iy(b.pr)} GELDİ.`, buyuk: 'KALANI', alt: 'ENFLASYON FARKIYLA ÖDENSİN', serit: bekl(b) }) },
+    { ton: 'talep', gorsel: ['yok', 'cubuk'], tl: true, f: b => ({ ust: 'KALAN ALACAĞIM', buyuk: `${tl(b.kalan)} TL`, alt: '+ ENFLASYON FARKI ÖDENSİN', serit: bekl(b) }) }, /* }tr */
+  ];
+
+  // ---- Görünümler ----
+  const KARTON = 'radial-gradient(circle at 20% 30%, rgba(255,255,255,.10) 0 2px, transparent 3px) 0 0 / 23px 19px, radial-gradient(circle at 70% 60%, rgba(0,0,0,.06) 0 1px, transparent 2px) 0 0 / 17px 13px, linear-gradient(160deg, #d2ad72 0%, #c39a5c 60%, #b88f52 100%)';
+  const DUVAR = 'radial-gradient(circle at 30% 40%, rgba(255,255,255,.04) 0 1px, transparent 2px) 0 0 / 9px 11px, linear-gradient(160deg, #3a3a3a, #262626)';
+  const TEMALAR = {
+    // sakin
+    sari:     { ad: 'Yellow', ton: 'sakin', bg: '#ffd60a', fg: '#111', ust: '#111', buyuk: '#111', seritBg: '#111', seritFg: '#ffd60a', dolgu: '#111', bos: 'rgba(0,0,0,.14)', font: 'agir' },
+    yesil:    { ad: 'Dark green', ton: 'sakin', bg: 'radial-gradient(120% 90% at 0% 0%, #12352c 0%, #0a1813 70%)', fg: '#fff', ust: '#5be3a8', buyuk: '#fff', seritBg: '#5be3a8', seritFg: '#0a1813', dolgu: '#5be3a8', bos: 'rgba(255,255,255,.14)', font: 'agir' },
+    beyaz:    { ad: 'White', ton: 'sakin', bg: '#fff', fg: '#111', ust: '#111', buyuk: '#0f7b56', seritBg: '#111', seritFg: '#fff', dolgu: '#0f7b56', bos: '#e6e6e6', font: 'agir' },
+    krem:     { ad: 'Cream', ton: 'sakin', bg: '#f4f1ea', fg: '#1a1a1a', ust: '#555', buyuk: '#c1121f', seritBg: '#1a1a1a', seritFg: '#f4f1ea', dolgu: '#c1121f', bos: '#dcd6ca', font: 'agir' },
+    lacivert: { ad: 'Navy', ton: 'sakin', bg: '#14213d', fg: '#fff', ust: '#fca311', buyuk: '#fff', seritBg: '#fca311', seritFg: '#14213d', dolgu: '#fca311', bos: 'rgba(255,255,255,.14)', font: 'agir' },
+    defter:   { ad: 'Notebook page', ton: 'sakin', bg: '#fdfbf3', fg: '#1e3a8a', ust: '#1e3a8a', buyuk: '#1e3a8a', seritBg: 'transparent', seritFg: '#b91c1c', dolgu: '#1e3a8a', bos: 'rgba(30,58,138,.14)', font: 'not' },
+    ekran:    { ad: 'Screen', ton: 'sakin', bg: '#07130b', fg: '#a6ffbf', ust: '#a6ffbf', buyuk: '#3dff7a', seritBg: '#3dff7a', seritFg: '#07130b', dolgu: '#3dff7a', bos: 'rgba(61,255,122,.15)', font: 'mono' },
+    manset:   { ad: 'Headline', ton: 'sakin', bg: '#fff', fg: '#000', ust: '#000', buyuk: '#000', seritBg: '#e11d2a', seritFg: '#fff', dolgu: '#e11d2a', bos: '#e8e8e8', font: 'agir' },
+    // dramatik
+    siyah:    { ad: 'Black', ton: 'dram', bg: '#121212', fg: '#fff', ust: '#fff', buyuk: '#fff', seritBg: '#e63946', seritFg: '#fff', dolgu: 'rgba(255,255,255,.75)', bos: 'rgba(255,255,255,.12)', font: 'agir' },
+    kirmizi:  { ad: 'Red', ton: 'dram', bg: '#d62828', fg: '#fff', ust: '#ffe3e3', buyuk: '#fff', seritBg: '#fff', seritFg: '#d62828', dolgu: '#fff', bos: 'rgba(255,255,255,.25)', font: 'agir' },
+    karton:   { ad: 'Cardboard', ton: 'dram', bg: KARTON, fg: '#1b1b1b', ust: '#1b1b1b', buyuk: '#a3001a', seritBg: 'transparent', seritFg: '#1b1b1b', dolgu: '#1b1b1b', bos: 'rgba(0,0,0,.12)', font: 'el' },
+    isik:     { ad: 'Red light', ton: 'dram', bg: 'radial-gradient(70% 80% at 28% 42%, #6a0c12 0%, #22050a 55%, #070707 100%)', fg: '#fff', ust: '#ff9a9a', buyuk: '#fff', seritBg: '#e11d2a', seritFg: '#fff', dolgu: '#ff4b55', bos: 'rgba(255,255,255,.13)', font: 'agir' },
+    gazete:   { ad: 'Breaking news', ton: 'dram', bg: 'linear-gradient(#f3efe6, #ebe5d8)', fg: '#111', ust: '#111', buyuk: '#111', seritBg: '#111', seritFg: '#f3efe6', dolgu: '#c8102e', bos: 'rgba(0,0,0,.12)', font: 'serif' },
+    yirtik:   { ad: 'Torn poster', ton: 'dram', bg: DUVAR, fg: '#111', ust: '#111', buyuk: '#c1121f', seritBg: '#111', seritFg: '#f1eee6', dolgu: '#c1121f', bos: 'rgba(0,0,0,.12)', font: 'agir' },
+    bant:     { ad: 'Parcel tape', ton: 'dram', bg: DUVAR, fg: '#eee', ust: '#151515', buyuk: '#151515', seritBg: '#bdbdbd', seritFg: '#151515', dolgu: '#e9e9e9', bos: 'rgba(255,255,255,.15)', font: 'el' },
+    neon:     { ad: 'Neon', ton: 'dram', bg: 'radial-gradient(90% 90% at 50% 40%, #1d0f2e 0%, #0a0612 70%)', fg: '#fff', ust: '#49f2ff', buyuk: '#ff4fb0', seritBg: '#ff4fb0', seritFg: '#14061f', dolgu: '#ff4fb0', bos: 'rgba(255,255,255,.12)', font: 'agir' },
+    erime:    { ad: 'Melting', ton: 'dram', bg: '#0e0e0e', fg: '#fff', ust: '#fff', buyuk: '#e11d2a', seritBg: '#fff', seritFg: '#0e0e0e', dolgu: '#e11d2a', bos: 'rgba(255,255,255,.12)', font: 'agir' },
+    // özel düzenler (yalnızca kendi sözleriyle)
+    kayip:    { ad: 'Missing notice', ton: 'dram', ozel: true, bg: '#f6f1e1', fg: '#111', font: 'agir' },
+    fis:      { ad: 'Receipt', ton: 'dram', ozel: true, bg: 'radial-gradient(90% 90% at 50% 40%, #3b3a37 0%, #22211f 80%)', fg: '#fff', font: 'mono' },
+  };
+  const GORSEL_AD = { yok: 'plain', cubuk: 'bar', kare: '100 squares', cizgi: 'tally marks', pil: 'battery', halka: 'ring' };
+
+  // ---- Seçim ----
+  let secim = [];
+  const karisik = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  const tonUyar = t => durum.ton === 'hepsi' || durum.ton === t;
+  const uygunMu = (s, b) => tonUyar(s.ton) && (!s.tl || b.tl) && (!s.enf || b.enf) && (!s.hikaye || b.h) && (!s.kosul || s.kosul(b));
+  const uygunSozler = b => SOZLER.map((_, i) => i).filter(i => uygunMu(SOZLER[i], b));
+  const temaUyar = t => durum.ton === 'talep' || tonUyar(t);
+  const klasikTemalar = () => Object.keys(TEMALAR).filter(t => !TEMALAR[t].ozel && temaUyar(TEMALAR[t].ton));
+
+  function karistir() {
+    const b = bilgi();
+    if (b.hata) { ciz(); return; }
+    const havuz = karisik(uygunSozler(b));
+    const once = []; // açılan seçenek (TL, enflasyon, hikâye) mutlaka görünsün; "Hepsi"nde en az 2 talep sözü
+    if (durum.ton === 'hepsi') once.push(...havuz.filter(i => SOZLER[i].ton === 'talep').slice(0, 2));
+    for (const [anahtar, acik] of [['tl', b.tl], ['enf', b.enf], ['hikaye', !!b.h]]) if (acik) once.push(...havuz.filter(i => SOZLER[i][anahtar] && !once.includes(i)).slice(0, 2));
+    const sira = [...once, ...havuz.filter(i => !once.includes(i))];
+    const temalar = karisik(klasikTemalar());
+    let t = 0;
+    secim = Array.from({ length: KART_SAYISI }, (_, i) => {
+      const soz = sira[i % sira.length], s = SOZLER[soz];
+      if (s.tur) return { soz, tema: s.tur, gorsel: 'yok' };
+      return { soz, tema: temalar[t++ % temalar.length], gorsel: s.gorsel[Math.floor(Math.random() * s.gorsel.length)] };
+    });
+    ciz();
+  }
+
+  function ciz() {
+    const b = bilgi(), uyari = $('uyari'), duvar = $('duvar');
+    // Enflasyon kutusu yalnızca karşılık yazıldıysa (ya da örnekte) açılır
+    const realVar = b.hata ? false : !!b.real;
+    $('enf').disabled = !realVar;
+    if (!realVar && $('enf').checked) { $('enf').checked = false; durum.enf = false; }
+    if (b.hata) { uyari.textContent = b.hata; uyari.hidden = false; duvar.innerHTML = ''; $('ozet').textContent = ''; return; }
+    uyari.textContent = b.notu; uyari.hidden = !b.notu;
+    durumOrnek = b.ornek;
+    $('ozet').textContent = b.ornek
+      ? `Sample figures are shown for now (principal ₺${tlUI(b.ana)}, paid back ₺${tlUI(b.gelen)}). Once you enter your own figures, the posters switch to yours. Demand posters without figures can be printed and shared right away.`
+      : `Your figures: principal ₺${tlUI(b.ana)}, paid back ₺${tlUI(b.gelen)} (${b.p}%)` +
+        (b.enf ? `, worth in today's money ₺${tlUI(b.real)} (estimated)` : '') + ` · ${tarihUI(durum.tarih)}: day ${b.gun} since the liquidation decision`;
+    if (!secim.length) { karistir(); return; }
+    const uygun = uygunSozler(b), kullanilan = new Set();
+    duvar.innerHTML = '';
+    for (const s of secim) {
+      if (!uygunMu(SOZLER[s.soz], b) || kullanilan.has(s.soz)) {
+        const yeni = uygun.find(i => !kullanilan.has(i) && !SOZLER[i].tur) ?? uygun[0];
+        s.soz = yeni;
+        if (SOZLER[yeni].tur) { s.tema = SOZLER[yeni].tur; s.gorsel = 'yok'; }
+        else { if (TEMALAR[s.tema].ozel || !temaUyar(TEMALAR[s.tema].ton)) s.tema = klasikTemalar()[0]; if (!SOZLER[yeni].gorsel.includes(s.gorsel)) s.gorsel = 'yok'; }
+      }
+      kullanilan.add(s.soz);
+      const S = SOZLER[s.soz], fig = kart(s, b), p = fig.querySelector('.pankart'), alt = fig.querySelector('figcaption');
+      const kilitli = b.ornek && !S.genel;
+      if (kilitli) p.classList.add('ornek');
+      const dugmeler = document.createElement('div');
+      dugmeler.className = 'pk-dugmeler';
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'pk-yazdir';
+      btn.textContent = kilitli ? 'Enter your figures first' : 'Print / PDF';
+      btn.disabled = kilitli;
+      btn.onclick = () => yazdir(p);
+      dugmeler.appendChild(btn);
+      if (!kilitli) {
+        const pb = document.createElement('button');
+        pb.type = 'button'; pb.className = 'pk-yazdir pk-paylas';
+        pb.textContent = TELEFON ? 'Share' : 'Share on X';
+        const metin = paylasMetni(S, b);
+        pb.onclick = () => paylas(p, metin, pb, alt);
+        dugmeler.appendChild(pb);
+      }
+      alt.appendChild(dugmeler);
+      duvar.appendChild(fig);
+    }
+    duvar.querySelectorAll('.pankart').forEach(sigdir);
+  }
+
+  /* tr{ */ const notMetni = s => s.genel ? `${uzunTarih(durum.tarih)} · fondefterim.com` : (durumOrnek ? 'ÖRNEK RAKAMLAR · ' : '') + `${uzunTarih(durum.tarih)} itibarıyla · Rakamlar kendi kayıtlarımdan` + (s.enf ? ' · enflasyon TÜFE ile tahmini' : '') + ' · fondefterim.com'; /* }tr */
+  const temaStil = t => `--bg:${t.bg};--fg:${t.fg};--ust:${t.ust};--buyuk:${t.buyuk};--serit-bg:${t.seritBg};--serit-fg:${t.seritFg};--dolgu:${t.dolgu};--bos:${t.bos};--font:var(--${t.font})`;
+
+  function kart(sec, b) {
+    const s = SOZLER[sec.soz], soz = s.f(b), t = TEMALAR[sec.tema];
+    let ic;
+    if (s.tur === 'kayip') ic = kayipIc(soz, b);
+    else if (s.tur === 'fis') ic = fisIc(b);
+    else ic = klasikIc(soz, sec, b, s);
+    const ekler = sec.tema === 'yirtik' ? '<i class="bantcik sol"></i><i class="bantcik sag"></i>' : '';
+    const fig = document.createElement('figure');
+    fig.innerHTML = `<div class="pankart tema-${sec.tema}" lang="tr" style="${temaStil(t)}">${ic}${ekler}<div class="not" data-b="1.7">${notMetni(s)}</div></div>` +
+      `<figcaption><span class="pk-ad">${t.ad}${s.tur ? '' : ' · ' + GORSEL_AD[sec.gorsel]}${s.ton === 'dram' ? ' · <span class="dram">dramatic</span>' : ''}${s.ton === 'talep' ? ' · <span class="talep">demand</span>' : ''}</span></figcaption>`;
+    if (sec.tema === 'yirtik') fig.querySelector('.ic').style.clipPath = yirtikKenar();
+    return fig;
+  }
+
+  function klasikIc(soz, sec, b, s) {
+    // Enflasyonlu sözde görsel de bugünün parasıyla oranı gösterir, yazıyla çelişmesin
+    /* tr{ */ const yz = s.enf ? b.pr : b.p, gelmeyen = 100 - yz, gelenAd = s.enf ? 'bugünün parasıyla gelen' : 'geri gelen'; /* }tr */
+    const satir = (cls, metin, boy, ek = '') => metin ? `<div class="satir ${cls}" data-b="${boy}">${BUYUK(metin)}${ek}</div>` : '';
+    const damlalar = sec.tema === 'erime' ? Array.from({ length: 7 }, () => `<span class="damla" style="left:${(6 + Math.random() * 86).toFixed(1)}%;height:${(.1 + Math.random() * .19).toFixed(2)}em"></span>`).join('') : '';
+    const n = Math.min(b.g, 150);
+    const yan = {
+      kare: `<div class="kareler">${Array.from({ length: 100 }, (_, i) => `<i${i < yz ? ' class="dolu"' : ''}></i>`).join('')}</div>`,
+      pil: `<div class="pil"><i style="width:${yz}%"></i></div>`,
+      halka: `<div class="halka-kap"><div class="halka" style="--p:${yz}"></div><b>%${yz}</b></div>`,
+    }[sec.gorsel] || '';
+    /* tr{ */ const ustte = (sec.tema === 'gazete' ? `<div class="gazete-etiket">SON DAKİKA · ${b.gun}. GÜN</div>` : '') + /* }tr */
+      (sec.gorsel === 'cizgi' ? `<div class="cizgiler" style="grid-template-columns:repeat(${n},1fr)">${'<i></i>'.repeat(n)}</div>` : '');
+    const altta = sec.gorsel === 'cubuk' ? `<div class="cubuk"><i style="width:${yz}%"></i></div><div class="etiket"><span>${gelenAd} %${yz}</span><span>gelmeyen %${gelmeyen}</span></div>` : '';
+    const serit = soz.serit ? `<div class="serit" data-b="4.1">${BUYUK(soz.serit)}</div>` : '';
+    return `<div class="ic">${ustte}<div class="govde">${yan}<div class="metin">${satir('ust', soz.ust, 6.4)}${satir('buyuk', soz.buyuk, 25, damlalar)}${satir('alt', soz.alt, 8)}</div></div>${altta}${serit}</div>`;
+  }
+
+  function kayipIc(soz, b) {
+    return `<div class="ic"><div class="satir kayip-baslik" data-b="20">KAYIP</div>` +
+      `<div class="satir kayip-ana" data-b="9">${BUYUK(soz.ana)}</div><div class="satir kayip-alt" data-b="4.4">${BUYUK(soz.alt)}</div></div>` +
+      `<div class="kopar">${`<span>${b.gun}. gün · kalanını bekliyorum</span>`.repeat(8)}</div>`;
+  }
+
+  function fisIc(b) {
+    const v = (yuzde, tutar) => b.tl ? `${tl(tutar)} TL` : `%${yuzde}`;
+    /* tr{ */ const satirlar = [['YATIRILAN', v(100, b.ana)], ['GERİ GELEN', v(b.p, b.gelen)]];
+    if (b.enf) satirlar.push(['BUGÜNKÜ KARŞILIĞI*', b.tl ? `${tl(b.real)} TL` : `%${b.pr} döndü`]);
+    return `<div class="ic"><div class="fis-kap"><div class="fis">` +
+      `<div class="fis-baslik">BİRİKİM FİŞİ</div><div class="fis-ust">${kisaTarih(durum.tarih)} · tasfiye kararının ${b.gun}. günü</div><hr>` +
+      satirlar.map(([a, d]) => `<div class="fis-satir"><span>${a}</span><span>${d}</span></div>`).join('') +
+      `<hr><div class="fis-satir fis-toplam"><span>EKSİK</span><span>${v(b.k, b.kalan)}</span></div><hr>` +
+      `<div class="fis-son">KALANI: BEKLENİYOR</div>${b.enf ? '<div class="fis-dip">* TÜFE ile tahmini</div>' : ''}<div class="barkod"></div>` + /* }tr */
+      `</div></div></div>`;
+  }
+
+  // Her yırtık afişin kenarı farklı yırtılır
+  function yirtikKenar() {
+    const n = [];
+    for (let x = 0; x <= 100; x += 5) n.push(`${x}% ${(Math.random() * 1.6).toFixed(2)}%`);
+    for (let x = 100; x >= 0; x -= 2.5) n.push(`${x}% ${(94 + Math.random() * 6).toFixed(2)}%`);
+    return `polygon(${n.join(',')})`;
+  }
+
+  // Satır taşarsa küçült; pankart dikeyde taşarsa hepsini birlikte küçült.
+  function sigdir(p) {
+    const ic = p.querySelector('.ic'), els = [...p.querySelectorAll('[data-b]')];
+    const uygula = olcek => els.forEach(el => {
+      let boy = +el.dataset.b * olcek, koruma = 0;
+      el.style.fontSize = boy + 'cqw';
+      while (el.scrollWidth > el.clientWidth + 1 && koruma++ < 80) { boy *= .96; el.style.fontSize = boy + 'cqw'; }
+    });
+    // İçerik, kenar boşlukları dışında kalan alana sığmalı (alt yazıya ve kenarlara binmesin)
+    const tasiyor = () => {
+      const cs = getComputedStyle(ic), kutu = ic.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const r = [...ic.children].map(c => c.getBoundingClientRect());
+      return r.length && Math.max(...r.map(x => x.bottom)) - Math.min(...r.map(x => x.top)) > kutu * .98;
+    };
+    let olcek = 1; uygula(olcek);
+    for (let i = 0; i < 18 && tasiyor(); i++) { olcek *= .93; uygula(olcek); }
+    // Fişin yazıları sabit boyda: hâlâ taşıyorsa fişi bütün olarak küçült
+    const kap = p.querySelector('.fis-kap');
+    if (kap) {
+      kap.style.transform = '';
+      const cs = getComputedStyle(ic), kutu = (ic.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) * .98;
+      const h = kap.getBoundingClientRect().height;
+      if (h > kutu) kap.style.transform = `rotate(-2.2deg) scale(${(kutu / h).toFixed(3)})`;
+    }
+  }
+
+  // ---- Baskı: seçilen pankart tek başına, tam A4 yatay sayfa ----
+  // Kopya önce ekran dışında A4 yatay boyutunda (≈ 1121×792 px) yeniden sığdırılır
+  function hazirKopya(p) {
+    const olcu = document.createElement('div');
+    olcu.style.cssText = 'position:fixed;left:-20000px;top:0;width:1121px;height:792px';
+    const c = p.cloneNode(true);
+    c.classList.remove('ornek');
+    c.style.width = '1121px'; c.style.height = '792px'; c.style.aspectRatio = 'auto';
+    olcu.appendChild(c); document.body.appendChild(olcu);
+    sigdir(c);
+    // Yazı tipi ekrandan bir tık farklı ölçülebilir: her satırı %2 küçült, kenara değmesin
+    c.querySelectorAll('[data-b]').forEach(el => { el.style.fontSize = (parseFloat(el.style.fontSize) * .98) + 'cqw'; });
+    c.style.width = ''; c.style.height = ''; c.style.aspectRatio = '';
+    olcu.remove();
+    return c;
+  }
+
+  function yazdir(p) {
+    const kap = $('baski');
+    kap.innerHTML = '';
+    kap.appendChild(hazirKopya(p));
+    window.print();
+  }
+
+  // ---- Paylaşım: pankart resim (PNG) olur; telefonda paylaş menüsü, bilgisayarda X yeni sekmede ----
+  const TELEFON = matchMedia('(pointer: coarse)').matches && typeof navigator.share === 'function';
+  const SAYFA_LINKI = 'https://fondefterim.com/pankart.html';
+
+  // Pankarttaki büyük harfli sözü normal cümleye çevirir: "ANAPARAMIN %20'Sİ GELDİ." -> "Anaparamın %20'si geldi."
+  function cumle(metin, b) {
+    let t = metin.toLocaleLowerCase('tr-TR').replace(/\s+/g, ' ').trim();
+    t = t.replace(/(^|[^\d][.?!…]\s+)(\S)/g, (_, a, h) => a + h.toLocaleUpperCase('tr-TR'));
+    /* tr{ */ t = t.replace(/\btl\b/g, 'TL').replace(/tüfe/g, 'TÜFE');
+    if (b.enb) t = t.split(b.enb.toLocaleLowerCase('tr-TR')).join(b.enb);
+    return /[.?!…:]$/.test(t) ? t : t + '.';
+  }
+  function paylasMetni(S, b) {
+    let ana;
+    if (S.tur) ana = `Birikimimin %${b.k}'${iy(b.k)} hâlâ geri gelmedi. ${b.g} gündür bekliyorum.`;
+    else {
+      const z = S.f(b);
+      let bas = [z.ust, z.buyuk].filter(Boolean).join(' ');
+      if (z.alt) bas += (/^([%\d+]|ANAPARA \+)/.test(z.alt) && !/[,:]$/.test(bas) ? '. ' : ' ') + z.alt;
+      ana = cumle(bas, b) + (z.serit ? ' ' + cumle(z.serit, b) : '');
+    }
+    return `${ana}
+
+Kendi pankartını hazırla: ${SAYFA_LINKI}
+#FonTasfiyesi`; /* }tr */
+  }
+
+  // Pankartın kopyası SVG içinde resme çizilir; sayfa dışına hiçbir şey gönderilmez
+  async function pngYap(p) {
+    const G = 2000, Y = Math.round(G * 210 / 297);
+    const c = hazirKopya(p);
+    c.style.cssText += `;width:${G}px;height:${Y}px;aspect-ratio:auto;border-radius:0;box-shadow:none`;
+    const kap = document.createElement('div');
+    const stil = document.createElement('style');
+    stil.textContent = document.querySelector('head style').textContent;
+    kap.append(stil, c);
+    const xhtml = new XMLSerializer().serializeToString(kap);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${G}" height="${Y}"><foreignObject x="0" y="0" width="100%" height="100%">${xhtml}</foreignObject></svg>`;
+    const img = new Image();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    await img.decode();
+    const tuval = document.createElement('canvas');
+    tuval.width = G; tuval.height = Y;
+    const ctx = tuval.getContext('2d');
+    ctx.drawImage(img, 0, 0, G, Y);
+    await new Promise(r => requestAnimationFrame(r));
+    ctx.drawImage(img, 0, 0, G, Y); // Safari bazen ilk çizimde yazıyı atlıyor
+    return await new Promise((ok, hata) => tuval.toBlob(bl => bl ? ok(bl) : hata(new Error('resim yok')), 'image/png'));
+  }
+
+  function bilgiNotu(alt, metin, link) {
+    let n = alt.querySelector('.pk-not');
+    if (!n) { n = document.createElement('p'); n.className = 'pk-not'; n.setAttribute('role', 'status'); alt.appendChild(n); }
+    n.textContent = metin;
+    if (link) {
+      const a = document.createElement('a');
+      a.href = link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open X';
+      n.append(' ', a);
+    }
+  }
+
+  async function paylas(p, metin, btn, alt) {
+    const dosyaAdi = `poster-${inputTarih(durum.tarih)}.png`;
+    if (TELEFON) {
+      // Resim önceden hazırsa paylaş menüsü hemen açılır (bazı telefonlar beklemeye izin vermiyor)
+      try {
+        if (!btn._dosya) {
+          btn.disabled = true; btn.textContent = 'Preparing…';
+          btn._dosya = new File([await pngYap(p)], dosyaAdi, { type: 'image/png' });
+          btn.disabled = false; btn.textContent = 'Share';
+        }
+        const veri = { files: [btn._dosya], text: metin };
+        if (navigator.canShare && !navigator.canShare(veri)) delete veri.files;
+        await navigator.share(veri);
+      } catch (e) {
+        btn.disabled = false; btn.textContent = 'Share';
+        if (e.name === 'NotAllowedError') bilgiNotu(alt, 'The image is ready. Tap Share once more to share it.');
+        else if (e.name !== 'AbortError') bilgiNotu(alt, "The image couldn't be made. You can take a screenshot of the poster and share that.");
+      }
+      return;
+    }
+    // Bilgisayar: X bir linkle resim ekletmiyor. Resim panoya kopyalanır (olmazsa iner), sonra X yazısı hazır açılır.
+    const xLinki = 'https://x.com/intent/tweet?text=' + encodeURIComponent(metin);
+    const tus = /Mac/.test(navigator.userAgent) ? 'Cmd+V' : 'Ctrl+V';
+    btn.disabled = true; btn.textContent = 'Preparing image…';
+    const resim = pngYap(p);
+    // Pano yazımı tıklama anında başlamalı (Safari böyle istiyor); resim hazır olunca panoya girer
+    const panoya = (async () => {
+      if (!navigator.clipboard || !navigator.clipboard.write || typeof ClipboardItem !== 'function') return false;
+      try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': resim })]); return true; } catch (e) { return false; }
+    })();
+    let bl = null;
+    try { bl = await resim; } catch (e) { bl = null; }
+    const kopyalandi = bl ? await panoya : false;
+    if (bl && !kopyalandi) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(bl); a.download = dosyaAdi;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    }
+    const pencere = window.open(xLinki, '_blank');
+    if (pencere) pencere.opener = null;
+    const xNotu = pencere ? '' : " If X didn't open by itself:";
+    if (kopyalandi) bilgiNotu(alt, `Poster image copied. In X, click in the post box and press ${tus} to add the image. Then press Post.` + xNotu, pencere ? null : xLinki);
+    else if (bl) bilgiNotu(alt, `Poster image downloaded (${dosyaAdi}). In the post that opened in X, add it with the image icon, then press Post.` + xNotu, pencere ? null : xLinki);
+    else bilgiNotu(alt, "The image couldn't be made. You can take a screenshot of the poster and add it to the post." + xNotu, pencere ? null : xLinki);
+    btn.disabled = false; btn.textContent = 'Share on X';
+  }
+  window.addEventListener('afterprint', () => { $('baski').innerHTML = ''; });
+
+  // ---- Kontroller ----
+  const tonKap = $('tonlar');
+  [['hepsi', 'All'], ['sakin', 'Calm'], ['dram', 'Dramatic'], ['talep', 'Demand']].forEach(([deger, ad]) => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.textContent = ad;
+    btn.classList.toggle('aktif', durum.ton === deger);
+    btn.setAttribute('aria-pressed', durum.ton === deger);
+    btn.onclick = () => { durum.ton = deger; tonKap.querySelectorAll('button').forEach(x => { x.classList.toggle('aktif', x === btn); x.setAttribute('aria-pressed', x === btn); }); karistir(); };
+    tonKap.appendChild(btn);
+  });
+  const enbSec = $('enb');
+  (window.FON_LISTESI || []).slice().sort((a, b) => a.c.localeCompare(b.c, 'tr')).forEach(f => {
+    const o = document.createElement('option'); o.value = f.c; o.textContent = `${f.c} – ${f.n}`; enbSec.appendChild(o);
+  });
+  let bekle;
+  const sonraCiz = () => { clearTimeout(bekle); bekle = setTimeout(ciz, 250); };
+  ['ana', 'gelen', 'real', 'fonsay'].forEach(id => $(id).addEventListener('input', sonraCiz));
+  enbSec.addEventListener('change', ciz);
+  ['ana', 'gelen', 'real'].forEach(id => $(id).addEventListener('blur', e => {
+    const n = sayi(e.target); if (n !== null && n >= 0) e.target.value = tlUI(n);
+  }));
+  $('hikaye').onchange = e => { durum.hikaye = e.target.value; karistir(); };
+  $('tl').onchange = e => { durum.tl = e.target.checked; karistir(); };
+  $('enf').onchange = e => { durum.enf = e.target.checked; karistir(); };
+  $('karistir').onclick = karistir;
+  const tarihKutu = $('tarih');
+  const enGec = new Date(bugun); enGec.setDate(enGec.getDate() + 90);
+  tarihKutu.value = inputTarih(bugun); tarihKutu.min = inputTarih(KARAR); tarihKutu.max = inputTarih(enGec);
+  tarihKutu.onchange = () => {
+    const [y, a, g] = tarihKutu.value.split('-').map(Number);
+    if (!y) { tarihKutu.value = inputTarih(durum.tarih); return; }
+    durum.tarih = new Date(y, a - 1, g); ciz();
+  };
+  karistir();
+})();
+</script>
+</body>
+</html>

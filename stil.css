@@ -58,7 +58,15 @@ img { max-width: 100%; display: block; }
 .nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--text); }
 .nav .short { display: none; }
+/* Dil seçici (TR / EN): bilgisayarda menünün sağında; telefonda logonun yanında, menünün üstünde. */
+.top .nav { margin-left: auto; }
+.dil { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .03em; white-space: nowrap; }
+.dil:hover { color: var(--text); border-color: var(--muted); }
+.dil svg { width: 14px; height: 14px; flex: none; }
 @media (max-width: 760px) {
+  .top .dil { order: 1; margin-left: auto; }
+  .top .nav { order: 2; margin-left: 0; }
   .top .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 6px; row-gap: 4px; }
   .nav { width: 100%; gap: 20px; font-size: 15px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
   .nav::-webkit-scrollbar { display: none; }

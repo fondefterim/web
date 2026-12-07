@@ -17,11 +17,14 @@
 <meta property="og:locale" content="tr_TR">
 <meta name="theme-color" content="#0e6b5f">
 <link rel="canonical" href="https://fondefterim.com/pankart.html">
+<link rel="alternate" hreflang="tr" href="https://fondefterim.com/pankart.html">
+<link rel="alternate" hreflang="en" href="https://fondefterim.com/en/pankart.html">
+<link rel="alternate" hreflang="x-default" href="https://fondefterim.com/pankart.html">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/img/simge.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="stil.css?v=20261120b">
+<link rel="stylesheet" href="stil.css?v=20261207a">
 <link rel="stylesheet" href="dramatik.css?v=20261204b">
 <style>
   :root {
@@ -200,6 +203,7 @@
       <a href="duyurular.html"><span class="long">Duyurular</span><span class="short">Duyurular</span></a>
       <a href="destek.html"><span class="long">Sık sorulanlar</span><span class="short">SSS</span></a>
     </nav>
+    <a class="dil" href="/en/pankart.html" hreflang="en" lang="en" title="English version"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.8 12h18.4M12 2.8c2.6 2.5 3.9 5.6 3.9 9.2s-1.3 6.7-3.9 9.2c-2.6-2.5-3.9-5.6-3.9-9.2s1.3-6.7 3.9-9.2Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>EN</a>
   </div>
 </header>
 
@@ -283,19 +287,19 @@
 <div id="baski" aria-hidden="true"></div>
 
 <script src="fon-listesi.js?v=20261114c"></script>
-<script src="ortak.js?v=20261114a"></script>
+<script src="ortak.js?v=20261207a"></script>
 <script>
 (function () {
   // Hiçbir veri gönderilmez, saklanmaz: rakamlar yalnızca bu sayfada, bu cihazda kullanılır.
   const KARAR = new Date(2026, 8, 17); // tasfiye kararı, 17.09.2026
-  const HIKAYELER = { emeklilik: ['EMEKLİLİK', 'PARAMDI.'], ev: ['EV ALMAK İÇİN', 'BİRİKTİRDİM.'], cocuk: ['ÇOCUKLARIMIN', 'GELECEĞİYDİ.'], omur: ['ÖMRÜMÜN', 'BİRİKİMİYDİ.'] };
+  /* tr{ */ const HIKAYELER = { emeklilik: ['EMEKLİLİK', 'PARAMDI.'], ev: ['EV ALMAK İÇİN', 'BİRİKTİRDİM.'], cocuk: ['ÇOCUKLARIMIN', 'GELECEĞİYDİ.'], omur: ['ÖMRÜMÜN', 'BİRİKİMİYDİ.'] }; /* }tr */
   const KART_SAYISI = 9;
   // Rakam yazılmadan önce gösterilen örnek (uygulamanın Örnek defteri); bunlarla yazdırılamaz.
   const ORNEK = { ana: 1172500, gelen: 240000, f: 4, enb: 'TLY', real: 1358205 };
   const $ = id => document.getElementById(id);
 
   // ---- Türkçe ekler ----
-  const UNLU = 'aeıioöuü';
+  /* tr{ */ const UNLU = 'aeıioöuü';
   const sonUnlu = s => [...s].reverse().find(c => UNLU.includes(c));
   // Sayının okunuşuna göre iyelik eki: 20'si, 80'i, 79'u, 100'ü, 6'sı
   function iy(n) {
@@ -312,7 +316,7 @@
     const rakam = ['sıfır','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'];
     const c = kod.at(-1), oku = /\d/.test(c) ? rakam[+c] : (harf[c] || 'e');
     const kalin = 'aıou'.includes(sonUnlu(oku)), sert = 'fstkçşhp'.includes(oku.at(-1));
-    return (sert ? 't' : 'd') + (kalin ? 'aydı' : 'eydi');
+    return (sert ? 't' : 'd') + (kalin ? 'aydı' : 'eydi'); /* }tr */
   }
   const BUYUK = s => s.toLocaleUpperCase('tr-TR');
   const tl = n => new Intl.NumberFormat('tr-TR').format(n);
@@ -356,7 +360,7 @@
   const G_HEPSI = ['yok', 'cubuk', 'kare', 'cizgi', 'pil', 'halka'];
   const G_YUZDE = ['yok', 'cubuk', 'kare', 'pil', 'halka'];
   const G_GUN = ['yok', 'cizgi'];
-  const bekl = b => `${b.g} gündür bekliyorum`;
+  /* tr{ */ const bekl = b => `${b.g} gündür bekliyorum`;
   const SOZLER = [
     // Sakin
     { ton: 'sakin', gorsel: G_HEPSI, kosul: b => b.p >= 1, f: b => ({ ust: 'ANAPARAMIN SADECE', buyuk: `%${b.p}'${iy(b.p)}`, alt: 'GERİ GELDİ', serit: bekl(b) }) },
@@ -411,7 +415,7 @@
     { ton: 'talep', genel: true, gorsel: ['yok'], f: b => ({ ust: 'BUGÜNÜN PARASIYLA', buyuk: 'TAM ÖDEME', serit: 'anapara + enflasyon farkı' }) },
     { ton: 'talep', gorsel: G_YUZDE, kosul: b => b.p >= 1, f: b => ({ ust: `ANAPARAMIN %${b.p}'${iy(b.p)} GELDİ.`, buyuk: 'KALANI', alt: 'ENFLASYON FARKIYLA ÖDENSİN', serit: bekl(b) }) },
     { ton: 'talep', gorsel: G_YUZDE, enf: true, kosul: b => b.pr >= 1, f: b => ({ ust: `BUGÜNÜN PARASIYLA %${b.pr}'${iy(b.pr)} GELDİ.`, buyuk: 'KALANI', alt: 'ENFLASYON FARKIYLA ÖDENSİN', serit: bekl(b) }) },
-    { ton: 'talep', gorsel: ['yok', 'cubuk'], tl: true, f: b => ({ ust: 'KALAN ALACAĞIM', buyuk: `${tl(b.kalan)} TL`, alt: '+ ENFLASYON FARKI ÖDENSİN', serit: bekl(b) }) },
+    { ton: 'talep', gorsel: ['yok', 'cubuk'], tl: true, f: b => ({ ust: 'KALAN ALACAĞIM', buyuk: `${tl(b.kalan)} TL`, alt: '+ ENFLASYON FARKI ÖDENSİN', serit: bekl(b) }) }, /* }tr */
   ];
 
   // ---- Görünümler ----
@@ -519,7 +523,7 @@
     duvar.querySelectorAll('.pankart').forEach(sigdir);
   }
 
-  const notMetni = s => s.genel ? `${uzunTarih(durum.tarih)} · fondefterim.com` : (durumOrnek ? 'ÖRNEK RAKAMLAR · ' : '') + `${uzunTarih(durum.tarih)} itibarıyla · Rakamlar kendi kayıtlarımdan` + (s.enf ? ' · enflasyon TÜFE ile tahmini' : '') + ' · fondefterim.com';
+  /* tr{ */ const notMetni = s => s.genel ? `${uzunTarih(durum.tarih)} · fondefterim.com` : (durumOrnek ? 'ÖRNEK RAKAMLAR · ' : '') + `${uzunTarih(durum.tarih)} itibarıyla · Rakamlar kendi kayıtlarımdan` + (s.enf ? ' · enflasyon TÜFE ile tahmini' : '') + ' · fondefterim.com'; /* }tr */
   const temaStil = t => `--bg:${t.bg};--fg:${t.fg};--ust:${t.ust};--buyuk:${t.buyuk};--serit-bg:${t.seritBg};--serit-fg:${t.seritFg};--dolgu:${t.dolgu};--bos:${t.bos};--font:var(--${t.font})`;
 
   function kart(sec, b) {
@@ -538,7 +542,7 @@
 
   function klasikIc(soz, sec, b, s) {
     // Enflasyonlu sözde görsel de bugünün parasıyla oranı gösterir, yazıyla çelişmesin
-    const yz = s.enf ? b.pr : b.p, gelmeyen = 100 - yz, gelenAd = s.enf ? 'bugünün parasıyla gelen' : 'geri gelen';
+    /* tr{ */ const yz = s.enf ? b.pr : b.p, gelmeyen = 100 - yz, gelenAd = s.enf ? 'bugünün parasıyla gelen' : 'geri gelen'; /* }tr */
     const satir = (cls, metin, boy, ek = '') => metin ? `<div class="satir ${cls}" data-b="${boy}">${BUYUK(metin)}${ek}</div>` : '';
     const damlalar = sec.tema === 'erime' ? Array.from({ length: 7 }, () => `<span class="damla" style="left:${(6 + Math.random() * 86).toFixed(1)}%;height:${(.1 + Math.random() * .19).toFixed(2)}em"></span>`).join('') : '';
     const n = Math.min(b.g, 150);
@@ -547,7 +551,7 @@
       pil: `<div class="pil"><i style="width:${yz}%"></i></div>`,
       halka: `<div class="halka-kap"><div class="halka" style="--p:${yz}"></div><b>%${yz}</b></div>`,
     }[sec.gorsel] || '';
-    const ustte = (sec.tema === 'gazete' ? `<div class="gazete-etiket">SON DAKİKA · ${b.gun}. GÜN</div>` : '') +
+    /* tr{ */ const ustte = (sec.tema === 'gazete' ? `<div class="gazete-etiket">SON DAKİKA · ${b.gun}. GÜN</div>` : '') + /* }tr */
       (sec.gorsel === 'cizgi' ? `<div class="cizgiler" style="grid-template-columns:repeat(${n},1fr)">${'<i></i>'.repeat(n)}</div>` : '');
     const altta = sec.gorsel === 'cubuk' ? `<div class="cubuk"><i style="width:${yz}%"></i></div><div class="etiket"><span>${gelenAd} %${yz}</span><span>gelmeyen %${gelmeyen}</span></div>` : '';
     const serit = soz.serit ? `<div class="serit" data-b="4.1">${BUYUK(soz.serit)}</div>` : '';
@@ -562,13 +566,13 @@
 
   function fisIc(b) {
     const v = (yuzde, tutar) => b.tl ? `${tl(tutar)} TL` : `%${yuzde}`;
-    const satirlar = [['YATIRILAN', v(100, b.ana)], ['GERİ GELEN', v(b.p, b.gelen)]];
+    /* tr{ */ const satirlar = [['YATIRILAN', v(100, b.ana)], ['GERİ GELEN', v(b.p, b.gelen)]];
     if (b.enf) satirlar.push(['BUGÜNKÜ KARŞILIĞI*', b.tl ? `${tl(b.real)} TL` : `%${b.pr} döndü`]);
     return `<div class="ic"><div class="fis-kap"><div class="fis">` +
       `<div class="fis-baslik">BİRİKİM FİŞİ</div><div class="fis-ust">${kisaTarih(durum.tarih)} · tasfiye kararının ${b.gun}. günü</div><hr>` +
       satirlar.map(([a, d]) => `<div class="fis-satir"><span>${a}</span><span>${d}</span></div>`).join('') +
       `<hr><div class="fis-satir fis-toplam"><span>EKSİK</span><span>${v(b.k, b.kalan)}</span></div><hr>` +
-      `<div class="fis-son">KALANI: BEKLENİYOR</div>${b.enf ? '<div class="fis-dip">* TÜFE ile tahmini</div>' : ''}<div class="barkod"></div>` +
+      `<div class="fis-son">KALANI: BEKLENİYOR</div>${b.enf ? '<div class="fis-dip">* TÜFE ile tahmini</div>' : ''}<div class="barkod"></div>` + /* }tr */
       `</div></div></div>`;
   }
 
@@ -638,7 +642,7 @@
   function cumle(metin, b) {
     let t = metin.toLocaleLowerCase('tr-TR').replace(/\s+/g, ' ').trim();
     t = t.replace(/(^|[^\d][.?!…]\s+)(\S)/g, (_, a, h) => a + h.toLocaleUpperCase('tr-TR'));
-    t = t.replace(/\btl\b/g, 'TL').replace(/tüfe/g, 'TÜFE');
+    /* tr{ */ t = t.replace(/\btl\b/g, 'TL').replace(/tüfe/g, 'TÜFE');
     if (b.enb) t = t.split(b.enb.toLocaleLowerCase('tr-TR')).join(b.enb);
     return /[.?!…:]$/.test(t) ? t : t + '.';
   }
@@ -654,7 +658,7 @@
     return `${ana}
 
 Kendi pankartını hazırla: ${SAYFA_LINKI}
-#FonTasfiyesi`;
+#FonTasfiyesi`; /* }tr */
   }
 
   // Pankartın kopyası SVG içinde resme çizilir; sayfa dışına hiçbir şey gönderilmez

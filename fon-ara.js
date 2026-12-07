@@ -59,7 +59,9 @@
       if (!input.value.trim()) { close(); return; }
       list.innerHTML = items.length
         ? items.map((f, i) => `<li role="option" id="fa-${i}" aria-selected="${i === active}"><a href="fon/${esc(f.c.toLowerCase())}.html"><b>${esc(f.c)}</b><span>${esc(f.n)}</span></a></li>`).join('')
-        : `<li class="none">Bu adla tasfiyedeki bir fon yok. <a href="fonlar.html">Tüm liste →</a></li>`;
+        : /^en/i.test(document.documentElement.lang)
+          ? `<li class="none">No fund in liquidation with this name. <a href="fonlar.html">Full list →</a></li>`
+          : `<li class="none">Bu adla tasfiyedeki bir fon yok. <a href="fonlar.html">Tüm liste →</a></li>`;
       list.hidden = false;
       place();
       input.setAttribute('aria-expanded', 'true');

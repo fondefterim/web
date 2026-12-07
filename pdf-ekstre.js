@@ -7,6 +7,9 @@
 // kelimelerden bulunur. Sonuç her zaman kullanıcıya gösterilir.
 (function () {
   'use strict';
+  // Kullanıcıya gösterilen yazılar sayfanın diline göre (web/en/). Ekstre okuyan Türkçe kalıplar çevrilmez.
+  const EN = /^en/i.test(document.documentElement.lang);
+  const T = (tr, en) => EN ? en : tr;
 
   const norm = s => String(s == null ? '' : s).toLocaleLowerCase('tr-TR').replace(/ı/g, 'i')
     .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
@@ -34,8 +37,8 @@
     try {
       doc = await task.promise;
     } catch (e) {
-      if (e && e.name === 'PasswordException') throw new Error('PDF şifreli. Şifresiz bir kopyasını seç.');
-      throw new Error('PDF açılamadı. Dosya bozuk olabilir.');
+      if (e && e.name === 'PasswordException') throw new Error(T('PDF şifreli. Şifresiz bir kopyasını seç.', 'The PDF is password-protected. Choose a copy without a password.'));
+      throw new Error(T('PDF açılamadı. Dosya bozuk olabilir.', 'The PDF couldn\'t be opened. The file may be damaged.'));
     }
     const lines = [];
     const pages = Math.min(doc.numPages, 200);
@@ -46,7 +49,7 @@
       page.cleanup();
     }
     try { await task.destroy(); } catch (e) { /* temizlik hatası sonucu etkilemez */ }
-    if (!lines.some(l => l.trim())) throw new Error('PDF\'te okunabilir yazı yok (taranmış görüntü olabilir). Bu tür PDF\'ler için Fon Defterim uygulamasını kullan; yazı tanıma yalnızca uygulamada var.');
+    if (!lines.some(l => l.trim())) throw new Error(T('PDF\'te okunabilir yazı yok (taranmış görüntü olabilir). Bu tür PDF\'ler için Fon Defterim uygulamasını kullan; yazı tanıma yalnızca uygulamada var.', 'The PDF has no readable text (it may be a scanned image). For PDFs like this, use the Fon Defterim app; text recognition is only in the app.'));
     return { lines, pages };
   }
 

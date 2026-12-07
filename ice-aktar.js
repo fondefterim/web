@@ -3,6 +3,9 @@
 // Dosyalar yalnızca bu tarayıcıda okunur; hiçbir yere gönderilmez.
 window.FonIceAktar = (function () {
   'use strict';
+  // Kullanıcıya gösterilen yazılar sayfanın diline göre (web/en/). Ekstre okuyan Türkçe kalıplar çevrilmez.
+  const EN = /^en/i.test(document.documentElement.lang);
+  const T = (tr, en) => EN ? en : tr;
   const MAX_FILE = 15 * 1024 * 1024;     // yüklenecek dosya
   const MAX_PART = 60 * 1024 * 1024;     // açılmış tek bir parça (sıkıştırma bombasına karşı)
   const MAX_ROWS = 20000;
@@ -120,14 +123,14 @@ window.FonIceAktar = (function () {
 
   // ---------- ZIP (xlsx) okuma ----------
   async function inflate(bytes) {
-    if (!('DecompressionStream' in window)) throw new Error('Bu tarayıcı Excel dosyasını açamıyor. Güncel bir tarayıcı dene ya da dosyayı CSV olarak kaydet.');
+    if (!('DecompressionStream' in window)) throw new Error(T('Bu tarayıcı Excel dosyasını açamıyor. Güncel bir tarayıcı dene ya da dosyayı CSV olarak kaydet.', 'This browser can\'t open Excel files. Try an up-to-date browser or save the file as CSV.'));
     const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
     const parts = []; let total = 0;
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
       total += value.length;
-      if (total > MAX_PART) { reader.cancel(); throw new Error('Dosyanın içi beklenenden çok büyük; açılmadı.'); }
+      if (total > MAX_PART) { reader.cancel(); throw new Error(T('Dosyanın içi beklenenden çok büyük; açılmadı.', 'The file\'s contents are larger than expected, so it wasn\'t opened.')); }
       parts.push(value);
     }
     const all = new Uint8Array(total); let o = 0;
@@ -141,12 +144,12 @@ window.FonIceAktar = (function () {
     for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 65557); i--) {
       if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
     }
-    if (eocd < 0) throw new Error('Bu bir Excel (.xlsx) dosyası gibi görünmüyor.');
+    if (eocd < 0) throw new Error(T('Bu bir Excel (.xlsx) dosyası gibi görünmüyor.', 'This doesn\'t look like an Excel (.xlsx) file.'));
     const count = dv.getUint16(eocd + 10, true);
     let p = dv.getUint32(eocd + 16, true);
     const out = {};
     for (let k = 0; k < count; k++) {
-      if (p + 46 > buf.byteLength || dv.getUint32(p, true) !== 0x02014b50) throw new Error('Excel dosyası okunamadı.');
+      if (p + 46 > buf.byteLength || dv.getUint32(p, true) !== 0x02014b50) throw new Error(T('Excel dosyası okunamadı.', 'The Excel file couldn\'t be read.'));
       const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
       const nlen = dv.getUint16(p + 28, true), elen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
       const off = dv.getUint32(p + 42, true);
@@ -183,7 +186,7 @@ window.FonIceAktar = (function () {
       const target = String(rels[rid] || '').replace(/^\//, '').replace(/^xl\//, '');
       const doc = files['xl/' + target];
       if (!doc) continue;
-      sheets.push(Object.assign({ name: s.getAttribute('name') || 'Sayfa' }, sheetRows(xml(doc), strings)));
+      sheets.push(Object.assign({ name: s.getAttribute('name') || T('Sayfa', 'Sheet') }, sheetRows(xml(doc), strings)));
     }
     return sheets;
   }
@@ -240,14 +243,14 @@ window.FonIceAktar = (function () {
 
   // Dosya türünü bulur: { kind: 'pdf' } ya da { kind: 'sheets', sheets }.
   async function readFile(file) {
-    if (file.size > MAX_FILE) throw new Error('Dosya çok büyük (en fazla 15 MB).');
+    if (file.size > MAX_FILE) throw new Error(T('Dosya çok büyük (en fazla 15 MB).', 'The file is too big (15 MB at most).'));
     const buf = await file.arrayBuffer();
     const isZip = buf.byteLength > 4 && new DataView(buf).getUint32(0, true) === 0x04034b50;
-    if (/\.xls$/i.test(file.name) && !isZip) throw new Error('Eski Excel biçimi (.xls) okunamıyor. Dosyayı Excel\'de "Farklı Kaydet → .xlsx" ya da CSV olarak kaydet.');
+    if (/\.xls$/i.test(file.name) && !isZip) throw new Error(T('Eski Excel biçimi (.xls) okunamıyor. Dosyayı Excel\'de "Farklı Kaydet → .xlsx" ya da CSV olarak kaydet.', 'The old Excel format (.xls) can\'t be read. In Excel, use "Save As → .xlsx" or save the file as CSV.'));
     const isPDF = buf.byteLength > 4 && new TextDecoder().decode(new Uint8Array(buf, 0, 5)) === '%PDF-';
     if (isPDF || /\.pdf$/i.test(file.name)) return { kind: 'pdf', buf };
     const sheets = (isZip ? await readXLSX(buf) : readCSV(new TextDecoder().decode(buf))).filter(s => s.rows.length);
-    if (!sheets.length) throw new Error('Dosyada okunabilir bir tablo bulunamadı.');
+    if (!sheets.length) throw new Error(T('Dosyada okunabilir bir tablo bulunamadı.', 'No readable table was found in the file.'));
     return { kind: 'sheets', sheets };
   }
 
@@ -256,7 +259,9 @@ window.FonIceAktar = (function () {
     trades: ['date', 'code', 'side', 'units', 'price', 'amount', 'broker', 'note'],
     payments: ['date', 'code', 'amount', 'kind', 'broker', 'note'],
   };
-  const LABELS = { date: 'Tarih', code: 'Fon kodu', side: 'İşlem (Alış/Satış)', units: 'Adet', price: 'Birim fiyat', amount: 'Tutar', kind: 'Ödeme türü', note: 'Not / açıklama', broker: 'Aracı kurum' };
+  const LABELS = EN
+    ? { date: 'Date', code: 'Fund code', side: 'Trade (buy/sell)', units: 'Units', price: 'Unit price', amount: 'Amount', kind: 'Payment type', note: 'Note / description', broker: 'Brokerage' }
+    : { date: 'Tarih', code: 'Fon kodu', side: 'İşlem (Alış/Satış)', units: 'Adet', price: 'Birim fiyat', amount: 'Tutar', kind: 'Ödeme türü', note: 'Not / açıklama', broker: 'Aracı kurum' };
   const KEYS = {
     date: ['gerceklesme tarihi', 'gerceklesme', 'islem tarihi', 'tarih', 'valor', 'date'],
     code: ['fon kodu', 'kod', 'fon', 'menkul', 'enstruman', 'kiymet', 'varlik', 'urun', 'fund'],
@@ -376,7 +381,7 @@ window.FonIceAktar = (function () {
   function nonPaymentReason(v) {
     const raw = String(v == null ? '' : v).trim();
     if (!norm(raw) || isPaymentText(raw)) return null;
-    return isBlockedText(raw) || norm(raw).includes('bloke') || isCashMovementText(raw) || side(raw) != null ? `ödeme değil (${raw})` : null;
+    return isBlockedText(raw) || norm(raw).includes('bloke') || isCashMovementText(raw) || side(raw) != null ? T(`ödeme değil (${raw})`, `not a payment (${raw})`) : null;
   }
   // GenericImporter.transactionTypeColumn
   function typeColumn(rows, h, map) {
@@ -402,27 +407,27 @@ window.FonIceAktar = (function () {
       const rawCode = str(row, m.code) || '';
       const dateCell = cellAt(rows, row, m.date);
       if (!rawCode && (dateCell == null || dateCell === '')) continue;
-      if (fc.asset != null) { const v = str(row, fc.asset); if (v != null && !isFundType(v)) { r.skipped.push([excelRow, `fon değil (${v.trim()})`]); continue; } }
-      if (fc.cur != null) { const v = str(row, fc.cur); if (v != null && !isTL(v)) { r.skipped.push([excelRow, `TL dışı (${v.trim()})`]); continue; } }
+      if (fc.asset != null) { const v = str(row, fc.asset); if (v != null && !isFundType(v)) { r.skipped.push([excelRow, T(`fon değil (${v.trim()})`, `not a fund (${v.trim()})`)]); continue; } }
+      if (fc.cur != null) { const v = str(row, fc.cur); if (v != null && !isTL(v)) { r.skipped.push([excelRow, T(`TL dışı (${v.trim()})`, `not in TL (${v.trim()})`)]); continue; } }
       // Durum sütunu: gerçekleşmemiş ya da iptal edilmiş emirler hesaba katılmaz.
       if (fc.status != null) {
         const v = str(row, fc.status);
         if (v != null) {
           const st = rowStatus(v);
-          if (st === 'not') { r.skipped.push([excelRow, `gerçekleşmedi (${v.trim()})`]); continue; }
-          if (st === 'blocked') { if (kind === 'trades') r.blocked++; r.skipped.push([excelRow, `paylar bloke, satış gerçekleşmemiş (${v.trim()})`]); continue; }
+          if (st === 'not') { r.skipped.push([excelRow, T(`gerçekleşmedi (${v.trim()})`, `not executed (${v.trim()})`)]); continue; }
+          if (st === 'blocked') { if (kind === 'trades') r.blocked++; r.skipped.push([excelRow, T(`paylar bloke, satış gerçekleşmemiş (${v.trim()})`, `units blocked, sale not executed (${v.trim()})`)]); continue; }
           if (st === 'proceeds' && kind === 'trades' && side(str(row, m.side)) === 'sell') r.blockedProceeds++;
         }
       }
       const typeText = str(row, typeCol) || '';
       if (kind === 'trades' && (isBlockedText(typeText) || isBlockedText(str(row, m.note) || ''))) {
-        r.blocked++; r.skipped.push([excelRow, `paylar bloke, satış gerçekleşmemiş (${typeText.trim()})`]); continue;
+        r.blocked++; r.skipped.push([excelRow, T(`paylar bloke, satış gerçekleşmemiş (${typeText.trim()})`, `units blocked, sale not executed (${typeText.trim()})`)]); continue;
       }
       if (kind === 'payments') { const why = nonPaymentReason(typeText); if (why) { r.skipped.push([excelRow, why]); continue; } }
       const day = cellDay(dateCell);
-      if (!day) { r.skipped.push([excelRow, 'tarih okunamadı']); continue; }
+      if (!day) { r.skipped.push([excelRow, T('tarih okunamadı', 'date couldn\'t be read')]); continue; }
       const code = resolveFundCode(rawCode, catalogCodes);
-      if (!code) { r.skipped.push([excelRow, 'fon kodu bulunamadı']); continue; }
+      if (!code) { r.skipped.push([excelRow, T('fon kodu bulunamadı', 'fund code not found')]); continue; }
       if (!catalogCodes.has(code)) r.unknownCodes.add(code);
       const note = str(row, m.note), broker = str(row, m.broker);
       if (kind === 'trades') {
@@ -432,7 +437,7 @@ window.FonIceAktar = (function () {
         // "Tasfiye iadesi", "Tasfiye ödemesi": tasfiyeden gelen para; "iade" sözcüğü yüzünden satış sayılmaz.
         if (m.side != null && isLiquidationPaymentText(typeText)) s = null;
         if (s == null && m.side == null) s = ((units ?? amount ?? 0) < 0) ? 'sell' : 'buy';
-        if (!s) { r.skipped.push([excelRow, isPaymentText(typeText) ? 'ödeme satırı; Tasfiye ödemeleri olarak içe aktar' : 'Alış/Satış anlaşılamadı']); continue; }
+        if (!s) { r.skipped.push([excelRow, isPaymentText(typeText) ? T('ödeme satırı; Tasfiye ödemeleri olarak içe aktar', 'payment row; import it as liquidation payments') : T('Alış/Satış anlaşılamadı', 'couldn\'t tell if it\'s a buy or a sell')]); continue; }
         units = units == null ? null : Math.abs(units);
         price = price == null ? null : Math.abs(price);
         const amt = amount == null ? null : Math.abs(amount);
@@ -440,10 +445,10 @@ window.FonIceAktar = (function () {
         if (units == null && price != null && amt != null && price > 0) units = amt / price;
         if (units != null && price != null && units > 0 && price > 0) r.trades.push({ day, code, side: s, units, price, note, broker });
         else if (units == null && price == null && amt != null && amt > 0) r.trades.push({ day, code, side: s, amount: amt, note, broker });
-        else { r.skipped.push([excelRow, 'adet ya da fiyat okunamadı']); continue; }
+        else { r.skipped.push([excelRow, T('adet ya da fiyat okunamadı', 'units or price couldn\'t be read')]); continue; }
       } else {
         const a = nm(row, m.amount);
-        if (a == null || a === 0) { r.skipped.push([excelRow, 'tutar okunamadı']); continue; }
+        if (a == null || a === 0) { r.skipped.push([excelRow, T('tutar okunamadı', 'amount couldn\'t be read')]); continue; }
         r.payments.push({ day, code, kind: str(row, m.kind), amount: Math.abs(a), note, broker });
       }
     }
@@ -469,9 +474,9 @@ window.FonIceAktar = (function () {
       const note = S(t, 'G', row);
       if (isSample(note)) { r.skippedSampleRows++; continue; }
       const day = cellDay(C(t, 'A', row)), units = N(t, 'D', row), price = N(t, 'E', row);
-      if (!day || units == null || price == null) { r.warnings.push(`İşlemler satır ${row}: tarih, adet ya da fiyat okunamadı, atlandı.`); continue; }
+      if (!day || units == null || price == null) { r.warnings.push(T(`İşlemler satır ${row}: tarih, adet ya da fiyat okunamadı, atlandı.`, `İşlemler sheet, row ${row}: date, units or price couldn't be read; skipped.`)); continue; }
       const s = side(S(t, 'C', row));
-      if (!s) { r.warnings.push(`İşlemler satır ${row}: işlem türü Alış/Satış değil, atlandı.`); continue; }
+      if (!s) { r.warnings.push(T(`İşlemler satır ${row}: işlem türü Alış/Satış değil, atlandı.`, `İşlemler sheet, row ${row}: trade type isn't Alış/Satış (buy/sell); skipped.`)); continue; }
       r.trades.push({ day, code, side: s, units, price, note });
     }
     for (let row = 5; row <= p.rows.length; row++) {
@@ -479,7 +484,7 @@ window.FonIceAktar = (function () {
       const note = S(p, 'E', row);
       if (isSample(note)) { r.skippedSampleRows++; continue; }
       const day = cellDay(C(p, 'A', row)), amount = N(p, 'D', row);
-      if (!day || amount == null) { r.warnings.push(`Ödemeler satır ${row}: tarih ya da tutar okunamadı, atlandı.`); continue; }
+      if (!day || amount == null) { r.warnings.push(T(`Ödemeler satır ${row}: tarih ya da tutar okunamadı, atlandı.`, `Ödemeler sheet, row ${row}: date or amount couldn't be read; skipped.`)); continue; }
       r.payments.push({ day, code, kind: S(p, 'C', row), amount, note });
     }
     const f = byName('Fonlar');
@@ -555,7 +560,7 @@ window.FonIceAktar = (function () {
   // list: [{ name, buf }]; funds: [{c, n, p}] → { trades: [{day, code, side, units, price, amount, broker}], pages, brokers, others, unread, dup }
   // unlabeled: defterde aracı kurumu boş eski kaydı olan fon kodları; tahmin edilen kurum (Tera) o fonlara yazılmaz.
   async function readPDFs(list, funds, progress, unlabeled) {
-    if (!window.FonPDF) throw new Error('PDF okuyucu yüklenemedi. Sayfayı yenileyip tekrar dene.');
+    if (!window.FonPDF) throw new Error(T('PDF okuyucu yüklenemedi. Sayfayı yenileyip tekrar dene.', 'The PDF reader couldn\'t be loaded. Reload the page and try again.'));
     const out = { trades: [], pages: 0, brokers: new Set(), others: new Set(), unread: 0, dup: 0, tax: 0, blocked: 0, notDone: 0 };
     const seen = new Set();
     for (let k = 0; k < list.length; k++) {
@@ -563,7 +568,7 @@ window.FonIceAktar = (function () {
       if (progress) progress(k, name);
       let res;
       try { res = await window.FonPDF.readLines(buf); }
-      catch (e) { throw new Error(`${name}: ${e.message || 'okunamadı'}`); }
+      catch (e) { throw new Error(`${name}: ${e.message || T('okunamadı', 'couldn\'t be read')}`); }
       out.pages += res.pages;
       const r = window.FonPDF.scan(res.lines, funds, num);
       if (!r.broker && r.guess && !r.candidates.some(c => c.code && unlabeled && unlabeled.has(c.code))) r.broker = r.guess;

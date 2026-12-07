@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How is my net investment calculated? – Fon Defterim</title>
+<meta name="description" content="What is net investment in funds in liquidation, how is it calculated, and what if you used more than one brokerage? Examples and a small calculator that runs in your browser.">
+<meta name="theme-color" content="#0e6b5f">
+<meta property="og:title" content="How is my net investment calculated? – Fon Defterim">
+<meta property="og:description" content="What is net investment in funds in liquidation, how is it calculated, and what if you used more than one brokerage? Examples and a small calculator that runs in your browser.">
+<meta property="og:image" content="https://fondefterim.com/img/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fon Defterim: net investment calculator and ledger for investors in funds in liquidation">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fondefterim.com/en/net-yatirim.html">
+<link rel="alternate" hreflang="tr" href="https://fondefterim.com/net-yatirim.html">
+<link rel="alternate" hreflang="en" href="https://fondefterim.com/en/net-yatirim.html">
+<link rel="alternate" hreflang="x-default" href="https://fondefterim.com/net-yatirim.html">
+<meta property="og:url" content="https://fondefterim.com/en/net-yatirim.html">
+<meta property="og:site_name" content="Fon Defterim">
+<meta property="og:locale" content="en_GB">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/img/simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/stil.css?v=20261207a">
+<link rel="stylesheet" href="/dramatik.css?v=20261204b">
+</head>
+<body class="dramatik gecis">
+
+<header class="top">
+  <div class="wrap" data-nosnippet>
+    <a class="logo" href="./" aria-label="Fon Defterim home page">
+      <svg viewBox="0 0 100 106" aria-hidden="true"><path d="M50 3 92 17v35c0 28-20 42-42 51C28 94 8 80 8 52V17Z" fill="var(--brand)"/><g fill="var(--bg)"><rect x="30" y="34" width="40" height="6" rx="3"/><rect x="30" y="47" width="40" height="6" rx="3"/><rect x="30" y="60" width="27" height="6" rx="3"/></g></svg>
+      <span>Fon Defterim</span>
+    </a>
+    <nav class="nav" aria-label="Pages">
+      <a href="hesapla.html"><span class="long">Calculate</span><span class="short">Calculate</span></a>
+      <a href="/defter/"><span class="long">Web ledger</span><span class="short">Ledger</span></a>
+      <a href="net-yatirim.html" aria-current="page"><span class="long">Net investment guide</span><span class="short">Guide</span></a>
+      <a href="fonlar.html"><span class="long">Funds</span><span class="short">Funds</span></a>
+      <a href="duyurular.html"><span class="long">Announcements</span><span class="short">News</span></a>
+      <a href="destek.html"><span class="long">FAQ</span><span class="short">FAQ</span></a>
+    </nav>
+    <a class="dil" href="/net-yatirim.html" hreflang="tr" lang="tr" title="Türkçe sürüm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.8 12h18.4M12 2.8c2.6 2.5 3.9 5.6 3.9 9.2s-1.3 6.7-3.9 9.2c-2.6-2.5-3.9-5.6-3.9-9.2s1.3-6.7 3.9-9.2Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>TR</a>
+  </div>
+</header>
+
+<main class="page">
+  <div class="wrap narrow">
+    <h1>How is my net investment calculated?</h1>
+    <p class="meta">A step-by-step guide for funds in liquidation · Last updated: 13 Nov 2026</p>
+
+    <div class="notice" role="note">
+      <strong>Note:</strong> No official net investment amount has been announced yet, and the calculation method has not been officially announced either. This page describes the method that can be inferred from the interim payments so far; it is for checking only. Amounts are set by the liquidation process; decide about a lawsuit with your lawyer.
+    </div>
+
+    <h2>In short</h2>
+    <p>Net investment is how much money, in net terms, has gone from your pocket into a fund:</p>
+    <div class="formula">Net investment = total amount of buys − total amount of sells</div>
+    <ul>
+      <li>Only buys and sells <b>up to 16 Sep 2026</b> count.</li>
+      <li>Profit or loss is not taken into account; this amount stays the same whatever the fund's value.</li>
+      <li>It is calculated <b>separately</b> for each fund. If you bought the same fund through more than one brokerage, it is <b>also calculated separately for each brokerage</b>.</li>
+      <li>Liquidation payments don't change your net investment; they are deducted from your <b>remaining claim</b>.</li>
+    </ul>
+
+    <h2>Step by step</h2>
+    <ol class="steps">
+      <li><b>Gather your trades.</b> From your brokerage's account statement or trade history, find all your buys and sells in funds in liquidation. For each trade, the date, units and unit price (or amount) are enough. We explain how to download your statement in the <a href="ekstre.html">statement guide</a>. If you want to keep things tidy, you can use our ready-made templates: <a href="/sablon/islemler-sablonu.csv" download>trades template</a> and <a href="/sablon/odemeler-sablonu.csv" download>payments template</a> (column headings in Turkish; they open in Excel and Numbers, and Fon Defterim imports them directly).</li>
+      <li><b>Split them by fund and by brokerage.</b> For example, if you bought the same fund through two different brokerages, make two separate lists.</li>
+      <li><b>Calculate each list:</b> add up the amounts of the buys, add up the amounts of the sells, and subtract the second total from the first.</li>
+      <li><b>If it comes out negative, count it as 0.</b> If you sold more at a brokerage than you bought there, your net investment at that brokerage is 0; the difference is not deducted from your claim at another brokerage.</li>
+      <li><b>Add them up.</b> Your net investment in the fund is the sum of your net investments at each brokerage.</li>
+      <li><b>Deduct the payments received.</b> Remaining claim = net investment − liquidation payments (at least 0).</li>
+    </ol>
+
+    <h2>Example 1: One brokerage</h2>
+    <p>Someone who bought fund ABC through a single brokerage (made-up figures):</p>
+    <div class="table-scroll">
+      <table>
+        <tr><th>Date</th><th>Trade</th><th class="n">Units × price</th><th class="n">Amount</th></tr>
+        <tr><td>10 Mar 2026</td><td>Buy</td><td class="n">10,000 × 10 TL</td><td class="n">100,000 TL</td></tr>
+        <tr><td>5 May 2026</td><td>Buy</td><td class="n">5,000 × 12 TL</td><td class="n">60,000 TL</td></tr>
+        <tr><td>2 Aug 2026</td><td>Sell</td><td class="n">4,000 × 15 TL</td><td class="n">60,000 TL</td></tr>
+        <tr class="total"><td colspan="3">Net investment = 160,000 − 60,000</td><td class="n">100,000 TL</td></tr>
+      </table>
+    </div>
+    <p>If this person has received a payment of 30,000 TL from the liquidation, their remaining claim based on net investment is 70,000 TL.</p>
+
+    <h2>Example 2: Two brokerages</h2>
+    <p>Someone who bought the same fund through two different brokerages:</p>
+    <div class="table-scroll">
+      <table>
+        <tr><th>Brokerage</th><th class="n">Buys</th><th class="n">Sells</th><th class="n">Net</th><th class="n">Counted</th></tr>
+        <tr><td>Brokerage A</td><td class="n">100,000</td><td class="n">150,000</td><td class="n">−50,000</td><td class="n">0</td></tr>
+        <tr><td>Brokerage B</td><td class="n">200,000</td><td class="n">0</td><td class="n">200,000</td><td class="n">200,000</td></tr>
+        <tr class="total"><td>Total</td><td class="n">300,000</td><td class="n">150,000</td><td class="n">150,000</td><td class="n">200,000</td></tr>
+      </table>
+    </div>
+    <p>At Brokerage A they sold at a profit and got back more than they put in; their net investment there counts as 0. This profit is not deducted from their 200,000 TL claim at Brokerage B. So their net investment is <b>200,000 TL</b>.</p>
+    <p>If we added up all brokerages as if they were one account (this is called <b>netting</b>), the result would be 150,000 TL. It has not been officially announced whether the calculation is done per brokerage or by combining all brokerages. The interim payments so far appear consistent with the per-brokerage calculation; however, when payments are made in proportion to net investment, the two methods give the same result. The exact amount is calculated by MKK. That's why the app and the calculator show both amounts when the two methods give different results.</p>
+
+    <div class="cta-card">
+      <div>
+        <h2 style="margin:0 0 6px">Calculate it yourself</h2>
+        <p style="margin:0">Pick your Excel or CSV file, or type your brokerage totals; see your net investment by fund and brokerage right away. Your file never leaves your device.</p>
+      </div>
+      <a class="btn primary big" href="hesapla.html">Go to the calculator</a>
+    </div>
+
+    <h2>How it differs from the value on 16 Sep</h2>
+    <p>The app shows two amounts:</p>
+    <ul>
+      <li><b>Net investment:</b> the net money out of your pocket (the calculation above).</li>
+      <li><b>Value on 16 Sep 2026:</b> the value of the units you hold at the price on the last day before the liquidation decision (remaining units × price on 16 Sep). If the fund made a profit, it is higher than your net investment; if it made a loss, it is lower.</li>
+    </ul>
+    <p>Which one will be used may depend on the liquidation process and any lawsuits. In the app you can see both separately.</p>
+
+    <h2>Statutory interim payment cap</h2>
+    <p>The first payment entitlement under Article 4 of Law No. 7596 is defined, per investor and for each fund, as the lower of net investment and 1,000,000 TL. Interim payments appear to be made separately for each brokerage and fund; the app calculates the cap the same way. For information only.</p>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li><b>Including trades after 16 Sep 2026.</b> Don't enter money from the liquidation as a sell; it is a payment.</li>
+      <li><b>Entering the same trade twice.</b> Be careful when importing from both your brokerage statement and another record. The app won't add a trade with the same date, units and price a second time.</li>
+      <li><b>Mixing up brokerages.</b> If you bought the same fund in more than one place, enter the brokerage for each trade; otherwise a profit at one brokerage will look as if it reduced your claim at another.</li>
+      <li><b>Mistaking profit or loss for net investment.</b> Net investment doesn't depend on the fund's value.</li>
+    </ul>
+
+    <p style="margin-top:32px"><a class="btn primary" href="./">Back to Fon Defterim</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer links">
+      <a href="hesapla.html">Calculate your net investment</a>
+      <a href="net-yatirim.html">Net investment guide</a>
+      <a href="fonlar.html">Funds in liquidation</a>
+      <a href="duyurular.html">Announcements</a>
+      <a href="sozluk.html">Glossary</a>
+      <a href="dolandiricilik.html">Beware of scammers</a>
+      <a href="destek.html">FAQ and support</a>
+      <a href="gizlilik.html">Privacy</a>
+      <a href="kullanim-kosullari.html">Terms of use</a>
+      <a href="mailto:destek@fondefterim.com">destek@fondefterim.com</a>
+      <a href="https://x.com/fondefterimcom" rel="me noopener noreferrer" aria-label="Our X (Twitter) account @fondefterimcom"><svg width="13" height="13" style="vertical-align:-1px;margin-right:5px" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@fondefterimcom</a>
+    </nav>
+    <div>Not legal or investment advice. Official amounts are set by the liquidation process; the information here is for checking only. For official information, rely on KAP and CMB (SPK) announcements.</div>
+    <div>© 2026 Fon Defterim · Made by affected investors, for affected investors in Türkiye.</div>
+  </div>
+</footer>
+
+</body>
+</html>

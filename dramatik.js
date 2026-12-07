@@ -2,9 +2,17 @@
 // kullanıcıya ait hiçbir bilgi yoktur.
 (function () {
   'use strict';
+  // Sayfa İngilizceyse (<html lang="en">) yazılar ve sayı biçimi İngilizce.
+  const EN = /^en/i.test(document.documentElement.lang);
+  const T = (tr, en) => EN ? en : tr;
+  const LOC = EN ? 'en-GB' : 'tr-TR';
   const KARAR = Date.parse('2026-09-17T00:00:00+03:00');
-  const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-  const yuzde = (r, d = 1) => '%' + new Intl.NumberFormat('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }).format(r * 100);
+  const AYLAR = EN ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    : ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  const yuzde = (r, d = 1) => {
+    const n = new Intl.NumberFormat(LOC, { minimumFractionDigits: d, maximumFractionDigits: d }).format(r * 100);
+    return EN ? n + '%' : '%' + n;
+  };
   const iki = n => String(n).padStart(2, '0');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -16,8 +24,9 @@
     const g = gecen();
     document.querySelectorAll('[data-saat]').forEach(el => {
       el.innerHTML = el.dataset.saat === 'kisa'
-        ? `${g.d} gün ${iki(g.h)}:${iki(g.m)}:${iki(g.s)}`
-        : `${g.d}<small>gün</small>${iki(g.h)}<small>sa</small>${iki(g.m)}<small>dk</small>${iki(g.s)}<small>sn</small>`;
+        ? `${g.d} ${T('gün', 'days')} ${iki(g.h)}:${iki(g.m)}:${iki(g.s)}`
+        : EN ? `${g.d}<small>d</small>${iki(g.h)}<small>h</small>${iki(g.m)}<small>m</small>${iki(g.s)}<small>s</small>`
+          : `${g.d}<small>gün</small>${iki(g.h)}<small>sa</small>${iki(g.m)}<small>dk</small>${iki(g.s)}<small>sn</small>`;
     });
   }
 
@@ -45,13 +54,14 @@
       ? d.announcements.filter(a => a.source === 'spk' || a.source === 'ytm').sort((a, b) => String(b.date).localeCompare(String(a.date)))[0] : null;
     const t = tufeHesap(tufe);
     const parcalar = [
-      `<span class="s-hot">Tasfiye kararından bu yana <b data-saat="kisa"></b></span>`,
-      t ? `<span>Anaparamız eriyor: karardan bu yana TÜFE <b class="s-ember">${yuzde(t.karardan)}</b></span>` : '',
-      `<span class="s-slogan">Bekledikçe paramız eriyor.</span>`,
-      t ? `<span>Yıllık enflasyon <b>${yuzde(t.yillik, 1)}</b> · ${esc(t.sonAy)} aylık <b>${yuzde(t.sonAylik, 2)}</b></span>` : '',
-      `<span>17 Eylül'de <b>131</b> fon tasfiyeye alındı${fonSayisi ? ` · listemizde <b>${fonSayisi}</b> fon` : ''}</span>`,
-      spk ? `<span>Son resmî duyuru: <b>${esc(spk.title)}</b></span>` : '',
-      `<span class="s-slogan">Hesabını sen tut. Rakamını bil.</span>`,
+      `<span class="s-hot">${T('Tasfiye kararından bu yana', 'Since the liquidation decision')} <b data-saat="kisa"></b></span>`,
+      t ? `<span>${T('Anaparamız eriyor: karardan bu yana TÜFE', 'Our principal is eroding: CPI (TÜFE) since the decision')} <b class="s-ember">${yuzde(t.karardan)}</b></span>` : '',
+      `<span class="s-slogan">${T('Bekledikçe paramız eriyor.', 'The longer we wait, the more our money erodes.')}</span>`,
+      t ? `<span>${T('Yıllık enflasyon', 'Annual inflation')} <b>${yuzde(t.yillik, 1)}</b> · ${esc(t.sonAy)} ${T('aylık', 'monthly')} <b>${yuzde(t.sonAylik, 2)}</b></span>` : '',
+      EN ? `<span><b>131</b> funds were put into liquidation on 17 September${fonSayisi ? ` · <b>${fonSayisi}</b> funds on our list` : ''}</span>`
+        : `<span>17 Eylül'de <b>131</b> fon tasfiyeye alındı${fonSayisi ? ` · listemizde <b>${fonSayisi}</b> fon` : ''}</span>`,
+      spk ? `<span>${T('Son resmî duyuru', 'Latest official announcement (in Turkish)')}: <b>${esc(spk.title)}</b></span>` : '',
+      `<span class="s-slogan">${T('Hesabını sen tut. Rakamını bil.', 'Keep your own records. Know your numbers.')}</span>`,
     ].filter(Boolean);
     const tek = parcalar.join('<i aria-hidden="true">●</i>');
     // Kesintisiz kayma için içerik iki kez yazılır; ikincisi ekran okuyuculardan gizlenir.
@@ -62,7 +72,9 @@
       // Alım gücü kaybı (uygulamadaki gibi): aynı parayla bugün bu oranda daha az şey alınıyor.
       const kayip = 1 - 1 / (1 + t.karardan);
       const bin = Math.round(1e6 * kayip / 1000);
-      alt.innerHTML = `Bu sürede enflasyon bekleyen her lirayı <b>${yuzde(kayip)}</b> eritti: tasfiyede 1 milyon lirası bekleyenin yaklaşık <b>${new Intl.NumberFormat('tr-TR').format(bin)} bin lirası</b> eridi. Hesabını sen tut, rakamını bil.`;
+      alt.innerHTML = EN
+        ? `In this time inflation has eroded every waiting lira by <b>${yuzde(kayip)}</b>: someone with 1 million liras waiting in liquidation has lost about <b>${new Intl.NumberFormat(LOC).format(bin)} thousand liras</b>. Keep your own records, know your numbers.`
+        : `Bu sürede enflasyon bekleyen her lirayı <b>${yuzde(kayip)}</b> eritti: tasfiyede 1 milyon lirası bekleyenin yaklaşık <b>${new Intl.NumberFormat('tr-TR').format(bin)} bin lirası</b> eridi. Hesabını sen tut, rakamını bil.`;
     }
   }
 

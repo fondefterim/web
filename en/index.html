@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fon Defterim – Net investment calculator and fund liquidation tracker</title>
+<meta name="description" content="For investors in the funds placed into liquidation by the Capital Markets Board (SPK) of Türkiye: track your net investment, liquidation payments and remaining claim in one place. Free, no ads; your records stay on your device.">
+<meta property="og:title" content="Fon Defterim – Net investment calculator and fund liquidation tracker">
+<meta property="og:description" content="Made by affected investors, for affected investors in Türkiye. Net investment, liquidation payments and remaining claim for funds in liquidation, in one place.">
+<meta property="og:image" content="https://fondefterim.com/img/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fon Defterim: net investment calculator and ledger for investors in funds in liquidation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6836281635">
+<meta name="theme-color" content="#0e6b5f">
+<link rel="canonical" href="https://fondefterim.com/en/">
+<link rel="alternate" hreflang="tr" href="https://fondefterim.com/">
+<link rel="alternate" hreflang="en" href="https://fondefterim.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://fondefterim.com/">
+<meta property="og:url" content="https://fondefterim.com/en/">
+<meta property="og:site_name" content="Fon Defterim">
+<meta property="og:locale" content="en_GB">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/img/simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>document.documentElement.classList.replace("no-js","js")</script>
+<link rel="stylesheet" href="/stil.css?v=20261207a">
+<link rel="stylesheet" href="/dramatik.css?v=20261204b">
+<style>
+/* App Store QR kodu: yalnızca fareli büyük ekranlarda (bilgisayar) görünür; telefonda gizli. */
+.qr-masaustu { display: none; }
+/* İndirme düğmeleri tanıtım yazısının hemen altında; hesapla düğmeleri ardından gelir. */
+.hero2-text .store-row { margin-top: 26px; }
+.hero2-text .store-row + .buttons { margin-top: 26px; }
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .qr-masaustu { display: inline-flex; align-items: center; gap: 12px; color: rgba(255,255,255,.9); font-size: 14px; line-height: 1.35; text-decoration: none; }
+  .qr-masaustu img { width: 84px; height: 84px; background: #fff; border-radius: 10px; padding: 4px; image-rendering: pixelated; }
+}
+/* Giriş vitrin videosu (web defteri, örnek veri). Zemin videonun kendi rengi; kenarlar yumuşakça sayfaya karışır. */
+.fd-hero-kutu { position: relative; z-index: 1; margin: 44px auto 0; }
+.fd-hero { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #0a1311;
+  --fd-mask: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%), linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-image: var(--fd-mask); -webkit-mask-composite: source-in; mask-image: var(--fd-mask); mask-composite: intersect; }
+.fd-hero-kutu figcaption { margin-top: 10px; text-align: center; font-size: 14px; color: rgba(255,255,255,.7); }
+@media (max-width: 900px) { .fd-hero-kutu { margin-top: 28px; } }
+/* Pankart kartı: duyuruların en üstünde, tam genişlik */
+.ud-pankart { grid-column: 1 / -1; grid-template-columns: auto 1fr auto; background: linear-gradient(120deg, color-mix(in srgb, #ffd60a 16%, var(--surface)), var(--surface) 72%);
+  border: 1px solid color-mix(in srgb, #ffd60a 45%, var(--line)); box-shadow: 0 8px 26px rgba(0,0,0,.22); }
+.ud-pankart:hover { box-shadow: 0 10px 30px rgba(255,214,10,.18); }
+.ud-gorsel { grid-row: 1 / span 2; align-self: center; width: 220px; }
+.ud-gorsel img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.ud-etiket.yeni { color: #2a2100; background: #ffd60a; }
+.ud-pankart .ud-git { background: #ffd60a; color: #1a1400; box-shadow: 0 4px 12px rgba(255,214,10,.25); }
+@media (min-width: 761px) { .ud-pankart .ud-git { grid-column: 3; grid-row: 1 / span 2; align-self: center; font-size: 15px; padding: 10px 18px; } }
+@media (max-width: 760px) { .ud-pankart { grid-template-columns: auto 1fr; } .ud-gorsel { width: 132px; } }
+@media (max-width: 560px) { .ud-gorsel { width: 104px; align-self: start; } }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Fon Defterim","alternateName":"Fon Defterim – Tasfiye Takibi","url":"https://fondefterim.com/","inLanguage":"en",
+ "description":"A free ledger for investors in the funds placed into liquidation by the Capital Markets Board (SPK) of Türkiye: net investment, liquidation payments and remaining claim. It is not a general fund price or returns site; it covers only the funds in liquidation. Made by affected investors, for affected investors in Türkiye.",
+ "publisher":{"@type":"Organization","@id":"https://fondefterim.com/#kurulus","name":"Fon Defterim","url":"https://fondefterim.com/","email":"destek@fondefterim.com","logo":"https://fondefterim.com/img/simge-192.png",
+  "description":"A free ledger for investors in funds in liquidation (an iPhone and iPad app and a web calculator). It is not an investment account or a social media account sharing portfolios; its only official addresses are fondefterim.com, destek@fondefterim.com and @fondefterimcom on X.",
+  "sameAs":["https://x.com/fondefterimcom"]}}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Fon Defterim", "operatingSystem": "iOS, iPadOS", "applicationCategory": "FinanceApplication", "inLanguage": "en", "url": "https://apps.apple.com/app/id6836281635", "downloadUrl": "https://apps.apple.com/app/id6836281635", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}, "publisher": {"@id": "https://fondefterim.com/#kurulus"}}</script>
+</head>
+<body class="dramatik">
+
+<header class="top">
+  <div class="wrap" data-nosnippet>
+    <a class="logo" href="./" aria-label="Fon Defterim home page">
+      <svg viewBox="0 0 100 106" aria-hidden="true"><path d="M50 3 92 17v35c0 28-20 42-42 51C28 94 8 80 8 52V17Z" fill="var(--brand)"/><g fill="var(--bg)"><rect x="30" y="34" width="40" height="6" rx="3"/><rect x="30" y="47" width="40" height="6" rx="3"/><rect x="30" y="60" width="27" height="6" rx="3"/></g></svg>
+      <span>Fon Defterim</span>
+    </a>
+    <nav class="nav" aria-label="Pages">
+      <a href="hesapla.html"><span class="long">Calculate</span><span class="short">Calculate</span></a>
+      <a href="/defter/"><span class="long">Web ledger</span><span class="short">Ledger</span></a>
+      <a href="net-yatirim.html"><span class="long">Net investment guide</span><span class="short">Guide</span></a>
+      <a href="fonlar.html"><span class="long">Funds</span><span class="short">Funds</span></a>
+      <a href="duyurular.html"><span class="long">Announcements</span><span class="short">News</span></a>
+      <a href="destek.html"><span class="long">FAQ</span><span class="short">FAQ</span></a>
+    </nav>
+    <a class="dil" href="/" hreflang="tr" lang="tr" title="Türkçe sürüm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.8 12h18.4M12 2.8c2.6 2.5 3.9 5.6 3.9 9.2s-1.3 6.7-3.9 9.2c-2.6-2.5-3.9-5.6-3.9-9.2s1.3-6.7 3.9-9.2Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>TR</a>
+  </div>
+</header>
+<div class="serit" id="serit" role="marquee" aria-label="Current status"><div class="serit-ic"><span class="s-hot">Since the liquidation decision <b data-saat="kisa"></b></span></div></div>
+
+<main>
+  <section class="ust-duyuru" aria-label="Announcements">
+    <div class="wrap ud-grid">
+      <a class="ud-kart ud-pankart" href="pankart.html">
+        <span class="ud-gorsel" aria-hidden="true"><img src="/img/pankart-kart.jpg" alt="" width="520" height="212"></span>
+        <span class="ud-metin">
+          <span class="ud-ust"><span class="ud-etiket yeni">New</span></span>
+          <b>Make your poster</b>
+          <span class="ud-alt"><span class="uzun">A poster of your own, with your own figures or the demand "Pay back the principal plus the inflation difference". Print it, take it to a print shop or share it on X. Poster text is in Turkish.</span><span class="kisa">With your own figures or the "principal + inflation difference" demand. Print or share.</span></span>
+        </span>
+        <span class="ud-git">Make a poster ›</span>
+      </a>
+      <a class="ud-kart ud-bulusma" id="bulusma" data-bitis="2026-12-13T18:00:00+03:00" href="https://fonmagdurlarimp.com/istanbul-kayit" target="_blank" rel="noopener noreferrer">
+        <span class="ud-tarih" aria-hidden="true"><span>Dec</span><b>13</b><span>Sun</span></span>
+        <span class="ud-metin">
+          <span class="ud-ust"><span class="ud-etiket"><i aria-hidden="true"></i>Investors' meetup</span><span class="ud-kalan" id="bulusmaKalan"></span></span>
+          <b>We're gathering for our principal</b>
+          <span class="ud-alt"><span class="uzun">Sunday 13 December, 13:00 · Kartal Square, Istanbul</span><span class="kisa">13:00 · Kartal Square, Istanbul</span></span>
+          <small><span class="uzun">Organised by Fon Mağdurları Mücadele Platformu. Not a Fon Defterim event; registration is on the organiser's page (in Turkish).</span><span class="kisa">Organised by Fon Mağdurları Mücadele Platformu (not a Fon Defterim event).</span></small>
+        </span>
+        <span class="ud-git">Register ›</span>
+      </a>
+      <a class="ud-kart ud-android" href="mailto:destek@fondefterim.com?subject=Android%20closed%20test&amp;body=My%20Google%20Play%20email%20address%3A%20">
+        <span class="ud-ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 8.6v4.8l4.2-2.4z" fill="currentColor"/><path d="M10.5 18.3h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <span class="ud-metin">
+          <span class="ud-ust"><span class="ud-etiket altin">Coming soon</span></span>
+          <b>Android app in closed testing</b>
+          <span class="ud-alt"><span class="uzun">Send the email address you use on Google Play to <u>destek@fondefterim.com</u> and we'll send you the invite link.</span><span class="kisa">Send us your Google Play email and we'll send you the invite link.</span></span>
+        </span>
+        <span class="ud-git">Email us ›</span>
+      </a>
+    </div>
+  </section>
+  <script>(function () {
+    var s = document.getElementById('bulusma'); if (!s) return;
+    var bitis = Date.parse(s.dataset.bitis);
+    if (Date.now() > bitis) { s.remove(); return; }
+    var g = new Date(2026, 11, 13), b = new Date(); b.setHours(0, 0, 0, 0);
+    var gun = Math.round((g - b) / 864e5), k = document.getElementById('bulusmaKalan');
+    if (k) k.textContent = gun > 1 ? gun + ' days to go' : gun === 1 ? 'Tomorrow' : 'Today';
+  })();</script>
+  <section class="hero2">
+    <div class="wrap hero2-grid">
+      <div class="hero2-text">
+        <span class="tag-light">Made by affected investors, for affected investors in Türkiye</span>
+        <div class="drama">
+          <div class="drama-l">Since the liquidation decision</div>
+          <div class="drama-saat" data-saat="uzun"></div>
+          <div class="drama-alt" id="dramaAlt">The longer we wait, the more our money erodes. Keep your own records, know your numbers.</div>
+        </div>
+        <h1>Keep your own records for funds in liquidation.</h1>
+        <p class="lead">Your net investment, liquidation payments and remaining claim in one place. Free, no ads; your records stay only on your device.</p>
+        <div class="store-row">
+          <a class="store-badge-official" id="storeBadge" href="https://apps.apple.com/app/id6836281635" rel="noopener">
+            <img src="/img/app-store-rozet.svg" width="151" height="40" alt="Download on the App Store">
+          </a>
+          <a class="web-badge" href="/defter/" aria-label="Open the web ledger: for Android and computers, in your browser (in Turkish for now)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.8 12h18.4M12 2.8c2.6 2.5 3.9 5.6 3.9 9.2s-1.3 6.7-3.9 9.2c-2.6-2.5-3.9-5.6-3.9-9.2s1.3-6.7 3.9-9.2Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span><small>Android and computer</small>Open the web ledger</span>
+          </a>
+          <a class="qr-masaustu" href="https://apps.apple.com/app/id6836281635" rel="noopener">
+            <img src="/img/qr-app-store.png" width="84" height="84" alt="QR code for the App Store page">
+            <span>Scan with your phone<br>to open the App Store</span>
+          </a>
+          <ul class="checks">
+            <li>No sign-up</li><li>Works offline</li><li>No data collected</li>
+          </ul>
+        </div>
+        <div class="buttons">
+          <a class="btn light big" href="hesapla.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Calculate your net investment now</a>
+          <a class="btn glass" href="net-yatirim.html">How is it calculated?</a>
+        </div>
+        <form class="fund-find" action="fonlar.html" method="get" role="search" autocomplete="off">
+          <label for="fundFind">Find your fund's page</label>
+          <div class="ff-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="fundFind" name="q" type="search" placeholder="Type a code or name: TLY, Pusula, Atlas…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fundFindList" enterkeyhint="go" spellcheck="false">
+            <button type="submit" aria-label="Open fund page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <ul id="fundFindList" role="listbox" aria-label="Matching funds" hidden></ul>
+          <p class="ff-hint">Status, 16 Sep price, CMB (SPK) announcements and KAP documents</p>
+        </form>
+      </div>
+      <div class="devices carousel">
+        <div class="phone back" aria-hidden="true"><img src="/img/en/ekran-kolay.jpg" width="598" height="1300" alt=""></div>
+        <div class="phone front">
+          <div class="slides" id="slides" tabindex="0" role="region" aria-roledescription="gallery" aria-label="Screens from the app (made-up sample data), swipe sideways">
+            <figure class="slide" data-title="Summary" data-sub="How much came back, how much is left?"><img src="/img/en/ekran-ozet.jpg" width="598" height="1300" alt="Summary screen: total principal, what has been paid back and how much inflation has eroded it"></figure>
+            <figure class="slide" data-title="My Funds" data-sub="Every fund at a glance"><img src="/img/en/ekran-fonlar.jpg" width="598" height="1300" alt="Fund page: your principal in this fund, what came back, net investment and value on 16 Sep" loading="lazy"></figure>
+            <figure class="slide" data-title="Lawsuit" data-sub="See the scenarios in advance"><img src="/img/en/ekran-dava.jpg" width="598" height="1300" alt="Lawsuit scenarios: what you pay up front and your total loss if you lose" loading="lazy"></figure>
+            <figure class="slide" data-title="Easy mode" data-sub="Large text, simple summary"><img src="/img/en/ekran-kolay.jpg" width="598" height="1300" alt="Easy mode: what I put in, what I got back, what is left" loading="lazy"></figure>
+          </div>
+        </div>
+        <div class="float-chip c1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6.5V12c0 4.6 3.4 8 8 9 4.6-1 8-4.4 8-9V6.5Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Data on your device</div>
+        <div class="float-chip c2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21h16M6 21V10M10 21V10M14 21V10M18 21V10M3 10l9-6 9 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Per brokerage</div>
+        <div class="slide-bar">
+          <button type="button" class="nav-btn prev" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="slide-cap" id="slideCap" aria-live="polite"><b>Summary</b><span>How much came back, how much is left?</span></div>
+          <button type="button" class="nav-btn next" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="dots" id="dots"><button type="button" aria-label="Summary screen" aria-current="true"></button><button type="button" aria-label="My Funds screen"></button><button type="button" aria-label="Lawsuit screen"></button><button type="button" aria-label="Easy mode screen"></button></div>
+      </div>
+    </div>
+    <figure class="wrap fd-hero-kutu">
+      <video class="fd-hero" autoplay muted loop playsinline preload="metadata" poster="/fondefterim-hero-poster.webp" width="1600" height="1000" aria-label="Short clip from the web ledger: Summary and My Funds screens, with sample data (Turkish interface)">
+        <source src="/fondefterim-hero.webm" type='video/webm; codecs="vp9"'>
+        <source src="/fondefterim-hero.mp4" type="video/mp4">
+      </video>
+      <script>(function () {
+        // "Hareketi azalt" açıksa video oynamaz, yerinde durağan kapak görseli kalır.
+        var v = document.currentScript.previousElementSibling;
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+      })();</script>
+      <figcaption>Web ledger: works in the browser on Android and computers (in Turkish for now). The figures shown are sample data.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stats-band">
+    <div class="wrap stats">
+      <div><b id="fundCount">72</b><span>funds on our tracking list</span></div>
+      <div><b>0 TL</b><span>free, no ads</span></div>
+      <div><b>Zero</b><span>personal data collected</span></div>
+      <div><b>Excel</b><span>CSV and PDF statement import</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="notice" role="note">
+        <strong>What you should know first</strong>
+        <ul>
+          <li>Fon Defterim <b>is not an official app</b>. It is not affiliated with the CMB (SPK), MKK, portfolio management companies or any law firm.</li>
+          <li><b>It is not legal or investment advice.</b> Official amounts are set by the liquidation process; decide about a lawsuit with your lawyer.</li>
+          <li>Neither the app nor we will <b>ever ask for money, your Turkish ID number, passwords, e-Devlet or bank details.</b> We never call anyone. Anyone who asks for these <a href="dolandiricilik.html">is a scammer</a>.</li>
+          <li><b>It is not a general fund price or returns site.</b> It covers only the funds placed into liquidation by the CMB (SPK) decision and investors' own records in those funds. For current prices and returns of other funds, see <a href="https://www.tefas.gov.tr" rel="noopener">TEFAS</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="nedir">
+    <div class="wrap split">
+      <div>
+        <h2>What is Fon Defterim?</h2>
+        <p>Fon Defterim is <b>a free ledger</b> for investors in the funds placed into liquidation by the Capital Markets Board (CMB/SPK) of Türkiye. You enter your buys, sells and liquidation payments, or import them from your statement; it works out your net investment, your value on 16 Sep 2026 and your remaining claim. It consists of the iPhone and iPad app and the calculator on this site.</p>
+      </div>
+      <div class="panel">
+        <h3>What it is not</h3>
+        <ul class="muted" style="margin:0;padding-left:18px">
+          <li>It is not an investment account, fund or portfolio; it does not share anyone's investments or show returns.</li>
+          <li>It does not give investment or legal advice.</li>
+          <li>It has nothing to do with other social media accounts using the name "Fon Defterim". Our only official addresses are <b>fondefterim.com</b>, <a href="mailto:destek@fondefterim.com">destek@fondefterim.com</a> and <a href="https://x.com/fondefterimcom" rel="me noopener noreferrer">@fondefterimcom</a> on X. <a href="dolandiricilik.html#resmi-adresler">Details</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Pages you may find useful</h2>
+      <p class="sub">Open to everyone, even without the app; all free.</p>
+      <div class="links">
+        <a href="hesapla.html"><b>Calculate your net investment</b><span>Pick your Excel file or type the totals</span></a>
+        <a href="net-yatirim.html"><b>Net investment guide</b><span>Step-by-step calculation and examples</span></a>
+        <a href="fonlar.html"><b>Funds in liquidation</b><span>List, latest prices and value on 16 Sep</span></a>
+        <a href="ekstre.html"><b>How to get your statement</b><span>Steps to download your file from your brokerage</span></a>
+        <a href="ytm-tazmin.html"><b>YTM compensation claim</b><span>Deadline 30 December; steps and process</span></a>
+        <a href="dolandiricilik.html"><b>Beware of scammers</b><span>No one will ask you for money or passwords</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>Calculate without sending your statement to anyone</h2>
+        <p>Your statement shows your name, your ID and account numbers and all your trades. When you upload it to a website, a messaging group or an AI tool, that information goes to someone else's server. In Fon Defterim your statement is <b>read on your device or in your browser</b>; we have no server, and the file is sent nowhere.</p>
+        <p>You don't need an account either. Your trades, payments and notes are stored only on your device. The app only downloads the public fund list, announcements, Central Bank (TCMB) exchange rates and CPI (TÜFE) rates. It works offline too.</p>
+        <p><a href="gizlilik.html">Privacy policy</a></p>
+      </div>
+      <div class="panel">
+        <h3>Who made it?</h3>
+        <p class="muted" style="margin:0">Someone affected by the fund liquidations made it to keep track of their own records, and publishes it for free so that everyone can use it. It does not act on behalf of any institution, company or firm. For bugs, suggestions or questions: <a href="mailto:destek@fondefterim.com">destek@fondefterim.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack-sec">
+    <div class="wrap stack-grid">
+      <div class="stack-intro">
+        <h2>What does it do?</h2>
+        <p class="sub">The ledger you kept in Excel, on iPhone and iPad; easier and without mistakes.</p>
+        <a class="btn ghost" href="hesapla.html">Try it on the site first</a>
+      </div>
+      <div class="stack">
+        <article class="card stack-card" style="--i:0">
+          <div class="stack-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></div><span class="stack-no">01</span></div>
+          <h3>Net investment and value on 16 Sep</h3>
+          <p>From your buys and sells it works out how much you invested, how much you withdrew and what your units were worth at the 16 Sep 2026 price.</p>
+        </article>
+        <article class="card stack-card" style="--i:1">
+          <div class="stack-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><span class="stack-no">02</span></div>
+          <h3>How much came back, how much is left?</h3>
+          <p>Record liquidation payments and see your remaining claim fund by fund, based on the 16 Sep value or on your net investment.</p>
+        </article>
+        <article class="card stack-card" style="--i:2">
+          <div class="stack-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21h16M6 21V10M10 21V10M14 21V10M18 21V10M3 10l9-6 9 6"/></svg></div><span class="stack-no">03</span></div>
+          <h3>Per brokerage</h3>
+          <p>If you bought the same fund through more than one brokerage, the app works out the net investment separately for each one, and you see the breakdown step by step.</p>
+        </article>
+        <article class="card stack-card" style="--i:3">
+          <div class="stack-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div><span class="stack-no">04</span></div>
+          <h3>Easy import</h3>
+          <p>Import your Excel, CSV or PDF statement, or enter your trades one by one. The same trade is never added twice.</p>
+        </article>
+        <article class="card stack-card" style="--i:4">
+          <div class="stack-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7Z"/><path d="M9 12h6"/></svg></div><span class="stack-no">05</span></div>
+          <h3>Lawsuit costs</h3>
+          <p>If you are considering a lawsuit, it estimates court fees, the advance on costs, attorney's fees and the cost of losing, with scenarios.</p>
+        </article>
+        <article class="card stack-card" style="--i:5">
+          <div class="stack-top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"/></svg></div><span class="stack-no">06</span></div>
+          <h3>For your family too</h3>
+          <p>A separate ledger for each person, a large-text Easy mode, CMB (SPK) announcements and a PDF report you can give to your lawyer.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="news-home">
+    <div class="wrap narrow" style="margin-left:auto;margin-right:auto">
+      <div class="news-head">
+        <h2>News from Fon Defterim</h2>
+        <a href="duyurular.html" class="small">CMB (SPK) announcements and all news →</a>
+      </div>
+      <p class="muted small">News and announcements are published in Turkish.</p>
+      <div id="latest" class="news-list"><p class="muted">Loading…</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-card">
+        <div>
+          <h2 style="margin:0 0 6px">Find out your net investment now</h2>
+          <p style="margin:0">Pick your brokerage PDF statement or Excel file, or type the totals; your file never leaves your device.</p>
+        </div>
+        <a class="btn primary big" href="hesapla.html">Go to the calculator</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer links">
+      <a href="hesapla.html">Calculate your net investment</a>
+      <a href="net-yatirim.html">Net investment guide</a>
+      <a href="fonlar.html">Funds in liquidation</a>
+      <a href="duyurular.html">Announcements</a>
+      <a href="sozluk.html">Glossary</a>
+      <a href="dolandiricilik.html">Beware of scammers</a>
+      <a href="destek.html">FAQ and support</a>
+      <a href="gizlilik.html">Privacy</a>
+      <a href="kullanim-kosullari.html">Terms of use</a>
+      <a href="mailto:destek@fondefterim.com">destek@fondefterim.com</a>
+      <a href="https://x.com/fondefterimcom" rel="me noopener noreferrer" aria-label="Our X (Twitter) account @fondefterimcom"><svg width="13" height="13" style="vertical-align:-1px;margin-right:5px" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@fondefterimcom</a>
+    </nav>
+    <div>Not legal or investment advice. Official amounts are set by the liquidation process; the information here is for checking only. For official information, rely on KAP and CMB (SPK) announcements.</div>
+    <div>© 2026 Fon Defterim · Made by affected investors, for affected investors in Türkiye.</div>
+  </div>
+</footer>
+
+<script src="/fon-listesi.js?v=20261114c"></script>
+<script src="/fon-ara.js?v=20261207a"></script>
+<script src="/ortak.js?v=20261207a"></script>
+<script src="/veri.js?v=20261207a"></script>
+<script src="/anim.js?v=20261114a"></script>
+<script src="/tufe.js?v=20261204a"></script>
+<script src="/dramatik.js?v=20261207a"></script>
+<script>
+(async function () {
+  const box = document.getElementById('latest');
+  try {
+    const V = window.FonVeri, d = await V.load();
+    const items = (d.announcements || []).filter(V.isOwn).sort(V.byDate).slice(0, 3);
+    box.innerHTML = items.map(V.newsHTML).join('') || '<p class="muted">No news yet.</p>';
+    if (Array.isArray(d.funds) && d.funds.length) document.getElementById('fundCount').textContent = d.funds.length;
+  } catch (e) {
+    box.innerHTML = '<p class="muted">News could not be loaded right now.</p>';
+  }
+})();
+</script>
+</body>
+</html>
