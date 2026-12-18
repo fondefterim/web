@@ -252,8 +252,9 @@ window.FonHesap = (function () {
     return Math.min(Math.max(fee, MAKTU_LOW), claim);
   }
   // Üst mahkeme (2026): istinaf / temyiz başvuru harçları (Harç Tebliği Seri 98) ve duruşmalı aşamada karşı vekâlet
-  // (AAÜT m.2/2; 18-b, 22). Eski kayıtlarda `appeals` yok: istinafa gidilir, duruşma yok, temyiz yok.
-  const ISTINAF_FEE = 2002, TEMYIZ_FEE = 3608.5, ISTINAF_HEARING_FEE = 28000, TEMYIZ_HEARING_FEE = 50000;
+  // (AAÜT m.2/2; 18-b, 22). Temyizde başvuru harcına Yargıtay / Danıştay'ın maktu karar harcı (A-III-2-b, 1.526,20) eklenir.
+  // Eski kayıtlarda `appeals` yok: istinafa gidilir, duruşma yok, temyiz yok.
+  const ISTINAF_FEE = 2002, TEMYIZ_FEE = 3608.5 + 1526.2, ISTINAF_HEARING_FEE = 28000, TEMYIZ_HEARING_FEE = 50000;
   const appealPlan = p => Object.assign({ istinaf: true, istinafHearing: false, temyiz: false, temyizHearing: false }, (p && p.appeals) || {});
   const opposingAttorneyFee = (claim, p) => p.opposingAttorneyFee != null ? p.opposingAttorneyFee : Math.round(claim * 0.04 / 1000) * 1000;
 
