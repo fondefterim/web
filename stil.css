@@ -335,6 +335,10 @@ a.store-badge:hover { transform: translateY(-1px); }
 .store-badge-official { display: inline-block; line-height: 0; border-radius: 9px; }
 .store-badge-official img { height: 48px; width: auto; display: block; }
 .store-badge-official:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* Google'ın resmî rozeti: dosya değiştirilmez. Dosyanın içinde saydam boşluk var (Türkçesinde üstte ve altta,
+   İngilizcesinde dört yanda); görünen rozet 48px olsun diye boyu büyütülür, boşluk eksi kenarla geri alınır. */
+.store-badge-play img { height: 62.5px; margin: -7.25px 0; }
+.store-badge-play img:lang(en) { height: 71.4px; margin: -11.7px; }
 .checks { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 0; padding: 0; font-size: 15px; color: rgba(255,255,255,.88); }
 .checks li { display: inline-flex; align-items: center; gap: 6px; }
 .checks li::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: rgba(255,255,255,.18)
@@ -599,7 +603,7 @@ a.store-badge:hover { transform: translateY(-1px); }
 .mgr-fund .pr { text-align: right; font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 600; white-space: nowrap; }
 .mgr-fund .pr small { display: block; font-weight: 400; color: var(--muted); font-size: 11px; }
 
-/* Ana sayfa: Google Play ve web defteri düğmeleri (App Store rozetinin yanında, aynı boyda) */
+/* Ana sayfa: web defteri düğmesi (mağaza rozetlerinin yanında) */
 .web-badge { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 14px 0 11px; border-radius: 8px;
   background: #fff; color: #0a4f46; text-decoration: none; border: 1px solid rgba(255,255,255,.9); box-shadow: 0 2px 10px rgba(0,0,0,.18); }
 .web-badge svg { width: 24px; height: 24px; flex: none; }
