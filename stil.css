@@ -338,7 +338,7 @@ a.store-badge:hover { transform: translateY(-1px); }
 /* Google'ın resmî rozeti: dosya değiştirilmez. Dosyanın içinde saydam boşluk var (Türkçesinde üstte ve altta,
    İngilizcesinde dört yanda); görünen rozet 48px olsun diye boyu büyütülür, boşluk eksi kenarla geri alınır. */
 .store-badge-play img { height: 62.5px; margin: -7.25px 0; }
-.store-badge-play img:lang(en) { height: 71.4px; margin: -11.7px; }
+.store-badge-play img:lang(en) { height: 71.4px; margin: -11.7px; max-width: none; }
 .checks { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 0; padding: 0; font-size: 15px; color: rgba(255,255,255,.88); }
 .checks li { display: inline-flex; align-items: center; gap: 6px; }
 .checks li::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: rgba(255,255,255,.18)
@@ -624,14 +624,10 @@ a.store-badge:hover { transform: translateY(-1px); }
 .ud-bulusma { background: linear-gradient(120deg, color-mix(in srgb, #e3261b 22%, var(--surface)), var(--surface) 70%);
   border: 1px solid color-mix(in srgb, #e3261b 45%, var(--line)); box-shadow: 0 8px 26px rgba(200,34,26,.18); }
 .ud-bulusma:hover { box-shadow: 0 10px 30px rgba(200,34,26,.28); }
-.ud-android { background: linear-gradient(120deg, color-mix(in srgb, var(--brand) 18%, var(--surface)), var(--surface) 70%);
-  border: 1px solid color-mix(in srgb, var(--brand) 40%, var(--line)); box-shadow: 0 8px 26px rgba(0,0,0,.18); }
 .ud-tarih { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 58px; padding: 6px 0; border-radius: 14px;
   background: linear-gradient(160deg, #e3261b, #b3160e); color: #fff; box-shadow: 0 6px 16px rgba(179,22,14,.35); line-height: 1; }
 .ud-tarih span { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; opacity: .92; }
 .ud-tarih b { font-size: 26px; font-weight: 850; margin: 3px 0; }
-.ud-ikon { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 14px; background: color-mix(in srgb, var(--brand) 22%, var(--surface)); color: var(--brand); }
-.ud-ikon svg { width: 30px; height: 30px; }
 .ud-metin { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .ud-ust { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .ud-etiket { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .03em; padding: 2px 8px; border-radius: 999px;
@@ -643,10 +639,9 @@ a.store-badge:hover { transform: translateY(-1px); }
 .ud-alt { font-size: 13.5px; line-height: 1.4; color: var(--text); opacity: .92; }
 .ud-alt u { text-decoration: none; font-weight: 700; }
 .ud-metin small { font-size: 11.5px; line-height: 1.4; color: var(--muted); }
-.ud-tarih, .ud-ikon { grid-row: 1 / span 2; align-self: center; }
+.ud-tarih { grid-row: 1 / span 2; align-self: center; }
 .ud-git { grid-column: 2; justify-self: start; font-size: 13.5px; font-weight: 800; padding: 7px 14px; border-radius: 999px; white-space: nowrap; }
 .ud-bulusma .ud-git { background: #d0221a; color: #fff; box-shadow: 0 4px 12px rgba(200,30,20,.35); }
-.ud-android .ud-git { background: var(--brand); color: var(--brand-ink, #062a24); }
 @keyframes ud-nabiz { 70% { box-shadow: 0 0 0 7px rgba(255,90,78,0); } 100% { box-shadow: 0 0 0 0 rgba(255,90,78,0); } }
 @media (prefers-reduced-motion: reduce) { .ud-etiket i { animation: none; } .ud-kart { transition: none; } }
 .ud-kart .kisa { display: none; }
@@ -656,11 +651,8 @@ a.store-badge:hover { transform: translateY(-1px); }
   .ud-kart { grid-template-columns: auto 1fr; gap: 6px 11px; padding: 10px 12px; border-radius: 16px; align-items: start; }
   .ud-kart .uzun { display: none; }
   .ud-kart .kisa { display: inline; }
-  .ud-tarih, .ud-ikon { align-self: start; }
+  .ud-tarih { align-self: start; width: 46px; }
   .ud-git { padding: 6px 12px; font-size: 12.5px; }
-  .ud-tarih, .ud-ikon { width: 46px; }
-  .ud-ikon { height: 46px; border-radius: 12px; }
-  .ud-ikon svg { width: 26px; height: 26px; }
   .ud-tarih { border-radius: 12px; padding: 5px 0; }
   .ud-tarih span { font-size: 9.5px; }
   .ud-tarih b { font-size: 21px; margin: 2px 0; }
@@ -668,3 +660,29 @@ a.store-badge:hover { transform: translateY(-1px); }
   .ud-alt { font-size: 13px; }
   .ud-metin small { font-size: 11px; }
 }
+/* Android kartı: solda gerçek uygulama ekranı, sağda Google Play rozeti. İki temada da koyu yeşil, yazı renkleri bu yüzden sabit. */
+.ud-kart.ud-android { position: relative; overflow: hidden; grid-template-columns: auto 1fr auto; gap: 6px 22px; padding: 0 18px; min-height: 124px; color: #e7eeeb;
+  border: 1px solid rgba(92,194,173,.55); box-shadow: 0 10px 34px rgba(30,140,115,.2);
+  background: radial-gradient(420px 200px at 88% 50%, rgba(92,194,173,.26), transparent 70%), linear-gradient(110deg, #12473d, #0c1f1b 72%); }
+.ud-android::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-100%);
+  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.11) 50%, transparent 58%); animation: ud-parla 7s ease-in-out infinite; }
+@keyframes ud-parla { 0%, 70% { transform: translateX(-100%); } 90%, 100% { transform: translateX(100%); } }
+.ud-tel { align-self: end; width: 104px; height: 112px; overflow: hidden; border: 3px solid #06110e; border-bottom: 0; border-radius: 16px 16px 0 0;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 10px 24px rgba(0,0,0,.45); }
+.ud-tel img { display: block; width: 100%; height: auto; margin-top: -22px; }
+.ud-android .ud-metin { align-self: center; padding: 14px 0; }
+.ud-android .ud-metin b { font-size: clamp(18px, 2.5vw, 23px); }
+.ud-android em { font-style: normal; color: #7fe0cb; }
+.ud-android .ud-alt { color: inherit; }
+.ud-rozet { width: 206px; height: auto; align-self: center; justify-self: end; }
+/* İngilizce rozet dosyasının yanlarında boşluk var; görünen kısım Türkçeyle aynı boyda ve hizada dursun. */
+html[lang="en"] .ud-rozet { width: 236px; margin-right: -15px; }
+@media (max-width: 640px) {
+  .ud-kart.ud-android { grid-template-columns: auto 1fr; gap: 0 14px; padding: 0 12px; }
+  .ud-tel { grid-row: 1 / span 2; width: 92px; height: 150px; }
+  .ud-tel img { margin-top: -18px; }
+  .ud-android .ud-metin { padding: 12px 0 0; }
+  .ud-rozet { grid-column: 2; justify-self: start; width: 160px; margin: 10px 0 14px; }
+  html[lang="en"] .ud-rozet { width: 184px; max-width: calc(100% + 24px); margin: 6px 0 10px -12px; }
+}
+@media (prefers-reduced-motion: reduce) { .ud-android::after { animation: none; display: none; } }
