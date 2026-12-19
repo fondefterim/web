@@ -608,11 +608,11 @@ a.store-badge:hover { transform: translateY(-1px); }
 .web-badge:hover { transform: translateY(-1px); }
 .web-badge:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-/* Ana sayfa: en üstte iki kısa duyuru kartı (mağdur buluşması, Android kapalı test). Sayfaya girer girmez görünür.
+/* Ana sayfa: en üstte iki kısa duyuru kartı (mağdur buluşması, Android uygulaması). Sayfaya girer girmez görünür.
    Buluşma kartı tarihi geçince kendiliğinden kalkar; o zaman Android kartı tek başına tam genişlikte kalır. */
 .ust-duyuru { padding: 14px 0 4px; }
 .ud-grid { display: grid; gap: 10px; }
-@media (min-width: 880px) { .ud-grid { grid-template-columns: 1fr 1fr; gap: 14px; } .ud-grid > :only-child { grid-column: 1 / -1; } }
+@media (min-width: 880px) { .ud-grid { grid-template-columns: 1fr 1fr; gap: 14px; } .ud-grid > :only-child, .ud-grid:not(:has(> .ud-bulusma)) > .ud-android { grid-column: 1 / -1; } }
 .ud-kart { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 14px; padding: 12px 16px; border-radius: 18px;
   color: var(--text); text-decoration: none; transition: transform .15s, box-shadow .15s, border-color .15s; }
 .ud-kart:hover { transform: translateY(-1px); }
